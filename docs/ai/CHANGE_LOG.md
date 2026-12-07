@@ -142,3 +142,9 @@
 - Redesign the About route using the existing site shell, charcoal and ivory palette, responsive editorial grids and stored bilingual content. Use a photo only when one is uploaded. Repair the About route when the supplied source lacks the old fallback images.
 - Add bilingual leadership and capability records, editable headings and color controls through migration 0023. New entries start inactive. Optional sections appear when their heading and at least one entry are active.
 - Chromium passed 20 FA/EN viewport checks at 320, 390, 768, 1024 and 1440 pixels covering missing and uploaded photos, CMS publication and colors, the shared request modal and project navigation. Django checks, production static collection and applying, reverting and reapplying migration 0023 passed on fixture data.
+
+## 2026-12-07 — GNT-027 · Projects index and About photography
+
+- Start the project index with search and status navigation. Retain the localized document title and an accessible H1. Use the same editable footer background and base text variables across the index, both status sections and the footer.
+- Add a photographic About opening with original conceptual architecture and optimized mobile and desktop images. Keep CMS uploads as the higher-priority source. Follow the hero with the brand story and refine the responsive editorial sections.
+- Chromium verified Projects and About in 12 bilingual viewport cases, including landscape mobile and keyboard and native anchor navigation. Verified real admin footer and search overrides and existing About uploads. Django checks and production static collection passed.

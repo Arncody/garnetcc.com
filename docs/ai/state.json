@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-07",
-  "note": "GNT-026 is complete after local verification on the supplied GAR.zip. About V2 is bilingual, responsive and integrates with the existing CMS and site shell. Live deployment verification remains open."
+  "note": "GNT-027 complete after local verification on GNT-026. The project index shares the footer surface and About uses a responsive photographic opening. Live deployment verification remains open."
 }

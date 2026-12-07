@@ -607,5 +607,29 @@
       "2026-12-07: Chromium passed 20 About configurations in FA/EN and five viewports, covering the supplied archive without media and CMS-edited sections with photos and no-photo rows. Verified actual admin publish, colors, shared request modal and Projects route."
     ],
     "rollback": "Restore the supplied GAR.zip source or reverse the patch. Back up any new About content before reversing migration 0023."
+  },
+  {
+    "id": "GNT-027",
+    "priority": "P2",
+    "title": "Streamline Projects and give About a photographic editorial layout",
+    "status": "done",
+    "depends_on": [
+      "GNT-026"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Remove the visible Projects masthead and share the footer surface with both listings",
+      "Give About an original architectural hero and a clearer story sequence",
+      "Verify both languages, mobile and desktop, theme overrides and CMS media"
+    ],
+    "verification_evidence": [
+      "2026-12-07: Production-mode Django checks and collectstatic passed. Chromium passed FA and EN in six viewport configurations, including short landscape, search, project detail, anchors, responsive images and horizontal bounds.",
+      "2026-12-07: Local admin save confirmed one footer color feeds both portfolio lists. Tested independent search settings and CMS About image and colors on 390px and 1440px. Verified native anchors without JavaScript."
+    ],
+    "rollback": "Restore the GNT-026 source or reverse the patch."
   }
 ]

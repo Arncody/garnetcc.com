@@ -29,8 +29,6 @@
   --glass-btn-border: var(--site-theme-glass-button-border, var(--gray));
   --modal-bg: var(--site-theme-modal-background, var(--theme-bg));
   --modal-border: var(--site-theme-modal-border, var(--theme-border));
-  --footer-bg: var(--site-theme-footer-background, var(--footer-charcoal));
-  --footer-text: var(--site-theme-footer-text, var(--theme-white));
 
   --font-body: 1rem;
   --font-label: .875rem;
@@ -466,10 +464,12 @@ html[dir="rtl"] { --hero-direction: to left; }
 .site-shell .proj-row-empty { color: var(--theme-muted); }
 .site-shell :is(.about-panel .about-text, .proj-row-desc, .proj-row-meta, .article-meta) { color: var(--theme-muted); }
 
-/* The footer shares the page container, button sizing and SiteTheme colors. */
-.site-shell .site-footer {
+/* Shared across the footer and project index. */
+body.site-shell {
   --footer-bg: var(--footer-surface-override, var(--site-theme-footer-background, var(--footer-charcoal)));
   --footer-text: var(--footer-ink-override, var(--site-theme-footer-text, var(--theme-white)));
+}
+.site-shell .site-footer {
   --footer-muted: color-mix(in srgb, var(--footer-text) 75%, var(--footer-bg));
   --footer-divider: var(--footer-divider-override, color-mix(in srgb, var(--footer-text) 15%, var(--footer-bg)));
   background: var(--footer-bg) !important;

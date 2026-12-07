@@ -1,27 +1,22 @@
-.editorial-portfolio .portfolio-masthead {
-  --ed-ink: var(--project-dark-ink);
-  padding-block: calc(clamp(6rem, 9vw, 8rem) + env(safe-area-inset-top)) clamp(2.25rem, 5vw, 4.5rem);
-  background: var(--project-dark);
-  color: var(--ed-ink);
-}
-.portfolio-masthead .ed-kicker {
-  margin-block-end: .625rem;
-  color: var(--project-dark-muted);
-}
-.editorial-portfolio .portfolio-masthead h1 {
-  max-inline-size: 24ch;
-  margin: 0;
-  font-size: clamp(1.9rem, 4.8vw, 4.15rem);
+.editorial-page.editorial-portfolio {
+  --ed-canvas: var(--footer-bg);
+  --ed-ink: var(--footer-text);
+  --ed-muted: color-mix(in srgb, var(--ed-ink) 76%, var(--ed-canvas));
+  --ed-rule: color-mix(in srgb, var(--ed-ink) 22%, transparent);
+  --ed-accent: var(--ed-ink);
 }
 .portfolio-toolbar {
+  padding-block-start: calc(clamp(4.5rem, 6vw, 5.5rem) + env(safe-area-inset-top));
   border-block-end: 1px solid var(--ed-rule);
-  background: var(--project-light-surface);
 }
 .editorial-portfolio .ed-search-area {
   padding-block: clamp(.75rem, 1.75vw, 1.25rem);
 }
 .editorial-portfolio .ed-project-search {
-  border-color: color-mix(in srgb, var(--ed-muted) 75%, var(--project-light));
+  --ed-ink: var(--project-light-ink);
+  --ed-muted: var(--project-light-muted);
+  --ed-rule: var(--project-light-line);
+  border-color: var(--search-border, color-mix(in srgb, var(--ed-muted) 75%, var(--project-light)));
   background: var(--search-surface, var(--project-light));
   color-scheme: light;
 }
@@ -39,9 +34,8 @@
 
 .editorial-portfolio .ed-band {
   padding-block: clamp(1.5rem, 4.25vw, 3.5rem) clamp(2rem, 4.5vw, 3.75rem);
-  background: var(--project-light);
+  background: var(--ed-canvas);
 }
-.editorial-portfolio .ed-band-alt { background: var(--project-light-surface); }
 .editorial-portfolio .ed-heading {
   margin-block-end: clamp(1rem, 2vw, 1.75rem);
   font-size: clamp(1.35rem, 2.8vw, 2.25rem);
@@ -55,7 +49,7 @@
 }
 .editorial-portfolio .ed-project-cover {
   aspect-ratio: 1.55;
-  background: var(--project-light-surface);
+  background: color-mix(in srgb, var(--ed-ink) 8%, var(--ed-canvas));
 }
 .editorial-portfolio .ed-project-cover img { filter: none; }
 .editorial-portfolio :is(.ed-status, .ed-project-code) {

@@ -31,5 +31,6 @@
 | GNT-024 | P2 | Add subtle gallery navigation and an editable related-projects surface · requires GNT-023 | done |
 | GNT-025 | P1 | Audit the CMS and connect public colors and copy · requires GNT-024 | done |
 | GNT-026 | P2 | Integrate the About V2 design into the responsive site · requires GNT-025 | done |
+| GNT-027 | P2 | Streamline Projects and give About a photographic editorial layout · requires GNT-026 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

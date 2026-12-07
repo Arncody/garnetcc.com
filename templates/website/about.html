@@ -2,13 +2,21 @@
 {% block title %}{{ T.home_about_link }} | {{ site_settings.brand_name }}{% endblock %}
 {% block meta_description %}{% if sections.about_hero %}{% if is_en %}{{ sections.about_hero.content_en|default:sections.about_hero.content|truncatechars:160 }}{% else %}{{ sections.about_hero.content|truncatechars:160 }}{% endif %}{% else %}{{ site_settings.meta_description }}{% endif %}{% endblock %}
 {% block extra_head %}{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-026">
+<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-027">
 {% endblock %}
 {% block editorial_page_class %}editorial-about{% endblock %}
 {% block editorial_content %}
 {% with intro=sections.about_hero %}
 <section class="about-hero" aria-labelledby="about-title">
-  <div class="container about-hero-grid{% if intro.image %} about-hero-with-image{% endif %}">
+  <picture class="about-hero-media">
+    {% if intro.image %}
+      <img src="{{ intro.image.url }}" alt="" fetchpriority="high">
+    {% else %}
+      <source media="(max-width: 46rem)" srcset="{% static 'images/editorial/garnet-about-courtyard-mobile.webp' %}">
+      <img src="{% static 'images/editorial/garnet-about-courtyard.webp' %}" alt="" fetchpriority="high" width="1600" height="900">
+    {% endif %}
+  </picture>
+  <div class="container about-hero-grid">
     <div>
       {% if intro.subtitle or intro.subtitle_en %}
         <p class="ed-kicker"><bdi>{% if is_en %}{{ intro.subtitle_en|default:intro.subtitle }}{% else %}{{ intro.subtitle }}{% endif %}</bdi></p>
@@ -23,17 +31,25 @@
         <a class="ed-text-link" href="#story">{{ T.about_story_link }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>
       {% endif %}
     </div>
-    {% if intro.image %}
-      <img class="about-hero-image" src="{{ intro.image.url }}" alt="" fetchpriority="high">
-    {% endif %}
   </div>
 </section>
+{% endwith %}
+
+{% with story=sections.about_story %}
+{% if story %}
+<section class="about-band about-light about-story" id="story" data-about-section="story" aria-labelledby="brand-story">
+  <div class="container about-feature">
+    {% include "website/_about_heading.html" with section=story heading_id="brand-story" %}
+    {% if story.image %}<img class="about-band-image" src="{{ story.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+  </div>
+</section>
+{% endif %}
 {% endwith %}
 
 {% with philosophy=sections.about_philosophy %}
 {% if philosophy %}
 <section class="about-band" id="philosophy" data-about-section="philosophy" aria-labelledby="brand-philosophy">
-  <div class="container">
+  <div class="container about-feature">
     {% include "website/_about_heading.html" with section=philosophy heading_id="brand-philosophy" %}
     {% if philosophy.image %}<img class="about-band-image" src="{{ philosophy.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
   </div>
@@ -43,7 +59,7 @@
 
 {% with heading=sections.about_principles %}
 {% if heading %}
-<section class="about-band about-values" data-about-section="principles" aria-labelledby="brand-principles">
+<section class="about-band about-light about-values" data-about-section="principles" aria-labelledby="brand-principles">
   <div class="container">
     {% include "website/_about_heading.html" with section=heading heading_id="brand-principles" %}
     {% if principles %}
@@ -97,20 +113,9 @@
 </section>
 {% endif %}
 
-{% with story=sections.about_story %}
-{% if story %}
-<section class="about-band about-light" id="story" data-about-section="story" aria-labelledby="brand-story">
-  <div class="container">
-    {% include "website/_about_heading.html" with section=story heading_id="brand-story" %}
-    {% if story.image %}<img class="about-band-image" src="{{ story.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
-  </div>
-</section>
-{% endif %}
-{% endwith %}
-
 {% with quote=sections.about_quote %}
 {% if quote %}
-<section class="about-band" data-about-section="quote">
+<section class="about-band about-light about-quote" data-about-section="quote">
   <figure class="container ed-quote">
     <p class="ed-kicker">{% if is_en %}{{ quote.title_en|default:quote.title }}{% else %}{{ quote.title }}{% endif %}</p>
     <blockquote>
