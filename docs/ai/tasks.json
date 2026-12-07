@@ -631,5 +631,28 @@
       "2026-12-07: Local admin save confirmed one footer color feeds both portfolio lists. Tested independent search settings and CMS About image and colors on 390px and 1440px. Verified native anchors without JavaScript."
     ],
     "rollback": "Restore the GNT-026 source or reverse the patch."
+  },
+  {
+    "id": "GNT-028",
+    "priority": "P2",
+    "title": "Restore the split About opening",
+    "status": "done",
+    "depends_on": [
+      "GNT-027"
+    ],
+    "modules": [
+      "M01",
+      "M02"
+    ],
+    "acceptance": [
+      "Show the About photo beside the opening copy on desktop and below it on mobile",
+      "Preserve CMS images, responsive defaults and RTL/LTR",
+      "Verify image positions, loading, heading and page navigation"
+    ],
+    "verification_evidence": [
+      "2026-12-07: Django check and production static collection passed. Chromium passed 20 FA/EN and image combinations including both sides of the layout breakpoint and short landscape.",
+      "2026-12-07: Verified physical RTL and LTR image placement, single-column mobile order, correct responsive image source, CMS override, story anchor and Projects smoke check."
+    ],
+    "rollback": "Restore the GNT-027 About template and stylesheet."
   }
 ]

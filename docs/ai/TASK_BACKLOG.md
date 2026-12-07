@@ -32,5 +32,6 @@
 | GNT-025 | P1 | Audit the CMS and connect public colors and copy · requires GNT-024 | done |
 | GNT-026 | P2 | Integrate the About V2 design into the responsive site · requires GNT-025 | done |
 | GNT-027 | P2 | Streamline Projects and give About a photographic editorial layout · requires GNT-026 | done |
+| GNT-028 | P2 | Restore the split About opening · requires GNT-027 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

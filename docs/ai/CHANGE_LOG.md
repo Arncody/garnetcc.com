@@ -148,3 +148,8 @@
 - Start the project index with search and status navigation. Retain the localized document title and an accessible H1. Use the same editable footer background and base text variables across the index, both status sections and the footer.
 - Add a photographic About opening with original conceptual architecture and optimized mobile and desktop images. Keep CMS uploads as the higher-priority source. Follow the hero with the brand story and refine the responsive editorial sections.
 - Chromium verified Projects and About in 12 bilingual viewport cases, including landscape mobile and keyboard and native anchor navigation. Verified real admin footer and search overrides and existing About uploads. Django checks and production static collection passed.
+
+## 2026-12-07 — GNT-028 · Split About opening
+
+- Restore a side-by-side opening with the photo at the left in Persian and the right in English. Stack the photo under the copy on mobile. Use the existing responsive images and CMS-uploaded image.
+- Verified twenty Chromium layout and image cases across both languages, both sides of the responsive breakpoint and short landscape. The story link and Projects listing passed. Django checks and production static collection passed.

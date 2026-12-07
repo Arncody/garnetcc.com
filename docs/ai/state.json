@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-07",
-  "note": "GNT-027 complete after local verification on GNT-026. The project index shares the footer surface and About uses a responsive photographic opening. Live deployment verification remains open."
+  "note": "GNT-028 complete after local verification on GNT-027. The About opening displays its copy beside the image on desktop and above it on mobile. Live deployment verification remains open."
 }

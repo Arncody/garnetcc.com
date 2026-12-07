@@ -2,28 +2,18 @@
 {% block title %}{{ T.home_about_link }} | {{ site_settings.brand_name }}{% endblock %}
 {% block meta_description %}{% if sections.about_hero %}{% if is_en %}{{ sections.about_hero.content_en|default:sections.about_hero.content|truncatechars:160 }}{% else %}{{ sections.about_hero.content|truncatechars:160 }}{% endif %}{% else %}{{ site_settings.meta_description }}{% endif %}{% endblock %}
 {% block extra_head %}{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-027">
+<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-028">
 {% endblock %}
 {% block editorial_page_class %}editorial-about{% endblock %}
 {% block editorial_content %}
 {% with intro=sections.about_hero %}
 <section class="about-hero" aria-labelledby="about-title">
-  <picture class="about-hero-media">
-    {% if intro.image %}
-      <img src="{{ intro.image.url }}" alt="" fetchpriority="high">
-    {% else %}
-      <source media="(max-width: 46rem)" srcset="{% static 'images/editorial/garnet-about-courtyard-mobile.webp' %}">
-      <img src="{% static 'images/editorial/garnet-about-courtyard.webp' %}" alt="" fetchpriority="high" width="1600" height="900">
-    {% endif %}
-  </picture>
   <div class="container about-hero-grid">
-    <div>
+    <div class="about-hero-copy">
       {% if intro.subtitle or intro.subtitle_en %}
         <p class="ed-kicker"><bdi>{% if is_en %}{{ intro.subtitle_en|default:intro.subtitle }}{% else %}{{ intro.subtitle }}{% endif %}</bdi></p>
       {% endif %}
       <h1 id="about-title">{% if is_en %}{% firstof intro.title_en intro.title T.home_about_link %}{% else %}{% firstof intro.title T.home_about_link %}{% endif %}</h1>
-    </div>
-    <div class="about-hero-detail">
       {% if intro.content or intro.content_en %}
         <div class="ed-body">{% if is_en %}{{ intro.content_en|default:intro.content|linebreaks }}{% else %}{{ intro.content|linebreaks }}{% endif %}</div>
       {% endif %}
@@ -31,6 +21,14 @@
         <a class="ed-text-link" href="#story">{{ T.about_story_link }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>
       {% endif %}
     </div>
+    <picture class="about-hero-media">
+      {% if intro.image %}
+        <img src="{{ intro.image.url }}" alt="" fetchpriority="high">
+      {% else %}
+        <source media="(max-width: 46rem)" srcset="{% static 'images/editorial/garnet-about-courtyard-mobile.webp' %}">
+        <img src="{% static 'images/editorial/garnet-about-courtyard.webp' %}" alt="" fetchpriority="high" width="1600" height="900">
+      {% endif %}
+    </picture>
   </div>
 </section>
 {% endwith %}
