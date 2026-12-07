@@ -1,0 +1,11 @@
+<div class="about-split">
+  <div>
+    {% if section.subtitle or section.subtitle_en %}
+      <p class="ed-kicker">{% if is_en %}{{ section.subtitle_en|default:section.subtitle }}{% else %}{{ section.subtitle }}{% endif %}</p>
+    {% endif %}
+    <h2 class="ed-heading" id="{{ heading_id }}">{% if is_en %}{{ section.title_en|default:section.title }}{% else %}{{ section.title }}{% endif %}</h2>
+  </div>
+  {% if section.content or section.content_en %}
+    <div class="ed-body">{% if is_en %}{{ section.content_en|default:section.content|linebreaks }}{% else %}{{ section.content|linebreaks }}{% endif %}</div>
+  {% endif %}
+</div>

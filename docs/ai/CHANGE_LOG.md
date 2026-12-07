@@ -136,3 +136,9 @@
 - Add a permission-aware appearance and content directory, searchable field groups, and an editable bilingual interface copy registry. Use the same values for the browser and Django request feedback. Add migration 0022 to store overrides without rewriting existing copy.
 - Wire saved colors to the header, newsletter, sections of About, gallery, portfolio search and progress. Repair priority between default CSS and component settings.
 - Django checks and production-mode static collection passed. Migration 0022 applied, reverted and reapplied on a fixture. Verified 26 real color saves, bilingual copy and reset, legacy override preservation and permission-restricted admin links. Chromium verified both languages across five widths and the admin filter. Submitted purchase and newsletter forms in both languages and verified persisted records and the localized server error.
+
+## 2026-12-07 — GNT-026 · About V2 layout
+
+- Redesign the About route using the existing site shell, charcoal and ivory palette, responsive editorial grids and stored bilingual content. Use a photo only when one is uploaded. Repair the About route when the supplied source lacks the old fallback images.
+- Add bilingual leadership and capability records, editable headings and color controls through migration 0023. New entries start inactive. Optional sections appear when their heading and at least one entry are active.
+- Chromium passed 20 FA/EN viewport checks at 320, 390, 768, 1024 and 1440 pixels covering missing and uploaded photos, CMS publication and colors, the shared request modal and project navigation. Django checks, production static collection and applying, reverting and reapplying migration 0023 passed on fixture data.

@@ -583,5 +583,29 @@
       "2026-11-24: Verified 26 real admin color edits and bilingual text edits, reset, permissions, legacy data retention, 10 responsive Chromium contexts, both forms and persistence, Django checks, collectstatic and apply/revert/reapply of migration 0022."
     ],
     "rollback": "Restore GNT-024 source. New optional interface-copy column can stay through code rollback."
+  },
+  {
+    "id": "GNT-026",
+    "priority": "P2",
+    "title": "Integrate the About V2 design into the responsive site",
+    "status": "done",
+    "depends_on": [
+      "GNT-025"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Match the site shell and integrate the About V2 visual order",
+      "Preserve existing copy and editable colors, and provide optional staff and capabilities records",
+      "Verify FA/EN, mobile and desktop, both with and without editorial media"
+    ],
+    "verification_evidence": [
+      "2026-12-07: Production-mode Django checks and static collection passed. Migration 0023 applied, reversed and reapplied on SQLite.",
+      "2026-12-07: Chromium passed 20 About configurations in FA/EN and five viewports, covering the supplied archive without media and CMS-edited sections with photos and no-photo rows. Verified actual admin publish, colors, shared request modal and Projects route."
+    ],
+    "rollback": "Restore the supplied GAR.zip source or reverse the patch. Back up any new About content before reversing migration 0023."
   }
 ]

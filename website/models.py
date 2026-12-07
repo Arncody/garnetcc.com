@@ -518,6 +518,45 @@ class PhilosophyFeature(models.Model):
         return self.title
 
 
+class AboutLeader(models.Model):
+    """Leadership profile shown on the About page when published."""
+
+    name = models.CharField("نام", max_length=150)
+    name_en = models.CharField("نام (EN)", max_length=150, blank=True)
+    role = models.CharField("سمت", max_length=150)
+    role_en = models.CharField("سمت (EN)", max_length=150, blank=True)
+    portrait = models.ImageField("عکس", upload_to="sections/leadership/", validators=IMAGE_VALIDATORS, blank=True)
+    order = models.PositiveIntegerField("ترتیب نمایش", default=0)
+    is_active = models.BooleanField("نمایش در سایت", default=False)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "مدیر گارنت"
+        verbose_name_plural = "مدیران گارنت"
+
+    def __str__(self):
+        return self.name
+
+
+class AboutCapability(models.Model):
+    """An approved capability in the About page's capabilities list."""
+
+    title = models.CharField("عنوان", max_length=150)
+    title_en = models.CharField("عنوان (EN)", max_length=150, blank=True)
+    description = models.TextField("توضیح", max_length=400)
+    description_en = models.TextField("توضیح (EN)", max_length=400, blank=True)
+    order = models.PositiveIntegerField("ترتیب نمایش", default=0)
+    is_active = models.BooleanField("نمایش در سایت", default=False)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "توانمندی گارنت"
+        verbose_name_plural = "توانمندی‌های گارنت"
+
+    def __str__(self):
+        return self.title
+
+
 class SiteSection(models.Model):
     """
     بخش‌های متنی/محتوایی قابل مدیریت سایت (About، فلسفه طراحی، CTA و ...).
@@ -534,6 +573,8 @@ class SiteSection(models.Model):
     KEY_ABOUT_STORY = "about_story"
     KEY_ABOUT_PHILOSOPHY = "about_philosophy"
     KEY_ABOUT_PRINCIPLES = "about_principles"
+    KEY_ABOUT_LEADERSHIP = "about_leadership"
+    KEY_ABOUT_CAPABILITIES = "about_capabilities"
     KEY_ABOUT_QUOTE = "about_quote"
     KEY_ABOUT_CTA = "about_cta"
     KEY_CHOICES = [
@@ -544,6 +585,8 @@ class SiteSection(models.Model):
         (KEY_ABOUT_STORY, "درباره گارنت — داستان برند"),
         (KEY_ABOUT_PHILOSOPHY, "درباره گارنت — فلسفه و تصویر"),
         (KEY_ABOUT_PRINCIPLES, "درباره گارنت — مقدمه اصول"),
+        (KEY_ABOUT_LEADERSHIP, "درباره گارنت — مقدمه مدیران"),
+        (KEY_ABOUT_CAPABILITIES, "درباره گارنت — مقدمه توانمندی‌ها"),
         (KEY_ABOUT_QUOTE, "درباره گارنت — نقل‌قول"),
         (KEY_ABOUT_CTA, "درباره گارنت — بخش پایانی"),
         (KEY_ABOUT, "معرفی شرکت (About)"),

@@ -13,7 +13,9 @@ from django.views.decorators.http import require_http_methods
 from django.http import HttpResponseRedirect
 from django.utils.http import url_has_allowed_host_and_scheme
 
-from .models import HeroSection, Project, SiteSection, PhilosophyFeature, NewsletterSubscriber
+from .models import (
+    AboutCapability, AboutLeader, HeroSection, NewsletterSubscriber, PhilosophyFeature, Project, SiteSection,
+)
 from .context_processors import site_copy
 from .forms import ConsultationForm, NewsletterSubscriptionForm
 
@@ -167,10 +169,13 @@ def about(request):
     sections = _editorial_sections(
         SiteSection.KEY_ABOUT_HERO, SiteSection.KEY_ABOUT_STORY, SiteSection.KEY_ABOUT_PHILOSOPHY,
         SiteSection.KEY_ABOUT_PRINCIPLES, SiteSection.KEY_ABOUT_QUOTE, SiteSection.KEY_ABOUT_CTA,
+        SiteSection.KEY_ABOUT_LEADERSHIP, SiteSection.KEY_ABOUT_CAPABILITIES,
     )
     return render(request, "website/about.html", {
         "sections": sections,
         "principles": PhilosophyFeature.objects.filter(is_active=True),
+        "leaders": AboutLeader.objects.filter(is_active=True) if SiteSection.KEY_ABOUT_LEADERSHIP in sections else (),
+        "capabilities": AboutCapability.objects.filter(is_active=True) if SiteSection.KEY_ABOUT_CAPABILITIES in sections else (),
     })
 
 

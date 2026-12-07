@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from .models import (
-    SiteSettings, HeroSection, Project, ProjectImage,
+    AboutCapability, AboutLeader, SiteSettings, HeroSection, Project, ProjectImage,
     PhilosophyFeature, SiteSection, ConsultationRequest, CompanyCatalog, SiteTheme, SiteTexts, MenuItem, MenuSubItem, NewsletterSubscriber
 )
 from .interface_copy import COPY_GROUPS
@@ -152,6 +152,8 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
             ("معرفی، پرتفولیو و پروژه‌های بیشتر", SiteSection, False),
             ("متن، عکس و گالری هر پروژه", Project, False),
             ("اصول صفحه درباره گارنت", PhilosophyFeature, False),
+            ("مدیران گارنت", AboutLeader, False),
+            ("توانمندی‌های گارنت", AboutCapability, False),
             ("فایل کاتالوگ شرکت", CompanyCatalog, False),
         )
         context["appearance_links"] = []
@@ -242,6 +244,32 @@ class PhilosophyFeatureAdmin(admin.ModelAdmin):
     list_display=("title","title_en","order","is_active"); list_editable=("order","is_active"); search_fields=("title","title_en","description","description_en"); ordering=("order",)
     fieldsets=(("فارسی",{"fields":("icon_glyph","title","description")}), ("English",{"fields":("title_en","description_en")}), ("نمایش",{"fields":("order","is_active")}))
 
+@admin.register(AboutLeader)
+class AboutLeaderAdmin(admin.ModelAdmin):
+    list_display = ("name", "role", "order", "is_active")
+    list_editable = ("order", "is_active")
+    list_filter = ("is_active",)
+    search_fields = ("name", "name_en", "role", "role_en")
+    fieldsets = (
+        ("فارسی", {"fields": ("name", "role")}),
+        ("English", {"fields": ("name_en", "role_en")}),
+        ("عکس و انتشار", {"fields": ("portrait", "order", "is_active")}),
+    )
+
+
+@admin.register(AboutCapability)
+class AboutCapabilityAdmin(admin.ModelAdmin):
+    list_display = ("title", "order", "is_active")
+    list_editable = ("order", "is_active")
+    list_filter = ("is_active",)
+    search_fields = ("title", "title_en", "description", "description_en")
+    fieldsets = (
+        ("فارسی", {"fields": ("title", "description")}),
+        ("English", {"fields": ("title_en", "description_en")}),
+        ("انتشار", {"fields": ("order", "is_active")}),
+    )
+
+
 RETIRED_SITE_SECTIONS = {SiteSection.KEY_PROJECTS_NOTE, SiteSection.KEY_CTA, SiteSection.KEY_WHY_GARNET}
 
 
@@ -276,7 +304,8 @@ class SiteSectionAdmin(admin.ModelAdmin):
                 labels, image = ("title", "content", "quote_text", "quote_author"), ()
             else:
                 labels = ("title", "subtitle", "content")
-                if obj.key == SiteSection.KEY_ABOUT_PRINCIPLES:
+                if obj.key in {SiteSection.KEY_ABOUT_PRINCIPLES, SiteSection.KEY_ABOUT_LEADERSHIP,
+                               SiteSection.KEY_ABOUT_CAPABILITIES}:
                     image = ()
         return fields + [
             ("فارسی", {"fields": labels}),

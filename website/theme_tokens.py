@@ -280,25 +280,27 @@ GROUPS = [
         Token("gallery_close_ink", "رنگ ضربدر بستن", OFF_WHITE, ".project-gallery-viewer{--viewer-close-ink:{v}}"),
     ]),
     Group("editorial_pages", "رنگ صفحه درباره گارنت",
-          "رنگ‌های محتوای صفحه درباره گارنت. هدر و فوتر از کنترل‌های مشترک خود استفاده می‌کنند.", [
-        Token("editorial_canvas", "رنگ زمینه و انتهای تصویر آغاز صفحه", "#101411", ".editorial-about{--ed-theme-canvas:{v}}"),
-        Token("editorial_volume", "رنگ عمق بخش‌ها و زمینه کارت‌ها", "#263028", ".editorial-about{--ed-theme-volume:{v}}"),
-        Token("editorial_ink", "رنگ تیترها و دکمه‌های متنی", "#F4F3EF", ".editorial-about{--ed-theme-ink:{v}}"),
-        Token("editorial_muted", "رنگ توضیحات", "#C1C8BF", ".editorial-about{--ed-theme-muted:{v}}"),
-        Token("editorial_accent", "رنگ تأکیدی و نوار پیشرفت", "#C6BCA9", ".editorial-about{--ed-theme-accent:{v}}"),
+          "پالت عمومی صفحه و زمینه آغاز صفحه.", [
+        Token("editorial_canvas", "رنگ زمینه و بخش آغاز صفحه", CHARCOAL, ".editorial-about{--ed-theme-canvas:{v}}"),
+        Token("editorial_volume", "رنگ سطح کارت‌های توانمندی", "#252423", ".editorial-about{--ed-theme-volume:{v}}"),
+        Token("editorial_ink", "رنگ تیترها و دکمه‌های متنی", OFF_WHITE, ".editorial-about{--ed-theme-ink:{v}}"),
+        Token("editorial_muted", "رنگ توضیحات", "#CCC9C1", ".editorial-about{--ed-theme-muted:{v}}"),
+        Token("editorial_accent", "رنگ برچسب‌های بالای تیتر", "#D0C8B9", ".editorial-about{--ed-theme-accent:{v}}"),
     ]),
     Group("about_sections", "رنگ بخش‌های صفحه درباره گارنت",
-          "زمینه، تیتر و توضیح هر بخش به‌صورت جداگانه. فیلد خالی از پالت صفحه درباره استفاده می‌کند.", [
+          "زمینه، تیتر و توضیح هر بخش به‌صورت جداگانه. فیلد خالی از پالت همان بخش استفاده می‌کند.", [
         Token(f"about_{key}_{part}", f"{label} — {part_label}", color,
               f".editorial-about [data-about-section={key}]{{{property_name}:{{v}}}}")
-        for key, label in (
-            ("story", "داستان برند"), ("philosophy", "فلسفه و تصویر"),
-            ("principles", "اصول"), ("quote", "نقل‌قول"), ("cta", "بخش پایانی"),
+        for key, label, light in (
+            ("story", "داستان برند", True), ("philosophy", "فلسفه و تصویر", False),
+            ("principles", "اصول", False), ("leadership", "مدیران", True),
+            ("capabilities", "توانمندی‌ها", False), ("quote", "نقل‌قول", False),
+            ("cta", "بخش پایانی", False),
         )
         for part, part_label, color, property_name in (
-            ("bg", "زمینه", "#101411", "--about-band-bg"),
-            ("ink", "تیتر و دکمه", "#F4F3EF", "--ed-ink"),
-            ("muted", "توضیحات", "#C1C8BF", "--ed-muted"),
+            ("bg", "زمینه", "#F4F1EA" if light else CHARCOAL, "--about-band-bg"),
+            ("ink", "تیتر و دکمه", CHARCOAL if light else OFF_WHITE, "--ed-ink"),
+            ("muted", "توضیحات", "#55534F" if light else "#CCC9C1", "--ed-muted"),
         )
     ]),
     Group("project_controls", "جست‌وجو، کارت‌ها و پیشرفت پروژه",

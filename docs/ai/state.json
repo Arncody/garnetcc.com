@@ -3,6 +3,6 @@
   "project": "GARNET",
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
-  "last_update": "2026-11-24",
-  "note": "GNT-025 completed after local verification on GNT-024. The CMS directory exposes searchable active theme and bilingual copy settings. The new interface-copy migration was tested. Live deployment verification and historical GNT-005 tracking remain open."
+  "last_update": "2026-12-07",
+  "note": "GNT-026 is complete after local verification on the supplied GAR.zip. About V2 is bilingual, responsive and integrates with the existing CMS and site shell. Live deployment verification remains open."
 }
