@@ -3,6 +3,6 @@
   "project": "GARNET",
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
-  "last_update": "2026-12-07",
-  "note": "GNT-028 complete after local verification on GNT-027. The About opening displays its copy beside the image on desktop and above it on mobile. Live deployment verification remains open."
+  "last_update": "2026-12-19",
+  "note": "GNT-029 completed after restoring GNT-026 to GNT-028 on the supplied GNT-025 archive. Django, Chromium and CMS changes verified locally. Deployment verification remains open."
 }

@@ -26,10 +26,10 @@ COPY_GROUPS = {
         ("project_clear_search", "پیوند پاک‌کردن جست‌وجو", "پاک‌کردن جست‌وجو", "Clear search"),
     ),
     "جزئیات پروژه و گالری": (
-        ("project_code", "عنوان کد پروژه", "کد پروژه", "Project code"),
         ("project_location", "عنوان موقعیت", "موقعیت", "Location"),
         ("project_year", "عنوان سال", "سال", "Year"),
         ("project_progress", "عنوان پیشرفت اجرایی", "پیشرفت اجرایی", "Construction progress"),
+        ("project_progress_gallery_title", "عنوان گالری پیشرفت پروژه", "گالری پیشرفت پروژه", "Construction progress gallery"),
         ("project_current_stage", "عنوان مرحله فعلی", "مرحلهٔ فعلی", "Current stage"),
         ("gallery_enlarge", "برچسب بزرگ‌نمایی", "بزرگ‌نمایی", "Enlarge"),
         ("gallery_collapse", "برچسب کوچک‌کردن عکس", "کوچک‌کردن عکس", "Collapse photo"),

@@ -2,7 +2,7 @@
 {% block title %}{{ T.home_about_link }} | {{ site_settings.brand_name }}{% endblock %}
 {% block meta_description %}{% if sections.about_hero %}{% if is_en %}{{ sections.about_hero.content_en|default:sections.about_hero.content|truncatechars:160 }}{% else %}{{ sections.about_hero.content|truncatechars:160 }}{% endif %}{% else %}{{ site_settings.meta_description }}{% endif %}{% endblock %}
 {% block extra_head %}{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-028">
+<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-029">
 {% endblock %}
 {% block editorial_page_class %}editorial-about{% endblock %}
 {% block editorial_content %}
@@ -77,7 +77,7 @@
 {% endwith %}
 
 {% if leaders %}
-<section class="about-band about-light" id="leadership" data-about-section="leadership" aria-labelledby="about-leadership-title">
+<section class="about-band about-footer-tone" id="leadership" data-about-section="leadership" aria-labelledby="about-leadership-title">
   <div class="container">
     {% include "website/_about_heading.html" with section=sections.about_leadership heading_id="about-leadership-title" %}
     <ul class="about-grid about-leaders" role="list">
@@ -96,7 +96,7 @@
 {% endif %}
 
 {% if capabilities %}
-<section class="about-band" id="capabilities" data-about-section="capabilities" aria-labelledby="about-capabilities-title">
+<section class="about-band about-footer-tone" id="capabilities" data-about-section="capabilities" aria-labelledby="about-capabilities-title">
   <div class="container">
     {% include "website/_about_heading.html" with section=sections.about_capabilities heading_id="about-capabilities-title" %}
     <ul class="about-grid about-capabilities" role="list">
@@ -113,7 +113,7 @@
 
 {% with quote=sections.about_quote %}
 {% if quote %}
-<section class="about-band about-light about-quote" data-about-section="quote">
+<section class="about-band about-footer-tone about-quote" data-about-section="quote">
   <figure class="container ed-quote">
     <p class="ed-kicker">{% if is_en %}{{ quote.title_en|default:quote.title }}{% else %}{{ quote.title }}{% endif %}</p>
     <blockquote>

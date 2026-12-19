@@ -288,13 +288,12 @@ GROUPS = [
         Token("editorial_accent", "رنگ برچسب‌های بالای تیتر", "#D0C8B9", ".editorial-about{--ed-theme-accent:{v}}"),
     ]),
     Group("about_sections", "رنگ بخش‌های صفحه درباره گارنت",
-          "زمینه، تیتر و توضیح هر بخش به‌صورت جداگانه. فیلد خالی از پالت همان بخش استفاده می‌کند.", [
+          "رنگ بخش‌های مستقل. زمینه و رنگ پایه از مدیران تا بیانیه گارنت در گروه «فوتر» تنظیم می‌شود.", [
         Token(f"about_{key}_{part}", f"{label} — {part_label}", color,
               f".editorial-about [data-about-section={key}]{{{property_name}:{{v}}}}")
         for key, label, light in (
             ("story", "داستان برند", True), ("philosophy", "فلسفه و تصویر", False),
-            ("principles", "اصول", True), ("leadership", "مدیران", True),
-            ("capabilities", "توانمندی‌ها", False), ("quote", "نقل‌قول", True),
+            ("principles", "اصول ما", True),
             ("cta", "بخش پایانی", False),
         )
         for part, part_label, color, property_name in (
@@ -315,8 +314,8 @@ GROUPS = [
         Token("project_progress_fill", "رنگ خط پیشرفت و عدد درصد", OFF_WHITE, ".editorial-detail .ed-progress{--ed-accent:{v}}"),
     ]),
     Group("footer", "⬛ فوتر (پایین سایت)", "رنگ زمینه، تیترها، لینک‌ها، آیکون‌ها و فرم خبرنامه.", [
-        Token("footer_bg", "پس‌زمینه فوتر و فهرست پروژه‌ها", PALETTE["footer-charcoal"], "body.site-shell{--footer-surface-override:{v}}"),
-        Token("footer_text", "متن پایه فوتر و فهرست پروژه‌ها", "#FFFFFF", "body.site-shell{--footer-ink-override:{v}}"),
+        Token("footer_bg", "پس‌زمینه مشترک فوتر، فهرست پروژه‌ها و درباره گارنت (مدیران تا بیانیه)", PALETTE["footer-charcoal"], "body.site-shell{--footer-surface-override:{v}}"),
+        Token("footer_text", "رنگ متن پایه مشترک فوتر، فهرست پروژه‌ها و درباره گارنت (مدیران تا بیانیه)", "#FFFFFF", "body.site-shell{--footer-ink-override:{v}}"),
         Token("footer_heading", "تیترهای ستون‌های فوتر", "#FFFFFF", ".site-footer .footer-col h2{color:{v}!important}"),
         Token("footer_link", "لینک‌ها و متن ستون‌ها", "rgba(255,255,255,.66)",
               ".site-footer .footer-grid-reference .footer-col-body>a,.site-footer .footer-grid-reference .footer-col-body>p{color:{v}!important}"),

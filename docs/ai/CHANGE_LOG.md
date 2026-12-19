@@ -153,3 +153,11 @@
 
 - Restore a side-by-side opening with the photo at the left in Persian and the right in English. Stack the photo under the copy on mobile. Use the existing responsive images and CMS-uploaded image.
 - Verified twenty Chromium layout and image cases across both languages, both sides of the responsive breakpoint and short landscape. The story link and Projects listing passed. Django checks and production static collection passed.
+
+## 2026-12-19 — GNT-029 · Project progress gallery and About CMS
+
+- The submitted GAR.zip contained GNT-025. Reapplied the verified GNT-026, GNT-027 and GNT-028 delivery patches to preserve the published layouts and About media. Prepared a patch for each baseline.
+- Apply the themed foreground to project facts. Remove displayed project codes from detail pages while retaining existing project data and code search.
+- Add an explicit progress category, separate gallery and localized heading. Previous photo categories stay in the main gallery. Progress photos are excluded from the implicit project cover. Both galleries have independent controls, gestures and CSS fallback.
+- Link directly to bilingual About sections and principle cards from the CMS directory. Use the footer background and base text for leadership, capabilities and the Garnet statement, including saved footer overrides.
+- Passed Django checks, collectstatic, JavaScript syntax, migration 0024 forward/reverse/forward, admin form saves and permissions, and Chromium in ten responsive FA/EN cases. Verified two independent galleries, single-photo controls, no-JavaScript expansion, computed contrast, actual CMS copy and theme changes, project search and opening/closing the purchase form. Verification used synthetic local data.

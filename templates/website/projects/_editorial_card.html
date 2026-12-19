@@ -9,7 +9,7 @@
         {% if project.status == "completed" %}{{ T.status_completed }}
         {% else %}{{ T.status_ongoing }}{% endif %}
       </span>
-      {% if project.code %}<bdi class="ed-project-code">{{ project.code }}</bdi>{% endif %}
+      {% if project.code and not hide_code %}<bdi class="ed-project-code">{{ project.code }}</bdi>{% endif %}
     </div>
     <div class="ed-project-meta">
       <div>

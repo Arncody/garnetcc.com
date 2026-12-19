@@ -3,7 +3,7 @@
 {% block meta_description %}{% if is_en %}{{ project.short_description_en|default:project.short_description }}{% else %}{{ project.short_description }}{% endif %}{% endblock %}
 {% block extra_head %}
   {{ block.super }}
-  {% if gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-025">{% endif %}
+  {% if gallery or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-029">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
 {% block editorial_content %}
@@ -19,7 +19,6 @@
         <p class="ed-body">{% if is_en %}{{ project.short_description_en|default:project.short_description }}{% else %}{{ project.short_description }}{% endif %}</p>
       {% endif %}
       <dl class="ed-facts">
-        {% if project.code %}<div><dt>{{ T.project_code }}</dt><dd><bdi>{{ project.code }}</bdi></dd></div>{% endif %}
         {% if project.location or project.location_en %}<div><dt>{{ T.project_location }}</dt><dd>{% if is_en %}{{ project.location_en|default:project.location }}{% else %}{{ project.location }}{% endif %}</dd></div>{% endif %}
         <div><dt>{{ T.project_status }}</dt><dd>{% if project.status == 'completed' %}{{ T.status_completed }}{% else %}{{ T.status_ongoing }}{% endif %}</dd></div>
         {% if project.year %}<div><dt>{{ T.project_year }}</dt><dd><bdi>{{ project.year|unlocalize }}</bdi></dd></div>{% endif %}
@@ -46,10 +45,11 @@
       {% endif %}
 
       {% with catalog=project.public_catalog %}
-      {% if project.purchase_request_enabled or gallery or catalog %}
+      {% if project.purchase_request_enabled or gallery or progress_gallery or catalog %}
       <div class="ed-actions">
         {% if project.purchase_request_enabled %}<button type="button" class="ed-btn ed-btn-solid" data-consult-open>{{ T.project_buy_label }} {% icon "arrow-up-right" 17 %}</button>{% endif %}
         {% if gallery %}<a class="ed-btn" href="#project-gallery">{{ T.project_gallery_title }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>{% endif %}
+        {% if progress_gallery %}<a class="ed-btn" href="#project-progress-gallery">{{ T.project_progress_gallery_title }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>{% endif %}
         {% if catalog %}<a class="ed-btn" href="{{ catalog.url }}" target="_blank" rel="noopener">{{ T.project_catalog_button_text }} {% icon "download" 17 %}</a>{% endif %}
       </div>
       {% endif %}
@@ -59,7 +59,6 @@
     {% if cover %}
     <figure class="ed-detail-cover">
       <img src="{{ cover.url }}" alt="{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}" fetchpriority="high">
-      {% if project.code %}<figcaption><bdi>{{ project.code }}</bdi></figcaption>{% endif %}
     </figure>
     {% endif %}
     {% endwith %}
@@ -84,11 +83,19 @@
       </div>
     </section>
     {% endif %}
-    {% if gallery %}{% include "website/projects/_gallery_viewer.html" %}{% endif %}
+    {% if gallery %}{% include "website/projects/_gallery_viewer.html" with photos=gallery gallery_id="project-gallery" gallery_title=T.project_gallery_title %}{% endif %}
   </div>
 </div>
 {% endif %}
 {% endwith %}
+
+{% if progress_gallery %}
+<div class="ed-band ed-detail-progress-gallery">
+  <div class="container">
+    {% include "website/projects/_gallery_viewer.html" with photos=progress_gallery gallery_id="project-progress-gallery" gallery_title=T.project_progress_gallery_title %}
+  </div>
+</div>
+{% endif %}
 
 {% if related_section %}
 <section class="ed-band ed-band-alt ed-related">
@@ -104,7 +111,7 @@
     </div>
     {% if related_projects %}
       <div class="ed-project-grid ed-project-grid-related">
-        {% for item in related_projects %}{% include "website/projects/_editorial_card.html" with project=item %}{% endfor %}
+        {% for item in related_projects %}{% include "website/projects/_editorial_card.html" with project=item hide_code=True %}{% endfor %}
       </div>
     {% endif %}
   </div>
@@ -112,5 +119,5 @@
 {% endif %}
 {% endblock %}
 {% block extra_scripts %}
-  {% if gallery %}<script src="{% static 'js/editorial-gallery.js' %}?v=GNT-024" defer></script>{% endif %}
+  {% if gallery or progress_gallery %}<script src="{% static 'js/editorial-gallery.js' %}?v=GNT-029" defer></script>{% endif %}
 {% endblock %}

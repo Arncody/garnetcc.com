@@ -1,39 +1,37 @@
 {% load site_icons %}
-<section class="project-gallery" id="project-gallery" aria-labelledby="gallery-title">
-  <h2 class="ed-heading" id="gallery-title">{{ T.project_gallery_title }}</h2>
+<section class="project-gallery" id="{{ gallery_id }}" data-project-gallery aria-labelledby="{{ gallery_id }}-title">
+  <h2 class="ed-heading" id="{{ gallery_id }}-title">{{ gallery_title }}</h2>
   <div class="project-gallery-grid">
-    {% for image in gallery %}
-      {% if image.image %}
-        {% if is_en %}
-          {% firstof image.caption_en image.caption as caption %}
-          {% firstof image.description_en image.description as description %}
-          {% firstof caption project.title_en project.title as image_label %}
-        {% else %}
-          {% firstof image.caption as caption %}
-          {% firstof image.description as description %}
-          {% firstof caption project.title as image_label %}
-        {% endif %}
-        <figure class="project-gallery-tile" id="project-gallery-image-{{ image.pk }}">
-          <a class="project-gallery-preview" href="#project-gallery-image-{{ image.pk }}" data-gallery-image
-             aria-label="{{ T.gallery_enlarge }} — {{ image_label }}">
-            <img src="{{ image.image.url }}" alt="{{ image_label }}" loading="lazy" decoding="async">
-            <span class="project-gallery-enlarge" aria-hidden="true">{% icon "arrow-up-right" 18 %}</span>
-          </a>
-          {% if caption or description %}
-          <figcaption class="project-gallery-caption">
-            {% if caption %}<span>{{ caption }}</span>{% endif %}
-            {% if description %}<span data-gallery-description>{{ description }}</span>{% endif %}
-          </figcaption>
-          {% endif %}
-          <a class="project-gallery-collapse" data-gallery-collapse href="#project-gallery">{{ T.gallery_collapse }}</a>
-        </figure>
+    {% for image in photos %}
+      {% if is_en %}
+        {% firstof image.caption_en image.caption as caption %}
+        {% firstof image.description_en image.description as description %}
+        {% firstof caption project.title_en project.title as image_label %}
+      {% else %}
+        {% firstof image.caption as caption %}
+        {% firstof image.description as description %}
+        {% firstof caption project.title as image_label %}
       {% endif %}
+      <figure class="project-gallery-tile" id="{{ gallery_id }}-image-{{ image.pk }}">
+        <a class="project-gallery-preview" href="#{{ gallery_id }}-image-{{ image.pk }}" data-gallery-image
+           aria-label="{{ T.gallery_enlarge }} — {{ image_label }}">
+          <img src="{{ image.image.url }}" alt="{{ image_label }}" loading="lazy" decoding="async">
+          <span class="project-gallery-enlarge" aria-hidden="true">{% icon "arrow-up-right" 18 %}</span>
+        </a>
+        {% if caption or description %}
+        <figcaption class="project-gallery-caption">
+          {% if caption %}<span>{{ caption }}</span>{% endif %}
+          {% if description %}<span data-gallery-description>{{ description }}</span>{% endif %}
+        </figcaption>
+        {% endif %}
+        <a class="project-gallery-collapse" data-gallery-collapse href="#{{ gallery_id }}">{{ T.gallery_collapse }}</a>
+      </figure>
     {% endfor %}
   </div>
 
-  <dialog class="project-gallery-viewer" id="project-gallery-viewer" aria-label="{{ T.project_gallery_title }}"
+  <dialog class="project-gallery-viewer" aria-labelledby="{{ gallery_id }}-title"
           data-gallery-total-label="{{ T.gallery_of }}">
-    <p class="sr-only" id="gallery-navigation-help">
+    <p class="sr-only" id="{{ gallery_id }}-help">
       {{ T.gallery_help }}
     </p>
     <div class="project-viewer-frame">

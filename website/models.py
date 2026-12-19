@@ -438,8 +438,10 @@ class Project(models.Model):
         """تصویر نمایش در کارت‌ها: تصویر اصلی، یا نخستین تصویر گالری اگر تصویر اصلی نباشد."""
         if self.main_image:
             return self.main_image
-        first = next(iter(self.images.all()), None)
-        return first.image if first else None
+        return next((
+            item.image for item in self.images.all()
+            if item.image and item.category != ProjectImage.CATEGORY_PROGRESS
+        ), None)
 
     @property
     def features(self):
@@ -471,11 +473,13 @@ class ProjectImage(models.Model):
     CATEGORY_LOBBY = "lobby"
     CATEGORY_INTERIOR = "interior"
     CATEGORY_OTHER = "other"
+    CATEGORY_PROGRESS = "progress"
     CATEGORY_CHOICES = [
         (CATEGORY_EXTERIOR, "نمای بیرونی"),
         (CATEGORY_LOBBY, "مشاعات و لابی"),
         (CATEGORY_INTERIOR, "فضای داخلی واحدها"),
         (CATEGORY_OTHER, "سایر"),
+        (CATEGORY_PROGRESS, "پیشرفت پروژه (گالری جداگانه)"),
     ]
 
     project = models.ForeignKey(Project, related_name="images", on_delete=models.CASCADE, verbose_name="پروژه")
@@ -584,10 +588,10 @@ class SiteSection(models.Model):
         (KEY_ABOUT_HERO, "درباره گارنت — تصویر و تیتر آغاز صفحه"),
         (KEY_ABOUT_STORY, "درباره گارنت — داستان برند"),
         (KEY_ABOUT_PHILOSOPHY, "درباره گارنت — فلسفه و تصویر"),
-        (KEY_ABOUT_PRINCIPLES, "درباره گارنت — مقدمه اصول"),
+        (KEY_ABOUT_PRINCIPLES, "درباره گارنت — اصول ما (برچسب، عنوان و توضیح)"),
         (KEY_ABOUT_LEADERSHIP, "درباره گارنت — مقدمه مدیران"),
         (KEY_ABOUT_CAPABILITIES, "درباره گارنت — مقدمه توانمندی‌ها"),
-        (KEY_ABOUT_QUOTE, "درباره گارنت — نقل‌قول"),
+        (KEY_ABOUT_QUOTE, "درباره گارنت — بیانیه گارنت"),
         (KEY_ABOUT_CTA, "درباره گارنت — بخش پایانی"),
         (KEY_ABOUT, "معرفی شرکت (About)"),
         (KEY_WHY_GARNET, "فلسفه طراحی و اصالت ساخت"),

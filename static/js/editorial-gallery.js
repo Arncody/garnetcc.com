@@ -1,7 +1,6 @@
-(() => {
-  const gallery = document.getElementById('project-gallery');
-  const viewer = document.getElementById('project-gallery-viewer');
-  if (!gallery || typeof viewer?.showModal !== 'function') return;
+document.querySelectorAll('[data-project-gallery]').forEach((gallery) => {
+  const viewer = gallery.querySelector('dialog');
+  if (typeof viewer?.showModal !== 'function') return;
 
   const items = [...gallery.querySelectorAll('[data-gallery-image]')];
   if (!items.length) return;
@@ -50,7 +49,7 @@
   };
 
   if (items.length > 1) {
-    viewer.setAttribute('aria-describedby', 'gallery-navigation-help');
+    viewer.setAttribute('aria-describedby', `${gallery.id}-help`);
     position.hidden = false;
     stage.classList.add('is-interactive');
     const move = (side) => show(index + (rtl ? -side : side));
@@ -116,7 +115,8 @@
   });
   viewer.addEventListener('close', () => {
     resetGesture();
+    backdropPress = false;
     photo.removeAttribute('src');
     opener?.focus({ preventScroll: true });
   });
-})();
+});

@@ -74,6 +74,12 @@
   --ed-muted: #55534f;
   --ed-accent: var(--ed-muted);
 }
+.editorial-about .about-footer-tone {
+  --ed-canvas: var(--footer-bg);
+  --ed-ink: var(--footer-text);
+  --ed-muted: color-mix(in srgb, var(--ed-ink) 76%, var(--ed-canvas));
+  --ed-accent: var(--ed-muted);
+}
 .editorial-about .about-split .ed-heading {
   margin-block-end: 0;
   font-size: clamp(1.65rem, 3.25vw, 3.125rem);

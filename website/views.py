@@ -14,7 +14,7 @@ from django.http import HttpResponseRedirect
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from .models import (
-    AboutCapability, AboutLeader, HeroSection, NewsletterSubscriber, PhilosophyFeature, Project, SiteSection,
+    AboutCapability, AboutLeader, HeroSection, NewsletterSubscriber, PhilosophyFeature, Project, ProjectImage, SiteSection,
 )
 from .context_processors import site_copy
 from .forms import ConsultationForm, NewsletterSubscriptionForm
@@ -153,13 +153,23 @@ def _editorial_sections(*keys):
 def project_detail(request, slug):
     active = Project.objects.filter(is_active=True).prefetch_related("images")
     project = get_object_or_404(active, slug=slug)
+    gallery, progress_gallery = [], []
+    for item in project.images.all():
+        if not item.image:
+            continue
+        if item.category == ProjectImage.CATEGORY_PROGRESS:
+            progress_gallery.append(item)
+        else:
+            gallery.append(item)
+
     candidates = active.exclude(pk=project.pk)
     related_projects = list(candidates.filter(status=project.status)[:2])
     related_projects += list(candidates.exclude(status=project.status)[:1])
     section = SiteSection.KEY_PROJECT_DETAIL_CTA
     return render(request, "website/projects/detail.html", {
         "project": project,
-        "gallery": project.images.all(),
+        "gallery": gallery,
+        "progress_gallery": progress_gallery,
         "related_projects": related_projects,
         "related_section": _editorial_sections(section).get(section),
     })

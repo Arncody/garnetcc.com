@@ -55,6 +55,16 @@
 .project-gallery-caption > span:not([data-gallery-description]) { color: var(--ed-ink, #141414); }
 
 .project-gallery-collapse { display: none; }
+@media (min-width: 52rem) {
+  .ed-detail-progress-gallery .project-gallery-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ed-detail-progress-gallery .project-gallery-tile:first-child:nth-last-child(odd):not(:only-child):not(:target) { grid-column: auto; }
+  .ed-detail-progress-gallery .project-gallery-tile:first-child:nth-last-child(odd):not(:only-child):not(:target) .project-gallery-preview { aspect-ratio: 4 / 3; }
+}
+.ed-detail-progress-gallery .project-gallery-tile:only-child {
+  max-inline-size: 46rem;
+}
+/* The fallback changes the grid height as the browser jumps to the fragment. */
+html:has(.project-gallery:target, .project-gallery-tile:target) { scroll-behavior: auto; }
 .project-gallery-tile:target { grid-column: 1 / -1; }
 .project-gallery .project-gallery-tile:target .project-gallery-preview { aspect-ratio: auto; cursor: default; }
 .project-gallery-tile:target img { block-size: auto; max-block-size: 78vh; object-fit: contain; transform: none; }

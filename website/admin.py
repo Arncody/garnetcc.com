@@ -149,9 +149,9 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
             ("برند، لوگو و اطلاعات تماس", SiteSettings, True),
             ("عنوان‌ها و دکمه‌های اول صفحه اصلی", HeroSection, True),
             ("سربرگ و چیدمان منو", MenuItem, False),
-            ("معرفی، پرتفولیو و پروژه‌های بیشتر", SiteSection, False),
-            ("متن، عکس و گالری هر پروژه", Project, False),
-            ("اصول صفحه درباره گارنت", PhilosophyFeature, False),
+            ("همه بخش‌های سایت", SiteSection, False),
+            ("متن، گالری اصلی و گالری پیشرفت هر پروژه", Project, False),
+            ("درباره گارنت | کارت‌های «اصول ما»", PhilosophyFeature, False),
             ("مدیران گارنت", AboutLeader, False),
             ("توانمندی‌های گارنت", AboutCapability, False),
             ("فایل کاتالوگ شرکت", CompanyCatalog, False),
@@ -169,6 +169,27 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
                 suffix, arguments = "change", [1]
             url = reverse(f"{self.admin_site.name}:website_{model._meta.model_name}_{suffix}", args=arguments)
             context["appearance_links"].append((label, url))
+        section_admin = self.admin_site.get_model_admin(SiteSection)
+        if section_admin.has_view_or_change_permission(request):
+            about_links = (
+                (SiteSection.KEY_ABOUT_HERO, "ابتدای صفحه"),
+                (SiteSection.KEY_ABOUT_STORY, "داستان برند"),
+                (SiteSection.KEY_ABOUT_PHILOSOPHY, "فلسفه"),
+                (SiteSection.KEY_ABOUT_PRINCIPLES, "اصول ما (برچسب، عنوان و توضیح)"),
+                (SiteSection.KEY_ABOUT_LEADERSHIP, "عنوان و توضیح مدیران"),
+                (SiteSection.KEY_ABOUT_CAPABILITIES, "عنوان و توضیح توانمندی‌ها"),
+                (SiteSection.KEY_ABOUT_QUOTE, "بیانیه گارنت"),
+                (SiteSection.KEY_ABOUT_CTA, "بخش پایانی"),
+            )
+            sections = section_admin.get_queryset(request).filter(
+                key__in=[key for key, _ in about_links]
+            ).in_bulk(field_name="key")
+            for key, label in about_links:
+                section = sections.get(key)
+                if section is None or not section_admin.has_view_or_change_permission(request, section):
+                    continue
+                url = reverse(f"{self.admin_site.name}:website_sitesection_change", args=[section.pk])
+                context["appearance_links"].append((f"درباره گارنت | {label}", url))
         return super().render_change_form(request, context, *args, **kwargs)
 
     class Media:
@@ -231,13 +252,14 @@ class HeroSectionAdmin(admin.ModelAdmin):
     def has_delete_permission(self,request,obj=None): return False
 
 class ProjectImageInline(admin.TabularInline):
+    verbose_name_plural = "تصاویر پروژه — گالری اصلی و گالری پیشرفت"
     model=ProjectImage; extra=1; fields=("image","preview","category","caption","caption_en","description","description_en","order"); readonly_fields=("preview",)
     def preview(self,obj): return format_html('<img src="{}" style="height:60px;border-radius:8px;object-fit:cover"/>',obj.image.url) if obj.image else "—"
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display=("title","title_en","status","location","year","is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_editable=("is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_filter=("status","is_active","is_featured","purchase_request_enabled","catalog_visible"); search_fields=("title","title_en","code","location","location_en"); prepopulated_fields={"slug":("title",)}; ordering=("order",); inlines=[ProjectImageInline]
-    fieldsets=(("فارسی",{"fields":("title","code","slug","status","status_note","location","year","short_description","full_description","feature_list","badge_text","cta_text")}), ("English",{"fields":("title_en","status_note_en","location_en","short_description_en","full_description_en","feature_list_en","badge_text_en","cta_text_en")}), ("معرفی و پیشرفت", {"fields": (("story_title", "story_title_en"), "progress_percent"), "description": "مرحله فعلی از توضیح وضعیت اجرایی، و درصد از همین بخش خوانده می‌شود."}), ("تصویر، کاتالوگ و نمایش",{"fields":("main_image",("catalog_file","catalog_visible"),"purchase_request_enabled","is_featured","is_active","order"),"description":"برای نمایش دکمه کاتالوگ، فایل PDF پروژه و گزینه نمایش باید فعال باشند. عنوان عمومی دکمه از بخش «متن‌های سایت» قابل تغییر است. دکمه درخواست خرید نیز برای هر پروژه جداگانه قابل فعال/غیرفعال‌کردن است."}), ("سیستمی",{"fields":("created_at",)})); readonly_fields=("created_at",)
+    fieldsets=(("فارسی",{"fields":("title","code","slug","status","status_note","location","year","short_description","full_description","feature_list","badge_text","cta_text")}), ("English",{"fields":("title_en","status_note_en","location_en","short_description_en","full_description_en","feature_list_en","badge_text_en","cta_text_en")}), ("معرفی و پیشرفت", {"fields": (("story_title", "story_title_en"), "progress_percent"), "description": "مرحله فعلی از توضیح وضعیت اجرایی، و درصد از همین بخش خوانده می‌شود. در جدول تصاویر پایین فرم، دستهٔ «پیشرفت پروژه (گالری جداگانه)» را برای عکس‌های پیشرفت انتخاب کنید."}), ("تصویر، کاتالوگ و نمایش",{"fields":("main_image",("catalog_file","catalog_visible"),"purchase_request_enabled","is_featured","is_active","order"),"description":"برای نمایش دکمه کاتالوگ، فایل PDF پروژه و گزینه نمایش باید فعال باشند. عنوان عمومی دکمه از بخش «متن‌های سایت» قابل تغییر است. دکمه درخواست خرید نیز برای هر پروژه جداگانه قابل فعال/غیرفعال‌کردن است."}), ("سیستمی",{"fields":("created_at",)})); readonly_fields=("created_at",)
 
 @admin.register(PhilosophyFeature)
 class PhilosophyFeatureAdmin(admin.ModelAdmin):
@@ -294,21 +316,24 @@ class SiteSectionAdmin(admin.ModelAdmin):
     def get_fieldsets(self, request, obj=None):
         fields = [("شناسه", {"fields": ("key",)})]
         labels = ("title", "subtitle", "content", "quote_text", "quote_author")
+        copy_help = {}
         image = ("image",)
         if obj:
             if obj.key == SiteSection.KEY_PROJECTS_HERO:
                 labels, image = ("title", "subtitle"), ()
             elif obj.key in {SiteSection.KEY_PROJECT_DETAIL_CTA, SiteSection.KEY_ABOUT_CTA}:
                 labels, image = ("title", "content"), ()
+            elif obj.key == SiteSection.KEY_ABOUT_PRINCIPLES:
+                labels, image = ("subtitle", "title", "content"), ()
+                copy_help = {"description": "زیرعنوان همان برچسب «اصول ما» است. عنوان اصلی و متن کنار آن را در این فرم و عنوان و توضیح هر کارت را در «ویژگی‌های فلسفه ساخت» تغییر دهید."}
             elif obj.key == SiteSection.KEY_ABOUT_QUOTE:
                 labels, image = ("title", "content", "quote_text", "quote_author"), ()
             else:
                 labels = ("title", "subtitle", "content")
-                if obj.key in {SiteSection.KEY_ABOUT_PRINCIPLES, SiteSection.KEY_ABOUT_LEADERSHIP,
-                               SiteSection.KEY_ABOUT_CAPABILITIES}:
+                if obj.key in {SiteSection.KEY_ABOUT_LEADERSHIP, SiteSection.KEY_ABOUT_CAPABILITIES}:
                     image = ()
         return fields + [
-            ("فارسی", {"fields": labels}),
+            ("فارسی", {"fields": labels, **copy_help}),
             ("English", {"fields": tuple(field + "_en" for field in labels)}),
             ("نمایش", {"fields": (*image, "is_active")}),
         ]

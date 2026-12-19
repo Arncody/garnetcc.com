@@ -654,5 +654,31 @@
       "2026-12-07: Verified physical RTL and LTR image placement, single-column mobile order, correct responsive image source, CMS override, story anchor and Projects smoke check."
     ],
     "rollback": "Restore the GNT-027 About template and stylesheet."
+  },
+  {
+    "id": "GNT-029",
+    "priority": "P1",
+    "title": "Fix project-detail contrast, split progress photos and clarify About editing",
+    "status": "done",
+    "depends_on": [
+      "GNT-028"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Render project facts on the dark surface with readable foreground and hide project codes on detail pages",
+      "Keep progress photos in an independently operable gallery, with an editable bilingual title",
+      "Expose direct CMS editing paths for About principles and share the footer palette from Leadership through the Garnet statement",
+      "Verify migration, existing images, bilingual layouts, keyboard and pointer navigation, and CMS changes"
+    ],
+    "verification_evidence": [
+      "2026-12-19: Django check, production static collection and JavaScript syntax passed. Migration 0024 applied, reverted and reapplied on SQLite with existing project photos.",
+      "2026-12-19: Chromium passed FA/EN at 320, 390, 768, 1024 and 1440px. Verified contrast, both galleries, single-photo behavior, focus return, keyboard, mouse drag, touch swipe, both no-JavaScript fallbacks, project search and purchase modal.",
+      "2026-12-19: Real admin POSTs verified photo categories, bilingual principles and gallery copy, and shared About/footer colors. Restricted editor links respect model permissions."
+    ],
+    "rollback": "Reverse the GNT-029 patch. Existing progress-category photos will return to the main gallery until the patch is reapplied."
   }
 ]
