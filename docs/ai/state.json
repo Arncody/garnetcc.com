@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-19",
-  "note": "GNT-029 completed after restoring GNT-026 to GNT-028 on the supplied GNT-025 archive. Django, Chromium and CMS changes verified locally. Deployment verification remains open."
+  "note": "GNT-030 completed on GNT-029. Read-only live SEO audit and production-mode local verification complete. Deployment and Search Console verification remain open."
 }

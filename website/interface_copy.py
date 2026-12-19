@@ -8,6 +8,11 @@ COPY_GROUPS = {
         ("call_label", "عنوان دکمه تماس", "تماس با گارنت", "Call Garnet"),
         ("home_title_suffix", "عنوان پیش‌فرض صفحه اصلی", "معماری و ساخت لوکس", "Luxury Architecture & Development"),
     ),
+    "متن‌های پیش‌فرض سئو": (
+        ("seo_home_description", "توضیح پیش‌فرض صفحه اصلی", "با گارنت و پروژه‌های مسکونی آن در کرج آشنا شوید و برای دریافت اطلاعات پروژه‌ها، درخواست خود را ثبت کنید.", "Explore Garnet’s residential projects in Karaj and contact the team to learn more."),
+        ("seo_portfolio_description", "توضیح پیش‌فرض فهرست پروژه‌ها", "پروژه‌های مسکونی در حال اجرا و تکمیل‌شدهٔ گارنت را ببینید و تصاویر، موقعیت و مراحل ساخت هر پروژه را بررسی کنید.", "Browse Garnet’s ongoing and completed residential projects, with photos, locations and construction updates."),
+        ("seo_about_description", "توضیح پیش‌فرض درباره گارنت", "با گارنت، تیم آن و رویکرد این مجموعه به معماری و ساخت پروژه‌های مسکونی آشنا شوید.", "Meet the Garnet team and learn about its approach to residential architecture and construction."),
+    ),
     "صفحه اصلی و پرتفولیو": (
         ("company_catalog", "دکمه کاتالوگ شرکت", "کاتالوگ شرکت", "Company catalog"),
         ("home_ongoing", "دکمه پیش‌فرض پروژه‌های در حال اجرا در اول صفحه", "پروژه‌های در حال اجرا", "Ongoing Projects"),

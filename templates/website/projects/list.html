@@ -1,5 +1,4 @@
 {% extends "website/editorial_base.html" %}{% load static site_icons %}
-{% block title %}{% if is_en %}{% firstof hero_section.title_en hero_section.title T.portfolio_title %}{% else %}{% firstof hero_section.title T.portfolio_title %}{% endif %} | {{ site_settings.brand_name }}{% endblock %}
 {% block extra_head %}{{ block.super }}
   <link rel="stylesheet" href="{% static 'css/garnet-portfolio.css' %}?v=GNT-027">
   {% if project_query %}<meta name="robots" content="noindex,follow">{% endif %}

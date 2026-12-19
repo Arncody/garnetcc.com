@@ -8,6 +8,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.db.models import prefetch_related_objects
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.contrib import messages
 from django.views.decorators.http import require_http_methods
 from django.http import HttpResponseRedirect
@@ -18,6 +19,7 @@ from .models import (
 )
 from .context_processors import site_copy
 from .forms import ConsultationForm, NewsletterSubscriptionForm
+from .seo import canonical_url
 
 # محدودیت درخواست فرم مشاوره برای هر IP (ضد اسپم ساده، بدون نیاز به Redis)
 RATE_LIMIT_MAX_REQUESTS = 3
@@ -195,7 +197,7 @@ def robots_txt(request):
         "User-agent: *",
         "Allow: /",
         "Disallow: /admin/",
-        f"Sitemap: {request.scheme}://{request.get_host()}/sitemap.xml",
+        f"Sitemap: {canonical_url(request, reverse('sitemap'))}",
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain")
 

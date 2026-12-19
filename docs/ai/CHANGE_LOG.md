@@ -161,3 +161,9 @@
 - Add an explicit progress category, separate gallery and localized heading. Previous photo categories stay in the main gallery. Progress photos are excluded from the implicit project cover. Both galleries have independent controls, gestures and CSS fallback.
 - Link directly to bilingual About sections and principle cards from the CMS directory. Use the footer background and base text for leadership, capabilities and the Garnet statement, including saved footer overrides.
 - Passed Django checks, collectstatic, JavaScript syntax, migration 0024 forward/reverse/forward, admin form saves and permissions, and Chromium in ten responsive FA/EN cases. Verified two independent galleries, single-photo controls, no-JavaScript expansion, computed contrast, actual CMS copy and theme changes, project search and opening/closing the purchase form. Verification used synthetic local data.
+
+## 2026-12-19 — GNT-030 · Technical SEO and editable metadata
+
+- Audited all 12 live sitemap pages, home tracking URL, www, English session behavior, search noindex, and the indexing header on a sample project photo. Prepared a separate Persian audit and content plan.
+- Generate query-free canonicals and align Open Graph, sitemap and robots.txt with the preferred origin. Retain search-result noindex. Expose bilingual title and description overrides for the homepage, portfolio, About and each project, and scoped public share photo uploads using the existing public media path.
+- Verified Django check, production static collection, migration 0025 forward/reverse/forward, direct admin writes and permissions for public share photo delivery. Chromium passed 16 route, language and viewport combinations and the progress gallery smoke check. Production rollout remains pending.

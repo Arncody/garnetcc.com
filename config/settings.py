@@ -6,7 +6,9 @@ config/settings.py
 """
 
 from pathlib import Path
+from urllib.parse import urlsplit
 from decouple import config, Csv
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -24,6 +26,20 @@ if not SECRET_KEY or SECRET_KEY.lower().startswith(("change-this", "django-insec
 ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="127.0.0.1,localhost", cast=Csv())
 if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS):
     raise RuntimeError("Set explicit ALLOWED_HOSTS for production.")
+
+# Keep canonical links, robots.txt and sitemap URLs on the same origin.
+garnet_hosts = {"garnetcc.com", "www.garnetcc.com", ".garnetcc.com"}
+default_seo_origin = (
+    "https://garnetcc.com" if not DEBUG and garnet_hosts.intersection(ALLOWED_HOSTS) else ""
+)
+SITE_CANONICAL_ORIGIN = config("SITE_CANONICAL_ORIGIN", default=default_seo_origin).strip().rstrip("/")
+if SITE_CANONICAL_ORIGIN:
+    _canonical = urlsplit(SITE_CANONICAL_ORIGIN)
+    if (
+        _canonical.scheme not in {"https", "http"} or not _canonical.hostname or
+        _canonical.username is not None or _canonical.path or _canonical.query or _canonical.fragment
+    ):
+        raise ImproperlyConfigured("SITE_CANONICAL_ORIGIN must be an HTTP(S) origin with no path or query.")
 
 CSRF_TRUSTED_ORIGINS = config(
     "CSRF_TRUSTED_ORIGINS", default="", cast=Csv()

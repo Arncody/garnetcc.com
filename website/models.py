@@ -161,6 +161,12 @@ class SiteSettings(SingletonModel):
 
     meta_title = models.CharField("عنوان SEO سایت", max_length=70, blank=True)
     meta_description = models.CharField("توضیحات متا (SEO)", max_length=160, blank=True)
+    meta_title_en = models.CharField("عنوان سئو (EN)", max_length=70, blank=True)
+    meta_description_en = models.CharField("توضیحات سئو (EN)", max_length=160, blank=True)
+    share_image = models.ImageField(
+        "تصویر عمومی پیش‌نمایش لینک", upload_to="site/social/", validators=IMAGE_VALIDATORS, blank=True,
+        help_text="عکس عمومی برای نمایش هنگام اشتراک‌گذاری. اندازهٔ پیشنهادی ۱۲۰۰ در ۶۳۰ پیکسل است.",
+    )
 
     class Meta:
         verbose_name = "تنظیمات سایت"
@@ -416,6 +422,14 @@ class Project(models.Model):
         help_text="برای پروژه‌هایی که فروش آن‌ها تمام شده یا درخواست خرید موقتاً بسته است، غیرفعال کنید. نمایش پروژه و کاتالوگ مستقل می‌ماند.",
     )
     order = models.PositiveIntegerField("ترتیب نمایش", default=0)
+    meta_title = models.CharField("عنوان سئو", max_length=70, blank=True)
+    meta_title_en = models.CharField("عنوان سئو (EN)", max_length=70, blank=True)
+    meta_description = models.CharField("توضیحات سئو", max_length=160, blank=True)
+    meta_description_en = models.CharField("توضیحات سئو (EN)", max_length=160, blank=True)
+    share_image = models.ImageField(
+        "تصویر عمومی پیش‌نمایش لینک پروژه", upload_to="site/social/", validators=IMAGE_VALIDATORS, blank=True,
+        help_text="یک عکس عمومی از پروژه برای اشتراک‌گذاری انتخاب کنید. اگر خالی باشد، تصویر عمومی سایت استفاده می‌شود.",
+    )
     created_at = models.DateTimeField("تاریخ ثبت", auto_now_add=True)
 
     class Meta:
@@ -614,6 +628,10 @@ class SiteSection(models.Model):
     )
     is_active = models.BooleanField("نمایش در سایت", default=True)
     order = models.PositiveIntegerField("ترتیب نمایش در صفحه", default=0)
+    meta_title = models.CharField("عنوان سئو", max_length=70, blank=True)
+    meta_title_en = models.CharField("عنوان سئو (EN)", max_length=70, blank=True)
+    meta_description = models.CharField("توضیحات سئو", max_length=160, blank=True)
+    meta_description_en = models.CharField("توضیحات سئو (EN)", max_length=160, blank=True)
 
     class Meta:
         verbose_name = "بخش سایت"

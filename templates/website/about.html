@@ -1,6 +1,4 @@
 {% extends "website/editorial_base.html" %}{% load static site_icons %}
-{% block title %}{{ T.home_about_link }} | {{ site_settings.brand_name }}{% endblock %}
-{% block meta_description %}{% if sections.about_hero %}{% if is_en %}{{ sections.about_hero.content_en|default:sections.about_hero.content|truncatechars:160 }}{% else %}{{ sections.about_hero.content|truncatechars:160 }}{% endif %}{% else %}{{ site_settings.meta_description }}{% endif %}{% endblock %}
 {% block extra_head %}{{ block.super }}
 <link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-029">
 {% endblock %}

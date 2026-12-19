@@ -1,6 +1,4 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
-{% block title %}{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %} | {{ site_settings.brand_name }}{% endblock %}
-{% block meta_description %}{% if is_en %}{{ project.short_description_en|default:project.short_description }}{% else %}{{ project.short_description }}{% endif %}{% endblock %}
 {% block extra_head %}
   {{ block.super }}
   {% if gallery or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-029">{% endif %}

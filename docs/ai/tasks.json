@@ -680,5 +680,31 @@
       "2026-12-19: Real admin POSTs verified photo categories, bilingual principles and gallery copy, and shared About/footer colors. Restricted editor links respect model permissions."
     ],
     "rollback": "Reverse the GNT-029 patch. Existing progress-category photos will return to the main gallery until the patch is reapplied."
+  },
+  {
+    "id": "GNT-030",
+    "priority": "P1",
+    "title": "Audit public SEO and implement editable page metadata and canonical URLs",
+    "status": "done",
+    "depends_on": [
+      "GNT-029"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Audit the live sitemap, metadata, language URL behavior, and image indexing headers",
+      "Use one canonical origin for page URLs, Open Graph, sitemap and robots without tracking query duplication",
+      "Expose editable bilingual SEO copy for the home, portfolio, About and projects, with opt-in public share photos",
+      "Verify both languages, actual admin writes, schema migration and existing project navigation"
+    ],
+    "verification_evidence": [
+      "2026-12-19: The 12 live sitemap URLs returned 200. Found 3 empty descriptions, separate www/UTM canonicals, English via session, and noindex on the sampled project photo.",
+      "2026-12-19: Django check and collectstatic passed. Migration 0025 applied, reversed and reapplied on SQLite. Canonical and robots/sitemap origin, search noindex, 404, admin saves and share image media rules passed.",
+      "2026-12-19: Chromium passed 16 route/language/viewport combinations and the GNT-029 progress gallery smoke check."
+    ],
+    "rollback": "Reverse the GNT-030 patch. Export new SEO field values before reversing migration 0025, which removes those fields."
   }
 ]

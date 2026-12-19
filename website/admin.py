@@ -146,11 +146,11 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
         links = (
             ("رنگ‌ها و چیدمان", SiteTheme, True),
             ("متن‌های فارسی و انگلیسی", SiteTexts, True),
-            ("برند، لوگو و اطلاعات تماس", SiteSettings, True),
+            ("برند، تماس و سئوی صفحه اصلی", SiteSettings, True),
             ("عنوان‌ها و دکمه‌های اول صفحه اصلی", HeroSection, True),
             ("سربرگ و چیدمان منو", MenuItem, False),
             ("همه بخش‌های سایت", SiteSection, False),
-            ("متن، گالری اصلی و گالری پیشرفت هر پروژه", Project, False),
+            ("متن، گالری و سئوی هر پروژه", Project, False),
             ("درباره گارنت | کارت‌های «اصول ما»", PhilosophyFeature, False),
             ("مدیران گارنت", AboutLeader, False),
             ("توانمندی‌های گارنت", AboutCapability, False),
@@ -172,7 +172,7 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
         section_admin = self.admin_site.get_model_admin(SiteSection)
         if section_admin.has_view_or_change_permission(request):
             about_links = (
-                (SiteSection.KEY_ABOUT_HERO, "ابتدای صفحه"),
+                (SiteSection.KEY_ABOUT_HERO, "ابتدای صفحه و سئو"),
                 (SiteSection.KEY_ABOUT_STORY, "داستان برند"),
                 (SiteSection.KEY_ABOUT_PHILOSOPHY, "فلسفه"),
                 (SiteSection.KEY_ABOUT_PRINCIPLES, "اصول ما (برچسب، عنوان و توضیح)"),
@@ -181,15 +181,19 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
                 (SiteSection.KEY_ABOUT_QUOTE, "بیانیه گارنت"),
                 (SiteSection.KEY_ABOUT_CTA, "بخش پایانی"),
             )
+            section_links = (
+                (SiteSection.KEY_PROJECTS_HERO, "پروژه‌ها | سئوی فهرست پروژه‌ها"),
+                *((key, f"درباره گارنت | {label}") for key, label in about_links),
+            )
             sections = section_admin.get_queryset(request).filter(
-                key__in=[key for key, _ in about_links]
+                key__in=[key for key, _ in section_links]
             ).in_bulk(field_name="key")
-            for key, label in about_links:
+            for key, label in section_links:
                 section = sections.get(key)
                 if section is None or not section_admin.has_view_or_change_permission(request, section):
                     continue
                 url = reverse(f"{self.admin_site.name}:website_sitesection_change", args=[section.pk])
-                context["appearance_links"].append((f"درباره گارنت | {label}", url))
+                context["appearance_links"].append((label, url))
         return super().render_change_form(request, context, *args, **kwargs)
 
     class Media:
@@ -228,13 +232,17 @@ class SiteThemeAdmin(AppearanceDirectoryAdmin):
         return False
 
 
+SEO_COPY_FIELDS = (("meta_title", "meta_title_en"), ("meta_description", "meta_description_en"))
+SEO_HELP = "عنوان و توضیح نتیجهٔ جست‌وجو و اشتراک‌گذاری. فیلدهای خالی از محتوای همان صفحه یا پیش‌فرض سایت استفاده می‌کنند."
+
+
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets=(
         ("برند / Brand",{"fields":("brand_name","legal_name","logo","logo_light","favicon")}),
         ("تماس / Contact",{"fields":("phone","email","address","instagram_url","linkedin_url")}),
         ("چرخش پروژه‌ها / Projects carousel",{"fields":("projects_carousel_enabled","projects_carousel_speed")}),
-        ("SEO",{"fields":("meta_title","meta_description")}),
+        ("سئو و اشتراک‌گذاری صفحه اصلی", {"fields": (*SEO_COPY_FIELDS, "share_image"), "description": SEO_HELP}),
     )
     def has_add_permission(self,request): return not SiteSettings.objects.exists()
     def has_delete_permission(self,request,obj=None): return False
@@ -259,7 +267,38 @@ class ProjectImageInline(admin.TabularInline):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display=("title","title_en","status","location","year","is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_editable=("is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_filter=("status","is_active","is_featured","purchase_request_enabled","catalog_visible"); search_fields=("title","title_en","code","location","location_en"); prepopulated_fields={"slug":("title",)}; ordering=("order",); inlines=[ProjectImageInline]
-    fieldsets=(("فارسی",{"fields":("title","code","slug","status","status_note","location","year","short_description","full_description","feature_list","badge_text","cta_text")}), ("English",{"fields":("title_en","status_note_en","location_en","short_description_en","full_description_en","feature_list_en","badge_text_en","cta_text_en")}), ("معرفی و پیشرفت", {"fields": (("story_title", "story_title_en"), "progress_percent"), "description": "مرحله فعلی از توضیح وضعیت اجرایی، و درصد از همین بخش خوانده می‌شود. در جدول تصاویر پایین فرم، دستهٔ «پیشرفت پروژه (گالری جداگانه)» را برای عکس‌های پیشرفت انتخاب کنید."}), ("تصویر، کاتالوگ و نمایش",{"fields":("main_image",("catalog_file","catalog_visible"),"purchase_request_enabled","is_featured","is_active","order"),"description":"برای نمایش دکمه کاتالوگ، فایل PDF پروژه و گزینه نمایش باید فعال باشند. عنوان عمومی دکمه از بخش «متن‌های سایت» قابل تغییر است. دکمه درخواست خرید نیز برای هر پروژه جداگانه قابل فعال/غیرفعال‌کردن است."}), ("سیستمی",{"fields":("created_at",)})); readonly_fields=("created_at",)
+    fieldsets = (
+        ("فارسی", {"fields": (
+            "title", "code", "slug", "status", "status_note", "location", "year",
+            "short_description", "full_description", "feature_list", "badge_text", "cta_text",
+        )}),
+        ("English", {"fields": (
+            "title_en", "status_note_en", "location_en", "short_description_en",
+            "full_description_en", "feature_list_en", "badge_text_en", "cta_text_en",
+        )}),
+        ("معرفی و پیشرفت", {
+            "fields": (("story_title", "story_title_en"), "progress_percent"),
+            "description": (
+                "مرحله فعلی از توضیح وضعیت اجرایی، و درصد از همین بخش خوانده می‌شود. در جدول "
+                "تصاویر پایین فرم، دستهٔ «پیشرفت پروژه (گالری جداگانه)» را برای عکس‌های پیشرفت انتخاب کنید."
+            ),
+        }),
+        ("تصویر، کاتالوگ و نمایش", {
+            "fields": (
+                "main_image", ("catalog_file", "catalog_visible"), "purchase_request_enabled",
+                "is_featured", "is_active", "order",
+            ),
+            "description": (
+                "برای نمایش دکمه کاتالوگ، فایل PDF پروژه و گزینه نمایش باید فعال باشند. "
+                "عنوان عمومی دکمه از بخش «متن‌های سایت» قابل تغییر است. "
+                "دکمه درخواست خرید نیز برای هر پروژه جداگانه قابل فعال/غیرفعال‌کردن است."
+            ),
+        }),
+        ("سئو و اشتراک‌گذاری پروژه", {"fields": (*SEO_COPY_FIELDS, "share_image"), "description": SEO_HELP}),
+        ("سیستمی", {"fields": ("created_at",)}),
+    )
+    readonly_fields = ("created_at",)
+
 
 @admin.register(PhilosophyFeature)
 class PhilosophyFeatureAdmin(admin.ModelAdmin):
@@ -332,11 +371,14 @@ class SiteSectionAdmin(admin.ModelAdmin):
                 labels = ("title", "subtitle", "content")
                 if obj.key in {SiteSection.KEY_ABOUT_LEADERSHIP, SiteSection.KEY_ABOUT_CAPABILITIES}:
                     image = ()
-        return fields + [
+        fieldsets = fields + [
             ("فارسی", {"fields": labels, **copy_help}),
             ("English", {"fields": tuple(field + "_en" for field in labels)}),
             ("نمایش", {"fields": (*image, "is_active")}),
         ]
+        if obj is None or obj.key in {SiteSection.KEY_ABOUT_HERO, SiteSection.KEY_PROJECTS_HERO}:
+            fieldsets.append(("سئوی صفحه", {"fields": SEO_COPY_FIELDS, "description": SEO_HELP}))
+        return fieldsets
 
     def get_readonly_fields(self, request, obj=None):
         return ("key",) if obj else ()
