@@ -167,3 +167,9 @@
 - Audited all 12 live sitemap pages, home tracking URL, www, English session behavior, search noindex, and the indexing header on a sample project photo. Prepared a separate Persian audit and content plan.
 - Generate query-free canonicals and align Open Graph, sitemap and robots.txt with the preferred origin. Retain search-result noindex. Expose bilingual title and description overrides for the homepage, portfolio, About and each project, and scoped public share photo uploads using the existing public media path.
 - Verified Django check, production static collection, migration 0025 forward/reverse/forward, direct admin writes and permissions for public share photo delivery. Chromium passed 16 route, language and viewport combinations and the progress gallery smoke check. Production rollout remains pending.
+
+## GNT-031 · Recovery after a partial SEO deployment
+
+- The production traceback showed the new SEO template tag invoking `SiteSettings.share_image` on a model without the field. The local complete GNT-030 package includes the model, configuration, migration 0025 and templates.
+- Render optional share images and SEO descriptions safely when older models or interface copy are present. Use the current request origin if the canonical setting has not reached the deployment.
+- Verified Django checks, both languages, all public route families, noindex on internal search, robots/sitemap and admin in mixed and fully upgraded installations. The single cumulative package contains the full GNT-030 release and the GNT-031 compatibility changes. Production rollout remains pending.

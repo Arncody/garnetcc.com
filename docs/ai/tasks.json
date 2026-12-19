@@ -706,5 +706,29 @@
       "2026-12-19: Chromium passed 16 route/language/viewport combinations and the GNT-029 progress gallery smoke check."
     ],
     "rollback": "Reverse the GNT-030 patch. Export new SEO field values before reversing migration 0025, which removes those fields."
+  },
+  {
+    "id": "GNT-031",
+    "priority": "P1",
+    "title": "Recover public SEO rendering after a mixed-version deployment",
+    "status": "done",
+    "depends_on": [
+      "GNT-030"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Reproduce the live AttributeError caused by the GNT-030 template tag reading an older SiteSettings model",
+      "Fall back to existing metadata and logo when optional SEO fields or config are absent",
+      "Verify both mixed and fully upgraded code and deliver one cumulative recovery bundle"
+    ],
+    "verification_evidence": [
+      "Live home, Projects and About returned HTTP 500. The supplied traceback identified the missing SiteSettings.share_image model attribute.",
+      "Django check and bilingual requests for all four route families, search noindex, canonical URLs, robots, sitemap and admin passed with GNT-029 models/schema and GNT-030 templates. Full GNT-030 settings, models and migration also passed, including explicit share images."
+    ],
+    "rollback": "Reverse the compatibility changes only after confirming the deployed GNT-030 code and model schema are synchronized."
   }
 ]

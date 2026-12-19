@@ -6,7 +6,8 @@ from django.utils.encoding import iri_to_uri
 
 def canonical_origin(request):
     """The configured public origin, or the current origin for local and custom setups."""
-    return settings.SITE_CANONICAL_ORIGIN or f"{request.scheme}://{request.get_host()}"
+    configured = getattr(settings, "SITE_CANONICAL_ORIGIN", "")
+    return configured or f"{request.scheme}://{request.get_host()}"
 
 
 def canonical_url(request, path):

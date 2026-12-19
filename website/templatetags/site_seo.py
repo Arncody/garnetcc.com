@@ -25,7 +25,7 @@ def site_seo(context):
     page = request.resolver_match.url_name
     brand = site.brand_name
     owner = site
-    image = site.share_image or site.logo
+    image = getattr(site, "share_image", None) or site.logo
 
     if page == "project_detail":
         owner = context["project"]
@@ -39,21 +39,26 @@ def site_seo(context):
             or localized(owner, "full_description", english)
             or f"{texts['project_collection']} · {page_title}"
         )
-        image = owner.share_image or image
+        image = getattr(owner, "share_image", None) or image
     elif page == "projects_list":
         owner = context["hero_section"]
         title = localized(owner, "title", english) or texts["portfolio_title"]
-        description = texts["seo_portfolio_description"]
+        description = texts.get("seo_portfolio_description") or title
     elif page == "about":
         owner = context["sections"].get("about_hero")
         title = texts["home_about_link"]
         description = (
             localized(owner, "content", english, fallback=False)
-            or texts["seo_about_description"]
+            or texts.get("seo_about_description")
+            or title
         )
     else:
         title = f"{brand} | {texts['home_title_suffix']}"
-        description = localized(site, "tagline", english, fallback=False) or texts["seo_home_description"]
+        description = (
+            localized(site, "tagline", english, fallback=False)
+            or texts.get("seo_home_description")
+            or title
+        )
 
     description = localized(owner, "meta_description", english, fallback=False) or description
     return {

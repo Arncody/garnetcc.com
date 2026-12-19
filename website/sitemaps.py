@@ -12,10 +12,10 @@ from .models import Project
 
 class CanonicalSitemap(Sitemap):
     def get_protocol(self, protocol=None):
-        return urlsplit(settings.SITE_CANONICAL_ORIGIN).scheme or super().get_protocol(protocol)
+        return urlsplit(getattr(settings, "SITE_CANONICAL_ORIGIN", "")).scheme or super().get_protocol(protocol)
 
     def get_domain(self, site=None):
-        return urlsplit(settings.SITE_CANONICAL_ORIGIN).netloc or super().get_domain(site)
+        return urlsplit(getattr(settings, "SITE_CANONICAL_ORIGIN", "")).netloc or super().get_domain(site)
 
 
 class StaticViewSitemap(CanonicalSitemap):
