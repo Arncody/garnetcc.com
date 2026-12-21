@@ -108,8 +108,8 @@ GROUPS = [
     Group("backgrounds", "🖼️ پس‌زمینه صفحه‌ها و بخش‌ها",
           "رنگ زمینه‌ی کل سایت و هر بخش یا صفحه به‌صورت جداگانه. فیلد خالی = رنگ پیش‌فرض.", [
         Token("page_bg", "پس‌زمینه کل سایت", OFF_WHITE, "body.site-shell{background:{v}!important}"),
-        Token("sec_home_projects_bg", "بخش «گارنت، در یک نگاه» (کل پروژه‌ها) در صفحه اصلی", OFF_WHITE,
-              ".home-projects{background:{v}!important}"),
+        Token("sec_home_projects_bg", "پس‌زمینه پیش‌نمایش پروژه‌ها در صفحه اصلی", WHITE,
+              ".garnet-project-showcase{--home-showcase-surface:{v}}"),
         Token("sec_about_bg", "رنگ مشترک انتهای ویدیو و پس‌زمینه «درباره گارنت»", "#101111",
               "body.site-home{--home-seam:{v}}"),
         Token("page_projects_bg", "صفحه «پروژه‌ها» (لیست پروژه‌ها)", OFF_WHITE,

@@ -1,7 +1,7 @@
 .garnet-project-showcase {
   --showcase-gap: clamp(.55rem, 1.15vw, 1rem);
   --showcase-card: calc((100% - 2 * var(--showcase-gap)) / 3);
-  background: #f7f4ef;
+  background: var(--home-showcase-surface, #fff);
   color: #141414;
   padding-block: clamp(2.5rem, 6vw, 5.25rem);
 }
@@ -40,8 +40,7 @@
 .showcase-track > article { flex: 0 0 var(--showcase-card); scroll-snap-align: start; }
 .showcase-carousel.is-enhanced .showcase-track { scrollbar-width: none; }
 .showcase-carousel [hidden] { display: none; }
-.showcase-arrow,
-.showcase-rotation {
+.showcase-arrow {
   display: grid;
   place-items: center;
   inline-size: 44px;
@@ -55,15 +54,13 @@
 .showcase-arrow { position: absolute; inset-block-start: 50%; transform: translateY(-50%); }
 .showcase-arrow[data-showcase-step="-1"] { inset-inline-start: -49px; }
 .showcase-arrow[data-showcase-step="1"] { inset-inline-end: -49px; }
-.showcase-arrow .ic, .showcase-rotation span {
+.showcase-arrow .ic {
   box-sizing: content-box;
   background: #fff;
   border: 1px solid #d5d1cc;
   border-radius: 50%;
   padding: 5px;
 }
-.showcase-rotation { margin-block-start: .25rem; margin-inline: auto; }
-.showcase-rotation span { inline-size: 19px; block-size: 19px; line-height: 19px; }
 .showcase-track:focus-visible, .showcase-carousel button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .project-photo-card { min-inline-size: 0; }
 .project-photo-card a {

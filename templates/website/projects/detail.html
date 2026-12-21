@@ -1,7 +1,7 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
 {% block extra_head %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-032">
+  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-033">
   {% if gallery or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-029">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
@@ -9,16 +9,12 @@
 <section class="ed-band ed-detail-intro" aria-labelledby="project-title">
   <div class="container ed-detail-grid">
     <div class="ed-detail-copy">
-      <div class="detail-context">
-        <span>{% if project.status == 'completed' %}{{ T.status_completed }}{% else %}{{ T.status_ongoing }}{% endif %}</span>
-        <a class="ed-text-link" href="{% url 'website:projects_list' %}">{{ T.project_collection }}</a>
-      </div>
+      <p class="detail-context">{% if project.status == 'completed' %}{{ T.status_completed }}{% else %}{{ T.status_ongoing }}{% endif %}</p>
       <h1 id="project-title">{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}</h1>
-      {% if project.location or project.location_en or project.year %}
+      {% if project.location or project.location_en %}
       <p class="detail-location">
         {% if is_en %}{% firstof project.location_en project.location as location %}{% else %}{% firstof project.location as location %}{% endif %}
         {% if location %}{% icon "pin" 16 %} {{ location }}{% endif %}
-        {% if project.year %}<span>{{ T.project_year }} <bdi>{{ project.year|unlocalize }}</bdi></span>{% endif %}
       </p>
       {% endif %}
       {% if project.badge_text or project.badge_text_en %}
@@ -47,18 +43,18 @@
       <section class="ed-progress" aria-labelledby="project-progress-title">
         <div class="ed-progress-head">
           <h2 id="project-progress-title">{{ T.project_progress }}</h2>
-          {% if project.progress_percent is not None %}
+            {% if project.progress_percent is not None %}
             <bdi class="ed-progress-value" aria-hidden="true">{{ project.progress_percent|unlocalize }}<span>%</span></bdi>
           {% endif %}
         </div>
-        {% if project.progress_percent is not None %}
-          <progress id="project-progress" aria-labelledby="project-progress-title" max="100" value="{{ project.progress_percent|unlocalize }}"></progress>
-        {% endif %}
         {% if project.status_note or project.status_note_en %}
           <dl class="ed-progress-stage">
             <dt>{{ T.project_current_stage }}</dt>
             <dd>{% if is_en %}{{ project.status_note_en|default:project.status_note }}{% else %}{{ project.status_note }}{% endif %}</dd>
           </dl>
+        {% endif %}
+        {% if project.progress_percent is not None %}
+          <progress id="project-progress" aria-labelledby="project-progress-title" max="100" value="{{ project.progress_percent|unlocalize }}"></progress>
         {% endif %}
       </section>
       {% endif %}
@@ -88,12 +84,41 @@
   </div>
 </section>
 
+{% for feature in project_features %}
+<section class="ed-band detail-feature{% if forloop.counter|divisibleby:2 %} detail-feature-reverse{% endif %}" aria-labelledby="detail-feature-{{ feature.pk }}">
+  <div class="container detail-feature-grid{% if not feature.image and not feature.reference_image %} detail-feature-text-only{% endif %}">
+    {% if feature.image or feature.reference_image %}
+      {% if is_en %}{% firstof feature.image_alt_en feature.image_alt as image_alt %}
+      {% else %}{% firstof feature.image_alt as image_alt %}{% endif %}
+      <figure class="detail-feature-media">
+        {% if feature.image %}
+          <img src="{{ feature.image.url }}" alt="{{ image_alt }}" loading="lazy" decoding="async">
+        {% else %}
+          <img src="{% static feature.reference_image %}" alt="{{ image_alt }}" loading="lazy" decoding="async">
+          <figcaption>{{ T.project_reference_illustration }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+    <div>
+      {% if is_en %}{% firstof feature.kicker_en feature.kicker as kicker %}
+      {% else %}{% firstof feature.kicker as kicker %}{% endif %}
+      {% if kicker %}<p class="ed-kicker"><bdi>{{ kicker }}</bdi></p>{% endif %}
+      <h2 class="ed-heading" id="detail-feature-{{ feature.pk }}">{% if is_en %}{{ feature.title_en|default:feature.title }}{% else %}{{ feature.title }}{% endif %}</h2>
+      <div class="ed-body">{% if is_en %}{{ feature.description_en|default:feature.description|linebreaks }}{% else %}{{ feature.description|linebreaks }}{% endif %}</div>
+      {% if is_en %}{% with items=feature.highlight_list_en %}{% include "website/projects/_feature_highlights.html" %}{% endwith %}
+      {% else %}{% with items=feature.highlight_list %}{% include "website/projects/_feature_highlights.html" %}{% endwith %}{% endif %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
 {% with intro=project.full_description|default:project.short_description intro_en=project.full_description_en|default:project.short_description_en %}
 {% if gallery or intro or intro_en or project.feature_list or project.feature_list_en or project.story_title or project.story_title_en %}
 <div class="ed-band ed-detail-story">
   <div class="container ed-detail-story-grid">
     {% if intro or intro_en or project.feature_list or project.feature_list_en or project.story_title or project.story_title_en %}
     <section class="ed-detail-story-copy" aria-labelledby="project-story">
+      {% if project.year %}<p class="ed-kicker">{{ T.project_year }} <bdi>{{ project.year|unlocalize }}</bdi></p>{% endif %}
       <h2 class="ed-heading" id="project-story">{% if is_en %}{{ project.story_title_en|default:project.story_title|default:T.project_story_title }}{% else %}{{ project.story_title|default:T.project_story_title }}{% endif %}</h2>
       <div class="ed-body">
         {% if is_en %}{{ intro_en|default:intro|linebreaks }}{% else %}{{ intro|linebreaks }}{% endif %}
@@ -111,25 +136,6 @@
 </div>
 {% endif %}
 {% endwith %}
-
-{% for feature in project_features %}
-<section class="ed-band detail-feature{% if forloop.counter|divisibleby:2 %} detail-feature-reverse{% endif %}" aria-labelledby="detail-feature-{{ feature.pk }}">
-  <div class="container detail-feature-grid{% if not feature.image %} detail-feature-text-only{% endif %}">
-    {% if feature.image %}
-      {% if is_en %}{% firstof feature.image_alt_en feature.image_alt as image_alt %}
-      {% else %}{% firstof feature.image_alt as image_alt %}{% endif %}
-      <img src="{{ feature.image.url }}" alt="{{ image_alt }}" loading="lazy" decoding="async">
-    {% endif %}
-    <div>
-      {% if is_en %}{% firstof feature.kicker_en feature.kicker as kicker %}
-      {% else %}{% firstof feature.kicker as kicker %}{% endif %}
-      {% if kicker %}<p class="ed-kicker"><bdi>{{ kicker }}</bdi></p>{% endif %}
-      <h2 class="ed-heading" id="detail-feature-{{ feature.pk }}">{% if is_en %}{{ feature.title_en|default:feature.title }}{% else %}{{ feature.title }}{% endif %}</h2>
-      <div class="ed-body">{% if is_en %}{{ feature.description_en|default:feature.description|linebreaks }}{% else %}{{ feature.description|linebreaks }}{% endif %}</div>
-    </div>
-  </div>
-</section>
-{% endfor %}
 
 {% if progress_gallery %}
 <div class="ed-band ed-detail-progress-gallery">

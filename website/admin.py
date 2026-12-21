@@ -273,7 +273,8 @@ class ProjectFeatureInline(admin.StackedInline):
     extra = 0
     fields = (
         ("title", "title_en"), ("kicker", "kicker_en"),
-        ("description", "description_en"), "image", ("image_alt", "image_alt_en"),
+        ("description", "description_en"), ("highlights", "highlights_en"),
+        "image", "reference_illustration", ("image_alt", "image_alt_en"),
         ("order", "is_active"),
     )
 

@@ -756,5 +756,31 @@
       "Applied, reversed and reapplied 0026 on a GNT-031 fixture while retaining existing project and progress photos."
     ],
     "rollback": "Export new project features, specs and About stats before reversing migration 0026, then restore the preceding application files."
+  },
+  {
+    "id": "GNT-033",
+    "priority": "P1",
+    "title": "Finish the reference layouts, restore home rotation and use a white surface",
+    "status": "done",
+    "depends_on": [
+      "GNT-032"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Verify which parts of GNT-032 are running on the live site",
+      "Remove the visible play/pause button and verify autoplay with the pointer over the rail",
+      "Use a white home preview, and match the reference About and project hero more closely",
+      "Seed missing Meadow reference content while preserving edited CMS records and SEO"
+    ],
+    "verification_evidence": [
+      "Observed GNT-032 markers in live Home, About, Project list and Meadow HTML.",
+      "Verified Django and static collection, migration 0027 on a populated GNT-032 fixture and preservation of relevant overrides and progress.",
+      "Verified bilingual responsive pages, scrollbar fallback, arrows, autoplay with pointer over cards, drawers and galleries, search and real admin writes locally."
+    ],
+    "rollback": "Restore a pre-deploy database backup if the data migration needs to be undone. Its reverse keeps imported CMS content and does not restore prior copy or theme overrides."
   }
 ]

@@ -11,7 +11,7 @@
 .site-shell:has(.editorial-about) .g-header.scrolled .g-brand img { filter: brightness(0); }
 
 .editorial-about .about-hero {
-  padding-block: max(clamp(7.5rem, 11vw, 10rem), calc(6.75rem + env(safe-area-inset-top))) clamp(2.75rem, 7vw, 6rem);
+  padding-block: calc(clamp(5rem, 6.25vw, 6rem) + env(safe-area-inset-top)) 0;
 }
 .about-hero-grid,
 .about-split {
@@ -25,9 +25,9 @@
   align-items: center;
 }
 .editorial-about .about-hero h1 {
-  max-inline-size: 17ch;
+  max-inline-size: 20ch;
   margin-block-end: 0;
-  font-size: clamp(2.25rem, 5.4vw, 4.875rem);
+  font-size: clamp(2.35rem, 5vw, 4.375rem);
   line-height: 1.35;
 }
 .about-hero-copy .ed-body {
@@ -35,7 +35,7 @@
   margin-block-start: 1rem;
   font-size: clamp(1rem, 1.6vw, 1.1875rem);
 }
-.about-hero-copy .ed-text-link { margin-block-start: .75rem; }
+.about-hero-copy { padding-block: clamp(1.4rem, 3vw, 3rem); }
 .about-hero-media {
   display: block;
   aspect-ratio: 1.25;
@@ -166,7 +166,7 @@
 
 /* Split opening, overview band, leadership and editorial approach. */
 .editorial-about .about-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-.editorial-about .about-hero-media { aspect-ratio: 1.35; max-block-size: none; }
+.editorial-about .about-hero-media { aspect-ratio: 1.26; max-block-size: 35rem; }
 .editorial-about .about-overview { --ed-canvas: #fff; }
 .about-metrics {
   margin: 0;
@@ -186,7 +186,20 @@
   align-items: center;
   gap: clamp(.75rem, 2vw, 1.5rem);
 }
-.about-reference-person img { inline-size: min(36%, 10rem); aspect-ratio: .88; }
+.about-reference-person .about-portrait {
+  inline-size: min(36%, 10rem);
+  aspect-ratio: .88;
+  flex: none;
+}
+.about-portrait-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--ed-volume);
+  color: var(--ed-muted);
+  font-size: .75rem;
+  text-align: center;
+  padding: .25rem;
+}
 .about-reference-person .about-person-info { border: 0; padding: 0; margin: 0; }
 .about-reference-person:nth-child(even) { padding-inline-start: 1rem; border-inline-start: 1px solid var(--ed-rule); }
 .editorial-about .about-approach .about-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
@@ -199,4 +212,12 @@
     border-inline-start: 0;
     padding-inline-start: .5rem;
   }
+}
+
+.about-more { border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.about-more > summary { cursor: pointer; padding-block: 1rem; }
+.about-more > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (max-width: 46rem) {
+  .about-hero-copy { padding-block-end: .25rem; }
+  .editorial-about .about-hero-media { aspect-ratio: 1.42; }
 }

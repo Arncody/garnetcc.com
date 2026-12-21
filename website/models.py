@@ -500,11 +500,32 @@ class ProjectFeature(models.Model):
     title_en = models.CharField("عنوان (EN)", max_length=150, blank=True)
     description = models.TextField("توضیحات", blank=True)
     description_en = models.TextField("توضیحات (EN)", blank=True)
+    highlights = models.TextField("امکانات بخش (هر مورد در یک خط)", blank=True)
+    highlights_en = models.TextField("امکانات بخش (EN)", blank=True)
+    reference_illustration = models.CharField(
+        "تصویر مفهومی از نمونه", max_length=12, blank=True,
+        choices=[("amenities", "نمونه امکانات رفاهی"), ("location", "نمونه موقعیت شهری"), ("lifestyle", "نمونه فضای سبز")],
+        help_text="عکس بارگذاری‌شده در اولویت است. تصویر نمونه با برچسب مفهومی نمایش داده می‌شود.",
+    )
     image = models.ImageField("تصویر", upload_to="projects/features/", validators=IMAGE_VALIDATORS, blank=True)
     image_alt = models.CharField("توضیح جایگزین تصویر", max_length=160, blank=True)
     image_alt_en = models.CharField("توضیح جایگزین تصویر (EN)", max_length=160, blank=True)
     order = models.PositiveIntegerField("ترتیب", default=0)
     is_active = models.BooleanField("نمایش در سایت", default=True)
+
+    @property
+    def reference_image(self):
+        if self.reference_illustration in dict(self._meta.get_field("reference_illustration").choices):
+            return f"images/editorial/meadow-{self.reference_illustration}.webp"
+        return ""
+
+    @property
+    def highlight_list(self):
+        return [line.strip() for line in self.highlights.splitlines() if line.strip()]
+
+    @property
+    def highlight_list_en(self):
+        return [line.strip() for line in self.highlights_en.splitlines() if line.strip()] or self.highlight_list
 
     class Meta:
         ordering = ["order", "pk"]

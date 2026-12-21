@@ -17,8 +17,6 @@ COPY_GROUPS = {
         ("home_projects_kicker", "برچسب بالای پیش‌نمایش پروژه‌ها", "OUR PROJECTS", "OUR PROJECTS"),
         ("carousel_previous", "دکمه پروژهٔ قبلی", "پروژهٔ قبلی", "Previous project"),
         ("carousel_next", "دکمه پروژهٔ بعدی", "پروژهٔ بعدی", "Next project"),
-        ("carousel_pause", "توقف چرخش", "توقف چرخش", "Pause rotation"),
-        ("carousel_play", "شروع چرخش", "شروع چرخش", "Resume rotation"),
         ("company_catalog", "دکمه کاتالوگ شرکت", "کاتالوگ شرکت", "Company catalog"),
         ("home_ongoing", "دکمه پیش‌فرض پروژه‌های در حال اجرا در اول صفحه", "پروژه‌های در حال اجرا", "Ongoing Projects"),
         ("home_completed", "دکمه پیش‌فرض پروژه‌های تکمیل‌شده در اول صفحه", "پروژه‌های تکمیل‌شده", "Completed Projects"),
@@ -36,6 +34,8 @@ COPY_GROUPS = {
         ("project_clear_search", "پیوند پاک‌کردن جست‌وجو", "پاک‌کردن جست‌وجو", "Clear search"),
     ),
     "درباره گارنت و آمار": (
+        ("about_more", "عنوان توضیحات تکمیلی درباره گارنت", "داستان و اصول گارنت", "The Garnet story and principles"),
+        ("about_leader_portrait", "متن جایگزین قاب مدیر", "تصویر مدیر", "Leadership portrait"),
         ("about_overview", "تیتر آمار", "گارنت در یک نگاه", "Garnet at a glance"),
         ("about_completed", "برچسب پروژه‌های تکمیل‌شده", "پروژه تکمیل‌شده", "Completed projects"),
         ("about_ongoing", "برچسب پروژه‌های در حال ساخت", "پروژه در حال ساخت", "Projects under construction"),
@@ -43,6 +43,7 @@ COPY_GROUPS = {
         ("about_units", "برچسب واحدهای تحویل‌شده", "واحد تحویل‌شده", "Delivered units"),
     ),
     "جزئیات پروژه و گالری": (
+        ("project_reference_illustration", "برچسب تصویر مفهومی", "تصویر مفهومی", "Concept illustration"),
         ("project_floors", "برچسب طبقات", "طبقه", "Floors"),
         ("project_units", "برچسب واحدها", "واحد", "Units"),
         ("project_area", "برچسب متراژ", "مترمربع", "m²"),

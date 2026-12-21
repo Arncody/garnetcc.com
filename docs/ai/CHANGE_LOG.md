@@ -180,3 +180,10 @@
 - Add a photo-led, scroll-snap projects carousel with three desktop cards, touch scrolling, arrows and controllable automatic rotation. Reuse the photo cards in the portfolio while preserving search and category links.
 - Apply the Meadow detail structure with optional bilingual project specs, alternating editorial sections and the existing purchase, catalogue and gallery controls. Project numbers and sample feature content are not seeded. Keep the current URLs, SEO and shared shell.
 - Passed 40 Chromium page/language/viewport combinations and targeted gallery, rotation, no-JavaScript, search and purchase checks. Verified admin writes, Django check, static collection, migration 0026 forward/reverse/forward against existing fixture data and the pre-existing model drift baseline.
+
+## 2026-12-21 — GNT-033 · Reference corrections
+
+- Live markup showed GNT-032 alongside original About defaults and unfilled Meadow editorial sections.
+- Remove visible play/pause, repair automatic motion with pointer over projects and keep native scrolling and arrows. Set the home showcase to white, including the saved section color.
+- Match the About, project listing and detail layouts more closely. Move supplementary About content into an expandable section and preserve existing SEO. Copy selected reference content into editable CMS fields when the corresponding defaults or Meadow fields are still unused. The three Meadow reference images are labeled as concept illustrations.
+- Verified Django check, static collection, migration of existing GNT-032 data, responsive FA/EN rendering, pointer-over autoplay, two galleries, search, purchase dialog and CMS writes. Production rollout remains pending.

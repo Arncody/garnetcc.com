@@ -1,0 +1,8 @@
+{% load site_icons %}
+{% if items %}
+<ul class="detail-feature-highlights">
+  {% for item in items %}
+  <li>{% cycle "tree" "yoga" "fitness" "pool" as highlight_icon silent %}{% icon highlight_icon 24 %}<span>{{ item }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}

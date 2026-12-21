@@ -1,14 +1,19 @@
 {% extends "website/editorial_base.html" %}{% load static site_icons %}
 {% block extra_head %}{{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/garnet-portfolio.css' %}?v=GNT-032">
-  <link rel="stylesheet" href="{% static 'css/project-cards.css' %}?v=GNT-032">
+  <link rel="stylesheet" href="{% static 'css/garnet-portfolio.css' %}?v=GNT-033">
+  <link rel="stylesheet" href="{% static 'css/project-cards.css' %}?v=GNT-033">
   {% if project_query %}<meta name="robots" content="noindex,follow">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-portfolio{% endblock %}
 {% block editorial_content %}
 <div class="portfolio-toolbar">
   <div class="container ed-search-area">
-    <h1 class="portfolio-title">{% if is_en %}{% firstof hero_section.title_en hero_section.title T.portfolio_title %}{% else %}{% firstof hero_section.title T.portfolio_title %}{% endif %}</h1>
+    <div class="portfolio-intro">
+      {% if hero_section.subtitle or hero_section.subtitle_en %}
+        <p class="ed-kicker"><bdi>{% if is_en %}{{ hero_section.subtitle_en|default:hero_section.subtitle }}{% else %}{{ hero_section.subtitle }}{% endif %}</bdi></p>
+      {% endif %}
+      <h1 class="portfolio-title">{% if is_en %}{% firstof hero_section.title_en hero_section.title T.portfolio_title %}{% else %}{% firstof hero_section.title T.portfolio_title %}{% endif %}</h1>
+    </div>
     <form class="ed-project-search" action="{% url 'website:projects_list' %}#project-search" method="get" role="search" aria-label="{{ T.project_search_label }}">
       <label class="sr-only" for="project-search">{{ T.project_search_label }}</label>
       <input id="project-search" name="q" type="search" dir="auto" maxlength="100" value="{{ project_query }}" placeholder="{{ T.project_search_placeholder }}">
