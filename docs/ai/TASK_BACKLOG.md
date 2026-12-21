@@ -36,5 +36,6 @@
 | GNT-029 | P1 | Readable project details, progress gallery and About CMS · requires GNT-028 | done |
 | GNT-030 | P1 | Audit live SEO and implement canonical URLs and editable metadata · requires GNT-029 | done |
 | GNT-031 | P1 | Recover SEO rendering after a partial deployment · requires GNT-030 | done |
+| GNT-032 | P2 | Match the supplied About and project references · requires GNT-031 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

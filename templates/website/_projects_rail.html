@@ -1,18 +1,19 @@
-{% comment %}
-ردیف پروژه‌ها: اگر rail=True باشد به‌صورت ردیف افقی چرخان (قابل کشیدن)، وگرنه شبکه‌ی ثابت.
-متغیرها: projects, rail, grid_class, empty_text
-{% endcomment %}
-{% if rail and projects|length > 1 %}
-<div class="proj-rail-wrap">
-<div class="proj-rail" data-rail tabindex="0" data-speed="{{ site_settings.projects_carousel_speed }}" role="region" aria-label="{{ T.project_collection }}">
-  <div class="proj-rail-track" data-rail-track>
+{% load site_icons %}
+{% if projects %}
+  {% if rail and projects|length > 1 %}
+  <div class="showcase-carousel" data-showcase data-speed="{{ site_settings.projects_carousel_speed }}">
+    <div class="showcase-track" id="home-project-track" data-showcase-track tabindex="0" role="region" aria-labelledby="home-projects-title">
+      {% for project in projects %}{% include "website/_project_card.html" with project=project %}{% endfor %}
+    </div>
+    <button class="showcase-arrow" type="button" data-showcase-step="-1" aria-controls="home-project-track" aria-label="{{ T.carousel_previous }}" hidden>{% if is_en %}{% icon "chevron-left" 18 %}{% else %}{% icon "chevron-right" 18 %}{% endif %}</button>
+    <button class="showcase-arrow" type="button" data-showcase-step="1" aria-controls="home-project-track" aria-label="{{ T.carousel_next }}" hidden>{% if is_en %}{% icon "chevron-right" 18 %}{% else %}{% icon "chevron-left" 18 %}{% endif %}</button>
+    <button class="showcase-rotation" type="button" data-showcase-rotation data-play="{{ T.carousel_play }}" data-pause="{{ T.carousel_pause }}" aria-controls="home-project-track" aria-label="{{ T.carousel_pause }}" hidden><span aria-hidden="true">Ⅱ</span></button>
+  </div>
+  {% else %}
+  <div class="showcase-grid">
     {% for project in projects %}{% include "website/_project_card.html" with project=project %}{% endfor %}
   </div>
-</div>
-</div>
+  {% endif %}
 {% else %}
-<div class="{{ grid_class }}">
-  {% for project in projects %}{% include "website/_project_card.html" with project=project %}
-  {% empty %}<p class="empty-state">{{ empty_text }}</p>{% endfor %}
-</div>
+<p class="empty-state">{{ T.home_empty }}</p>
 {% endif %}

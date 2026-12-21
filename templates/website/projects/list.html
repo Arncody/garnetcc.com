@@ -1,13 +1,14 @@
 {% extends "website/editorial_base.html" %}{% load static site_icons %}
 {% block extra_head %}{{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/garnet-portfolio.css' %}?v=GNT-027">
+  <link rel="stylesheet" href="{% static 'css/garnet-portfolio.css' %}?v=GNT-032">
+  <link rel="stylesheet" href="{% static 'css/project-cards.css' %}?v=GNT-032">
   {% if project_query %}<meta name="robots" content="noindex,follow">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-portfolio{% endblock %}
 {% block editorial_content %}
 <div class="portfolio-toolbar">
   <div class="container ed-search-area">
-    <h1 class="sr-only">{% if is_en %}{% firstof hero_section.title_en hero_section.title T.portfolio_title %}{% else %}{% firstof hero_section.title T.portfolio_title %}{% endif %}</h1>
+    <h1 class="portfolio-title">{% if is_en %}{% firstof hero_section.title_en hero_section.title T.portfolio_title %}{% else %}{% firstof hero_section.title T.portfolio_title %}{% endif %}</h1>
     <form class="ed-project-search" action="{% url 'website:projects_list' %}#project-search" method="get" role="search" aria-label="{{ T.project_search_label }}">
       <label class="sr-only" for="project-search">{{ T.project_search_label }}</label>
       <input id="project-search" name="q" type="search" dir="auto" maxlength="100" value="{{ project_query }}" placeholder="{{ T.project_search_placeholder }}">
@@ -34,7 +35,7 @@
   {% if search_results %}
   <div class="container ed-project-grid ed-search-matches">
     {% for project in search_results %}
-      {% include "website/projects/_editorial_card.html" with project=project %}
+      {% include "website/_project_card.html" with project=project %}
     {% endfor %}
   </div>
   {% endif %}

@@ -12,7 +12,7 @@
 - `website/interface_copy.py`: bilingual defaults for shared interface labels and feedback.
 - `website/media_views.py`, `website/storage.py`: media delivery/storage behavior.
 - `website/sitemaps.py`, `website/seo.py`, and `website/templatetags/site_seo.py`: sitemap generation, canonical origin and bilingual page metadata.
-- `website/migrations/0001..0025`: schema history, including the article archive and editable portfolio/About content, search labels, catalogue visibility and independent progress photo categorization.
+- `website/migrations/0001..0026`: schema history, including the article archive and editable portfolio/About content, search labels, catalogue visibility independent progress photos, editorial project sections and About statistics.
 - `templates/website/`: shared shell, home, About, project pages and cards.
 - `static/css/`: style.css, garnet-ui.css, admin styles and others.
 - `static/js/main.js`: frontend behavior; additional admin scripts.

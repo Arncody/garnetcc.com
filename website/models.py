@@ -159,6 +159,9 @@ class SiteSettings(SingletonModel):
         "ساعت کاری (پنجشنبه‌ها)", max_length=100, blank=True, default="۹:۰۰ الی ۱۳:۰۰"
     )
 
+    about_floor_area = models.PositiveIntegerField("مجموع زیربنا (مترمربع)", null=True, blank=True)
+    about_delivered_units = models.PositiveIntegerField("واحدهای تحویل‌شده", null=True, blank=True)
+
     meta_title = models.CharField("عنوان SEO سایت", max_length=70, blank=True)
     meta_description = models.CharField("توضیحات متا (SEO)", max_length=160, blank=True)
     meta_title_en = models.CharField("عنوان سئو (EN)", max_length=70, blank=True)
@@ -422,6 +425,15 @@ class Project(models.Model):
         help_text="برای پروژه‌هایی که فروش آن‌ها تمام شده یا درخواست خرید موقتاً بسته است، غیرفعال کنید. نمایش پروژه و کاتالوگ مستقل می‌ماند.",
     )
     order = models.PositiveIntegerField("ترتیب نمایش", default=0)
+    project_type = models.CharField("نوع کاربری پروژه", max_length=80, blank=True)
+    project_type_en = models.CharField("نوع کاربری پروژه (EN)", max_length=80, blank=True)
+    floor_count = models.PositiveSmallIntegerField("تعداد طبقات", null=True, blank=True)
+    unit_count = models.PositiveSmallIntegerField("تعداد واحدها", null=True, blank=True)
+    unit_area = models.CharField("متراژ واحدها (مترمربع)", max_length=50, blank=True)
+    unit_area_en = models.CharField("متراژ واحدها (EN)", max_length=50, blank=True)
+    bedrooms = models.CharField("تعداد خواب", max_length=30, blank=True)
+    bedrooms_en = models.CharField("تعداد خواب (EN)", max_length=30, blank=True)
+
     meta_title = models.CharField("عنوان سئو", max_length=70, blank=True)
     meta_title_en = models.CharField("عنوان سئو (EN)", max_length=70, blank=True)
     meta_description = models.CharField("توضیحات سئو", max_length=160, blank=True)
@@ -478,6 +490,29 @@ class Project(models.Model):
             counts[img.category] = counts.get(img.category, 0) + 1
         counts["all"] = len(images)
         return counts
+
+
+class ProjectFeature(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="editorial_features")
+    kicker = models.CharField("برچسب بالای تیتر", max_length=65, blank=True)
+    kicker_en = models.CharField("برچسب بالای تیتر (EN)", max_length=65, blank=True)
+    title = models.CharField("عنوان", max_length=150)
+    title_en = models.CharField("عنوان (EN)", max_length=150, blank=True)
+    description = models.TextField("توضیحات", blank=True)
+    description_en = models.TextField("توضیحات (EN)", blank=True)
+    image = models.ImageField("تصویر", upload_to="projects/features/", validators=IMAGE_VALIDATORS, blank=True)
+    image_alt = models.CharField("توضیح جایگزین تصویر", max_length=160, blank=True)
+    image_alt_en = models.CharField("توضیح جایگزین تصویر (EN)", max_length=160, blank=True)
+    order = models.PositiveIntegerField("ترتیب", default=0)
+    is_active = models.BooleanField("نمایش در سایت", default=True)
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = "بخش معرفی پروژه"
+        verbose_name_plural = "بخش‌های تصویری معرفی پروژه"
+
+    def __str__(self):
+        return self.title
 
 
 class ProjectImage(models.Model):

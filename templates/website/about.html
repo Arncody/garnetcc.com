@@ -1,6 +1,6 @@
 {% extends "website/editorial_base.html" %}{% load static site_icons %}
 {% block extra_head %}{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-029">
+<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-032">
 {% endblock %}
 {% block editorial_page_class %}editorial-about{% endblock %}
 {% block editorial_content %}
@@ -23,12 +23,55 @@
       {% if intro.image %}
         <img src="{{ intro.image.url }}" alt="" fetchpriority="high">
       {% else %}
-        <source media="(max-width: 46rem)" srcset="{% static 'images/editorial/garnet-about-courtyard-mobile.webp' %}">
-        <img src="{% static 'images/editorial/garnet-about-courtyard.webp' %}" alt="" fetchpriority="high" width="1600" height="900">
+        <img src="{% static 'images/editorial/about-reference-hero.webp' %}" alt="" fetchpriority="high">
       {% endif %}
     </picture>
   </div>
 </section>
+{% endwith %}
+
+<section class="about-band about-light about-overview" aria-labelledby="about-overview-title">
+  <div class="container">
+    <h2 class="ed-heading" id="about-overview-title">{{ T.about_overview }}</h2>
+    <dl class="about-metrics">
+      <div><dt>{{ T.about_completed }}</dt><dd>{{ completed_count }}</dd></div>
+      <div><dt>{{ T.about_ongoing }}</dt><dd>{{ ongoing_count }}</dd></div>
+      <div><dt>{{ T.about_area }}</dt><dd>{{ site_settings.about_floor_area|default_if_none:"—" }}</dd></div>
+      <div><dt>{{ T.about_units }}</dt><dd>{{ site_settings.about_delivered_units|default_if_none:"—" }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% if leaders %}
+<section class="about-band about-footer-tone" id="leadership" data-about-section="leadership" aria-labelledby="about-leadership-title">
+  <div class="container">
+    {% include "website/_about_heading.html" with section=sections.about_leadership heading_id="about-leadership-title" %}
+    <ul class="about-grid about-leaders about-reference-people" role="list">
+      {% for leader in leaders %}
+        <li class="about-reference-person">
+          {% if leader.portrait %}<img src="{{ leader.portrait.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+          <div class="about-person-info">
+            <h3>{% if is_en %}{{ leader.name_en|default:leader.name }}{% else %}{{ leader.name }}{% endif %}</h3>
+            <p>{% if is_en %}{{ leader.role_en|default:leader.role }}{% else %}{{ leader.role }}{% endif %}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% with philosophy=sections.about_philosophy %}
+{% if philosophy %}
+<section class="about-band about-approach" id="philosophy" data-about-section="philosophy" aria-labelledby="brand-philosophy">
+  <div class="container about-feature">
+    {% include "website/_about_heading.html" with section=philosophy heading_id="brand-philosophy" %}
+    <img class="about-band-image"
+      src="{% if philosophy.image %}{{ philosophy.image.url }}{% else %}{% static 'images/editorial/about-reference-approach.webp' %}{% endif %}"
+      alt="" loading="lazy" decoding="async">
+  </div>
+</section>
+{% endif %}
 {% endwith %}
 
 {% with story=sections.about_story %}
@@ -37,17 +80,6 @@
   <div class="container about-feature">
     {% include "website/_about_heading.html" with section=story heading_id="brand-story" %}
     {% if story.image %}<img class="about-band-image" src="{{ story.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
-  </div>
-</section>
-{% endif %}
-{% endwith %}
-
-{% with philosophy=sections.about_philosophy %}
-{% if philosophy %}
-<section class="about-band" id="philosophy" data-about-section="philosophy" aria-labelledby="brand-philosophy">
-  <div class="container about-feature">
-    {% include "website/_about_heading.html" with section=philosophy heading_id="brand-philosophy" %}
-    {% if philosophy.image %}<img class="about-band-image" src="{{ philosophy.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
   </div>
 </section>
 {% endif %}
@@ -73,25 +105,6 @@
 </section>
 {% endif %}
 {% endwith %}
-
-{% if leaders %}
-<section class="about-band about-footer-tone" id="leadership" data-about-section="leadership" aria-labelledby="about-leadership-title">
-  <div class="container">
-    {% include "website/_about_heading.html" with section=sections.about_leadership heading_id="about-leadership-title" %}
-    <ul class="about-grid about-leaders" role="list">
-      {% for leader in leaders %}
-        <li>
-          {% if leader.portrait %}<img src="{{ leader.portrait.url }}" alt="" loading="lazy" decoding="async">{% endif %}
-          <div class="about-person-info">
-            <h3>{% if is_en %}{{ leader.name_en|default:leader.name }}{% else %}{{ leader.name }}{% endif %}</h3>
-            <p>{% if is_en %}{{ leader.role_en|default:leader.role }}{% else %}{{ leader.role }}{% endif %}</p>
-          </div>
-        </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-{% endif %}
 
 {% if capabilities %}
 <section class="about-band about-footer-tone" id="capabilities" data-about-section="capabilities" aria-labelledby="about-capabilities-title">

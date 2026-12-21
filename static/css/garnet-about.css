@@ -163,3 +163,40 @@
 @media (max-height: 32rem) {
   .editorial-about .about-hero { padding-block-start: calc(5.5rem + env(safe-area-inset-top)); }
 }
+
+/* Split opening, overview band, leadership and editorial approach. */
+.editorial-about .about-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.editorial-about .about-hero-media { aspect-ratio: 1.35; max-block-size: none; }
+.editorial-about .about-overview { --ed-canvas: #fff; }
+.about-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+}
+.about-metrics > div { display: flex; flex-direction: column-reverse; padding: .5rem; }
+.about-metrics > div + div { border-inline-start: 1px solid var(--ed-rule); }
+.about-metrics dd { margin: 0; font-size: clamp(1.7rem, 4vw, 2.75rem); line-height: 1.45; font-weight: 600; }
+.about-metrics dt { color: var(--ed-muted); }
+.about-reference-people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); }
+.about-reference-person {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+}
+.about-reference-person img { inline-size: min(36%, 10rem); aspect-ratio: .88; }
+.about-reference-person .about-person-info { border: 0; padding: 0; margin: 0; }
+.about-reference-person:nth-child(even) { padding-inline-start: 1rem; border-inline-start: 1px solid var(--ed-rule); }
+.editorial-about .about-approach .about-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+@media (max-width: 46rem) {
+  .editorial-about :is(.about-hero-grid, .about-approach .about-feature), .about-reference-people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
+  .about-metrics > div:nth-child(odd), .about-reference-person:nth-child(even) {
+    border-inline-start: 0;
+    padding-inline-start: .5rem;
+  }
+}

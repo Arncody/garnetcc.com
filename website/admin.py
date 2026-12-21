@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from .models import (
-    AboutCapability, AboutLeader, SiteSettings, HeroSection, Project, ProjectImage,
+    AboutCapability, AboutLeader, SiteSettings, HeroSection, Project, ProjectFeature, ProjectImage,
     PhilosophyFeature, SiteSection, ConsultationRequest, CompanyCatalog, SiteTheme, SiteTexts, MenuItem, MenuSubItem, NewsletterSubscriber
 )
 from .interface_copy import COPY_GROUPS
@@ -146,7 +146,7 @@ class AppearanceDirectoryAdmin(admin.ModelAdmin):
         links = (
             ("رنگ‌ها و چیدمان", SiteTheme, True),
             ("متن‌های فارسی و انگلیسی", SiteTexts, True),
-            ("برند، تماس و سئوی صفحه اصلی", SiteSettings, True),
+            ("برند، تماس، سئوی صفحه اصلی و آمار درباره گارنت", SiteSettings, True),
             ("عنوان‌ها و دکمه‌های اول صفحه اصلی", HeroSection, True),
             ("سربرگ و چیدمان منو", MenuItem, False),
             ("همه بخش‌های سایت", SiteSection, False),
@@ -242,6 +242,10 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("برند / Brand",{"fields":("brand_name","legal_name","logo","logo_light","favicon")}),
         ("تماس / Contact",{"fields":("phone","email","address","instagram_url","linkedin_url")}),
         ("چرخش پروژه‌ها / Projects carousel",{"fields":("projects_carousel_enabled","projects_carousel_speed")}),
+        ("درباره گارنت — آمار", {
+            "fields": ("about_floor_area", "about_delivered_units"),
+            "description": "تعداد پروژه‌های منتشرشده از وضعیت خود پروژه‌ها محاسبه می‌شود.",
+        }),
         ("سئو و اشتراک‌گذاری صفحه اصلی", {"fields": (*SEO_COPY_FIELDS, "share_image"), "description": SEO_HELP}),
     )
     def has_add_permission(self,request): return not SiteSettings.objects.exists()
@@ -264,9 +268,19 @@ class ProjectImageInline(admin.TabularInline):
     model=ProjectImage; extra=1; fields=("image","preview","category","caption","caption_en","description","description_en","order"); readonly_fields=("preview",)
     def preview(self,obj): return format_html('<img src="{}" style="height:60px;border-radius:8px;object-fit:cover"/>',obj.image.url) if obj.image else "—"
 
+class ProjectFeatureInline(admin.StackedInline):
+    model = ProjectFeature
+    extra = 0
+    fields = (
+        ("title", "title_en"), ("kicker", "kicker_en"),
+        ("description", "description_en"), "image", ("image_alt", "image_alt_en"),
+        ("order", "is_active"),
+    )
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display=("title","title_en","status","location","year","is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_editable=("is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_filter=("status","is_active","is_featured","purchase_request_enabled","catalog_visible"); search_fields=("title","title_en","code","location","location_en"); prepopulated_fields={"slug":("title",)}; ordering=("order",); inlines=[ProjectImageInline]
+    list_display=("title","title_en","status","location","year","is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_editable=("is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_filter=("status","is_active","is_featured","purchase_request_enabled","catalog_visible"); search_fields=("title","title_en","code","location","location_en"); prepopulated_fields={"slug":("title",)}; ordering=("order",); inlines=[ProjectFeatureInline, ProjectImageInline]
     fieldsets = (
         ("فارسی", {"fields": (
             "title", "code", "slug", "status", "status_note", "location", "year",
@@ -276,6 +290,13 @@ class ProjectAdmin(admin.ModelAdmin):
             "title_en", "status_note_en", "location_en", "short_description_en",
             "full_description_en", "feature_list_en", "badge_text_en", "cta_text_en",
         )}),
+        ("مشخصات و نوع کاربری", {
+            "fields": (
+                ("project_type", "project_type_en"), ("floor_count", "unit_count"),
+                ("unit_area", "unit_area_en"), ("bedrooms", "bedrooms_en"),
+            ),
+            "description": "نوع کاربری در کارت پیش‌نمایش و مشخصات تکمیل‌شده در ابتدای صفحه پروژه نمایش داده می‌شوند.",
+        }),
         ("معرفی و پیشرفت", {
             "fields": (("story_title", "story_title_en"), "progress_percent"),
             "description": (

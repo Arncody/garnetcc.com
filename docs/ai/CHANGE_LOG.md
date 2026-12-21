@@ -173,3 +173,10 @@
 - The production traceback showed the new SEO template tag invoking `SiteSettings.share_image` on a model without the field. The local complete GNT-030 package includes the model, configuration, migration 0025 and templates.
 - Render optional share images and SEO descriptions safely when older models or interface copy are present. Use the current request origin if the canonical setting has not reached the deployment.
 - Verified Django checks, both languages, all public route families, noindex on internal search, robots/sitemap and admin in mixed and fully upgraded installations. The single cumulative package contains the full GNT-030 release and the GNT-031 compatibility changes. Production rollout remains pending.
+
+## 2026-12-21 — GNT-032 · Reference-based presentation
+
+- Use the supplied About photography for the split opening and approach as optional fallbacks. Add the overview band, published project counts and editable area and delivery totals. Keep the existing About editorial content.
+- Add a photo-led, scroll-snap projects carousel with three desktop cards, touch scrolling, arrows and controllable automatic rotation. Reuse the photo cards in the portfolio while preserving search and category links.
+- Apply the Meadow detail structure with optional bilingual project specs, alternating editorial sections and the existing purchase, catalogue and gallery controls. Project numbers and sample feature content are not seeded. Keep the current URLs, SEO and shared shell.
+- Passed 40 Chromium page/language/viewport combinations and targeted gallery, rotation, no-JavaScript, search and purchase checks. Verified admin writes, Django check, static collection, migration 0026 forward/reverse/forward against existing fixture data and the pre-existing model drift baseline.

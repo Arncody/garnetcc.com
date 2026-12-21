@@ -3,6 +3,6 @@
   "project": "GARNET",
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
-  "last_update": "2026-12-19",
-  "note": "GNT-031 completed and verified locally against mixed GNT-029/GNT-030 and complete GNT-030 installations. Live recovery after installing the cumulative bundle is pending."
+  "last_update": "2026-12-21",
+  "note": "GNT-032 completed on GNT-031. Responsive rendering, admin forms and upgrade verified locally. Production rollout remains pending."
 }

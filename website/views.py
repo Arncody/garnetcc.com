@@ -6,7 +6,7 @@ from unicodedata import category, normalize
 
 from django.conf import settings
 from django.core.cache import cache
-from django.db.models import prefetch_related_objects
+from django.db.models import Count, prefetch_related_objects
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.contrib import messages
@@ -170,6 +170,7 @@ def project_detail(request, slug):
     section = SiteSection.KEY_PROJECT_DETAIL_CTA
     return render(request, "website/projects/detail.html", {
         "project": project,
+        "project_features": project.editorial_features.filter(is_active=True),
         "gallery": gallery,
         "progress_gallery": progress_gallery,
         "related_projects": related_projects,
@@ -183,8 +184,13 @@ def about(request):
         SiteSection.KEY_ABOUT_PRINCIPLES, SiteSection.KEY_ABOUT_QUOTE, SiteSection.KEY_ABOUT_CTA,
         SiteSection.KEY_ABOUT_LEADERSHIP, SiteSection.KEY_ABOUT_CAPABILITIES,
     )
+    counts = dict(Project.objects.filter(is_active=True).values("status").annotate(
+        total=Count("pk")
+    ).values_list("status", "total"))
     return render(request, "website/about.html", {
         "sections": sections,
+        "completed_count": counts.get(Project.STATUS_COMPLETED, 0),
+        "ongoing_count": counts.get(Project.STATUS_ONGOING, 0),
         "principles": PhilosophyFeature.objects.filter(is_active=True),
         "leaders": AboutLeader.objects.filter(is_active=True) if SiteSection.KEY_ABOUT_LEADERSHIP in sections else (),
         "capabilities": AboutCapability.objects.filter(is_active=True) if SiteSection.KEY_ABOUT_CAPABILITIES in sections else (),

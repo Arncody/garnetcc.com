@@ -730,5 +730,31 @@
       "Django check and bilingual requests for all four route families, search noindex, canonical URLs, robots, sitemap and admin passed with GNT-029 models/schema and GNT-030 templates. Full GNT-030 settings, models and migration also passed, including explicit share images."
     ],
     "rollback": "Reverse the compatibility changes only after confirming the deployed GNT-030 code and model schema are synchronized."
+  },
+  {
+    "id": "GNT-032",
+    "priority": "P2",
+    "title": "Refresh the About page, project pages and home carousel using the supplied references",
+    "status": "done",
+    "depends_on": [
+      "GNT-031"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Use the shared Django shell for all redesigned pages",
+      "Render a three-card desktop home carousel with keyboard controls, responsive touch scrolling and rotation controls",
+      "Expose bilingual project specs, editorial sections and About metrics in the existing admin",
+      "Preserve URLs, SEO, search, galleries and purchase forms"
+    ],
+    "verification_evidence": [
+      "Chromium passed 40 page/language/viewport cases at 320, 390, 768, 1024 and 1440px with headers, footers, canonical URLs and no horizontal page overflow.",
+      "Verified carousel arrows, rotation/pause, no-JavaScript scrolling, project search, project and progress dialogs, shared purchase modal, real admin writes, Django check and collectstatic.",
+      "Applied, reversed and reapplied 0026 on a GNT-031 fixture while retaining existing project and progress photos."
+    ],
+    "rollback": "Export new project features, specs and About stats before reversing migration 0026, then restore the preceding application files."
   }
 ]
