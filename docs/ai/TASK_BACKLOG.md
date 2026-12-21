@@ -38,5 +38,6 @@
 | GNT-031 | P1 | Recover SEO rendering after a partial deployment · requires GNT-030 | done |
 | GNT-032 | P2 | Match the supplied About and project references · requires GNT-031 | done |
 | GNT-033 | P1 | Complete reference layouts and restore preview rotation · requires GNT-032 | done |
+| GNT-035 | P1 | Unify project details and restore carousel on the supplied checkout · requires GNT-033 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

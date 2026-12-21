@@ -1,7 +1,7 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
 {% block extra_head %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-033">
+  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-035">
   {% if gallery or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-029">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
@@ -110,32 +110,25 @@
     </div>
   </div>
 </section>
+{% empty %}
+  {% if is_en %}
+    {% firstof project.story_title_en project.story_title T.project_story_title as overview_title %}
+    {% firstof project.full_description_en project.full_description as overview_text %}
+    {% with overview_items=project.features_en %}{% include "website/projects/_detail_overview.html" %}{% endwith %}
+  {% else %}
+    {% firstof project.story_title T.project_story_title as overview_title %}
+    {% firstof project.full_description as overview_text %}
+    {% with overview_items=project.features %}{% include "website/projects/_detail_overview.html" %}{% endwith %}
+  {% endif %}
 {% endfor %}
 
-{% with intro=project.full_description|default:project.short_description intro_en=project.full_description_en|default:project.short_description_en %}
-{% if gallery or intro or intro_en or project.feature_list or project.feature_list_en or project.story_title or project.story_title_en %}
-<div class="ed-band ed-detail-story">
-  <div class="container ed-detail-story-grid">
-    {% if intro or intro_en or project.feature_list or project.feature_list_en or project.story_title or project.story_title_en %}
-    <section class="ed-detail-story-copy" aria-labelledby="project-story">
-      {% if project.year %}<p class="ed-kicker">{{ T.project_year }} <bdi>{{ project.year|unlocalize }}</bdi></p>{% endif %}
-      <h2 class="ed-heading" id="project-story">{% if is_en %}{{ project.story_title_en|default:project.story_title|default:T.project_story_title }}{% else %}{{ project.story_title|default:T.project_story_title }}{% endif %}</h2>
-      <div class="ed-body">
-        {% if is_en %}{{ intro_en|default:intro|linebreaks }}{% else %}{{ intro|linebreaks }}{% endif %}
-        {% if is_en %}{% with items=project.features_en %}{% if items %}<ul class="ed-list">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}{% endwith %}
-        {% elif project.features %}<ul class="ed-list">{% for item in project.features %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
-        {% if project.purchase_request_enabled %}
-          {% if is_en and project.cta_text_en %}<button type="button" class="ed-btn" data-consult-open>{{ project.cta_text_en }}</button>
-          {% elif not is_en and project.cta_text %}<button type="button" class="ed-btn" data-consult-open>{{ project.cta_text }}</button>{% endif %}
-        {% endif %}
-      </div>
-    </section>
-    {% endif %}
-    {% if gallery %}{% include "website/projects/_gallery_viewer.html" with photos=gallery gallery_id="project-gallery" gallery_title=T.project_gallery_title %}{% endif %}
+{% if gallery %}
+<div class="ed-band ed-detail-main-gallery">
+  <div class="container">
+    {% include "website/projects/_gallery_viewer.html" with photos=gallery gallery_id="project-gallery" gallery_title=T.project_gallery_title %}
   </div>
 </div>
 {% endif %}
-{% endwith %}
 
 {% if progress_gallery %}
 <div class="ed-band ed-detail-progress-gallery">

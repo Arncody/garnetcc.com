@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-21",
-  "note": "GNT-033 completed on GNT-032. Live baseline inspected and reference corrections verified locally. Deployment pending."
+  "note": "GNT-035 completed and tested on the user's supplied GNT-033 archive. GNT-034 was not present in the archive and is not required. Deployment remains pending."
 }

@@ -187,3 +187,10 @@
 - Remove visible play/pause, repair automatic motion with pointer over projects and keep native scrolling and arrows. Set the home showcase to white, including the saved section color.
 - Match the About, project listing and detail layouts more closely. Move supplementary About content into an expandable section and preserve existing SEO. Copy selected reference content into editable CMS fields when the corresponding defaults or Meadow fields are still unused. The three Meadow reference images are labeled as concept illustrations.
 - Verified Django check, static collection, migration of existing GNT-032 data, responsive FA/EN rendering, pointer-over autoplay, two galleries, search, purchase dialog and CMS writes. Production rollout remains pending.
+
+## GNT-035 · Project detail and home carousel
+
+- Based the changes on the latest user archive, whose home carousel still used GNT-033. Restored five required editorial WebP assets missing from that archive.
+- Remove the legacy story and gallery grid from the shared detail template. Keep distinct main and progress galleries. Projects without published editorial features can render their existing long copy and feature list with the new layout.
+- Start the carousel about 1.1 seconds after it is visible. Keep rotation active after pointer interaction and allow movement with two or three cards. Keep keyboard navigation and manual arrows in reduced motion.
+- Verified Django, static collection, four project cases in two languages at six widths, automatic movement at four widths, fallback copy, and gallery interactions. New database migrations are not required.

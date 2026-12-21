@@ -7,6 +7,9 @@ document.querySelectorAll('[data-showcase]').forEach((carousel) => {
   let timer;
   let visible = !('IntersectionObserver' in window);
   let holding = false;
+  let keyboard = false;
+  let started = false;
+  let width = track.clientWidth;
 
   function move(step) {
     const direction = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
@@ -26,37 +29,58 @@ document.querySelectorAll('[data-showcase]').forEach((carousel) => {
     const scrollable = track.scrollWidth - track.clientWidth > 2;
     arrows.forEach((arrow) => { arrow.hidden = !scrollable; });
     carousel.classList.toggle('is-enhanced', scrollable);
-    if (!scrollable || reduced.matches || holding || !visible ||
-        document.hidden || carousel.querySelector(':focus-visible')) return;
-    const delay = Math.max(2500, Math.min(5200, cards[0].offsetWidth / speed * 500));
+    if (!scrollable || reduced.matches || holding || !visible || document.hidden ||
+        (keyboard && carousel.contains(document.activeElement))) return;
+
+    const cadence = Math.max(2400, Math.min(4800, cards[0].offsetWidth / speed * 450));
+    const delay = started ? cadence : 1100;
     timer = setTimeout(() => {
+      started = true;
       move(1);
       schedule();
-    }, afterInput ? delay + 2400 : delay);
+    }, afterInput ? delay + 1700 : delay);
   }
 
   arrows.forEach((arrow) => arrow.addEventListener('click', () => {
     move(Number(arrow.dataset.showcaseStep));
     schedule(true);
   }));
-  track.addEventListener('pointerdown', () => { holding = true; schedule(); });
+  document.addEventListener('pointerdown', (event) => {
+    const wasKeyboard = keyboard;
+    keyboard = false;
+    holding = track.contains(event.target) && event.isPrimary && event.button === 0;
+    if (holding || wasKeyboard) schedule();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' && !carousel.contains(event.target)) return;
+    keyboard = true;
+    schedule();
+  });
+
   function release() {
     if (!holding) return;
     holding = false;
     schedule(true);
   }
+
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
   track.addEventListener('wheel', (event) => {
     if (event.deltaX || event.shiftKey) schedule(true);
   }, { passive: true });
-  carousel.addEventListener('focusin', () => schedule());
+  carousel.addEventListener('focusin', () => { if (keyboard) schedule(); });
   carousel.addEventListener('focusout', () => setTimeout(schedule, 0));
   document.addEventListener('visibilitychange', () => schedule());
   reduced.addEventListener('change', () => schedule());
-  window.addEventListener('resize', () => schedule());
+  window.addEventListener('resize', () => {
+    if (width === track.clientWidth) return;
+    width = track.clientWidth;
+    schedule();
+  });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
+      if (visible === entry.isIntersecting) return;
       visible = entry.isIntersecting;
       schedule();
     }).observe(track);

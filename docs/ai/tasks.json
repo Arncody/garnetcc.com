@@ -782,5 +782,30 @@
       "Verified bilingual responsive pages, scrollbar fallback, arrows, autoplay with pointer over cards, drawers and galleries, search and real admin writes locally."
     ],
     "rollback": "Restore a pre-deploy database backup if the data migration needs to be undone. Its reverse keeps imported CMS content and does not restore prior copy or theme overrides."
+  },
+  {
+    "id": "GNT-035",
+    "priority": "P1",
+    "title": "Use the reference layout for all project details and restore preview rotation",
+    "status": "done",
+    "depends_on": [
+      "GNT-033"
+    ],
+    "modules": [
+      "M01",
+      "M02"
+    ],
+    "acceptance": [
+      "Build against the supplied current ZIP with its GNT-033 baseline.",
+      "Remove the legacy story/gallery block, present both galleries independently, and use the new editorial layout for existing text when no custom section is published.",
+      "Start carousel autoplay promptly on entry, resume after mouse input and support small card sets.",
+      "Include reference assets absent from the source archive."
+    ],
+    "verification_evidence": [
+      "Chromium passed 48 detail views across FA/EN and six widths, with Meadow, two galleries and alternate project states.",
+      "Autoplay started at about 1.1 seconds on four widths in both languages. Verified 2/3-card wrapping, manual interaction, reduced-motion arrows and complete reference media.",
+      "Django check, migration status, production collectstatic and representative legacy content fallback verified."
+    ],
+    "rollback": "Restore the supplied GNT-033 source files. This change adds no migration."
   }
 ]
