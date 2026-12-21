@@ -194,3 +194,9 @@
 - Remove the legacy story and gallery grid from the shared detail template. Keep distinct main and progress galleries. Projects without published editorial features can render their existing long copy and feature list with the new layout.
 - Start the carousel about 1.1 seconds after it is visible. Keep rotation active after pointer interaction and allow movement with two or three cards. Keep keyboard navigation and manual arrows in reduced motion.
 - Verified Django, static collection, four project cases in two languages at six widths, automatic movement at four widths, fallback copy, and gallery interactions. New database migrations are not required.
+
+## GNT-036 · Project details and continuous motion
+
+- Refine the project detail view across projects using the supplied Meadow reference, including its light shared header, image and column proportions, information hierarchy, progress bar and feature bands.
+- Replace periodic card-by-card autoplay with a continuous scroll at a gentle speed, about 12px/s at the default setting. Repeat the card strip to keep the visual position consistent across loops. Preserve keyboard, arrows, reduced motion and touch.
+- Verify bilingual detail views, progress/media and purchase controls, resize widths, continuous movement and wrap, two/three-card rails, and native swipe. The cumulative release includes GNT-035 files and the current changes.

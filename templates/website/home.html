@@ -1,6 +1,6 @@
 {% extends "website/base.html" %}{% load static site_icons home_presentation %}
 {% block extra_head %}{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/project-cards.css' %}?v=GNT-035">
+<link rel="stylesheet" href="{% static 'css/project-cards.css' %}?v=GNT-036">
 {% endblock %}
 {% block content %}
 
@@ -63,6 +63,6 @@
 {% endblock %}
 
 {% block extra_scripts %}
-  {% if rail_home and home_projects|length > 1 %}<script src="{% static 'js/project-showcase.js' %}?v=GNT-035" defer></script>{% endif %}
+  {% if rail_home and home_projects|length > 1 %}<script src="{% static 'js/project-showcase.js' %}?v=GNT-036" defer></script>{% endif %}
   {% if hero.background_video %}<script src="{% static 'js/home-presentation.js' %}?v=GNT-013" defer></script>{% endif %}
 {% endblock %}

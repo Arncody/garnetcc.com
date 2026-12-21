@@ -39,5 +39,6 @@
 | GNT-032 | P2 | Match the supplied About and project references · requires GNT-031 | done |
 | GNT-033 | P1 | Complete reference layouts and restore preview rotation · requires GNT-032 | done |
 | GNT-035 | P1 | Unify project details and restore carousel on the supplied checkout · requires GNT-033 | done |
+| GNT-036 | P1 | Complete the shared Meadow detail design and continuous carousel · requires GNT-035 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

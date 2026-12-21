@@ -807,5 +807,28 @@
       "Django check, migration status, production collectstatic and representative legacy content fallback verified."
     ],
     "rollback": "Restore the supplied GNT-033 source files. This change adds no migration."
+  },
+  {
+    "id": "GNT-036",
+    "priority": "P1",
+    "title": "Apply the Meadow detail design and make the home carousel continuously glide",
+    "status": "done",
+    "depends_on": [
+      "GNT-035"
+    ],
+    "modules": [
+      "M01",
+      "M02"
+    ],
+    "acceptance": [
+      "Use the supplied Meadow proportions, white header and feature panels across the shared project detail route.",
+      "Keep project-specific content, bilingual fields, the shared navigation and footer, plus existing gallery and purchase behavior.",
+      "Verify continuous horizontal autoplay at a gentle speed with a seamless reset, reduced motion, native touch and manual arrows."
+    ],
+    "verification_evidence": [
+      "Django check and static collection passed. No migration needed.",
+      "Chromium tested 48 project detail views in FA and EN plus continuous motion at four widths. Checked seamless wrap, 2/3-card cases, native touch and automatic resume, buttons with reduced motion, galleries and shared purchase modal."
+    ],
+    "rollback": "Restore the GNT-035 tracked files modified by GNT-036."
   }
 ]

@@ -241,7 +241,10 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets=(
         ("برند / Brand",{"fields":("brand_name","legal_name","logo","logo_light","favicon")}),
         ("تماس / Contact",{"fields":("phone","email","address","instagram_url","linkedin_url")}),
-        ("چرخش پروژه‌ها / Projects carousel",{"fields":("projects_carousel_enabled","projects_carousel_speed")}),
+        ("چرخش پروژه‌ها / Projects carousel", {
+            "fields": ("projects_carousel_enabled", "projects_carousel_speed"),
+            "description": "سرعت پیش‌نمایش با این عدد تنظیم می‌شود و حرکت در بازهٔ آرام می‌ماند. مقدار ۴۰ معادل حدود ۱۲ پیکسل در ثانیه است.",
+        }),
         ("درباره گارنت — آمار", {
             "fields": ("about_floor_area", "about_delivered_units"),
             "description": "تعداد پروژه‌های منتشرشده از وضعیت خود پروژه‌ها محاسبه می‌شود.",

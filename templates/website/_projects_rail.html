@@ -3,7 +3,9 @@
   {% if rail and projects|length > 1 %}
   <div class="showcase-carousel" data-showcase data-speed="{{ site_settings.projects_carousel_speed }}">
     <div class="showcase-track" id="home-project-track" data-showcase-track tabindex="0" role="region" aria-labelledby="home-projects-title">
-      {% for project in projects %}{% include "website/_project_card.html" with project=project %}{% endfor %}
+      <div class="showcase-strip" data-showcase-strip data-card-count="{{ projects|length }}">
+        {% for project in projects %}{% include "website/_project_card.html" with project=project %}{% endfor %}
+      </div>
     </div>
     <button class="showcase-arrow" type="button" data-showcase-step="-1" aria-controls="home-project-track" aria-label="{{ T.carousel_previous }}" hidden>{% if is_en %}{% icon "chevron-left" 18 %}{% else %}{% icon "chevron-right" 18 %}{% endif %}</button>
     <button class="showcase-arrow" type="button" data-showcase-step="1" aria-controls="home-project-track" aria-label="{{ T.carousel_next }}" hidden>{% if is_en %}{% icon "chevron-right" 18 %}{% else %}{% icon "chevron-left" 18 %}{% endif %}</button>

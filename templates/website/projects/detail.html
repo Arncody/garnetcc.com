@@ -1,7 +1,7 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
 {% block extra_head %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-035">
+  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-036">
   {% if gallery or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-029">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
@@ -11,17 +11,14 @@
     <div class="ed-detail-copy">
       <p class="detail-context">{% if project.status == 'completed' %}{{ T.status_completed }}{% else %}{{ T.status_ongoing }}{% endif %}</p>
       <h1 id="project-title">{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}</h1>
-      {% if project.location or project.location_en %}
-      <p class="detail-location">
-        {% if is_en %}{% firstof project.location_en project.location as location %}{% else %}{% firstof project.location as location %}{% endif %}
-        {% if location %}{% icon "pin" 16 %} {{ location }}{% endif %}
-      </p>
-      {% endif %}
+      {% if is_en %}{% firstof project.location_en project.location as location %}
+      {% else %}{% firstof project.location as location %}{% endif %}
+      {% if location %}<p class="detail-location">{% icon "pin" 16 %} {{ location }}</p>{% endif %}
       {% if project.badge_text or project.badge_text_en %}
         <p class="ed-kicker">{% if is_en %}{{ project.badge_text_en|default:project.badge_text }}{% else %}{{ project.badge_text }}{% endif %}</p>
       {% endif %}
       {% if project.short_description or project.short_description_en %}
-        <p class="ed-body">{% if is_en %}{{ project.short_description_en|default:project.short_description }}{% else %}{{ project.short_description }}{% endif %}</p>
+        <p class="ed-body detail-lead">{% if is_en %}{{ project.short_description_en|default:project.short_description }}{% else %}{{ project.short_description }}{% endif %}</p>
       {% endif %}
       {% if is_en %}
         {% firstof project.unit_area_en project.unit_area as area %}
@@ -43,7 +40,7 @@
       <section class="ed-progress" aria-labelledby="project-progress-title">
         <div class="ed-progress-head">
           <h2 id="project-progress-title">{{ T.project_progress }}</h2>
-            {% if project.progress_percent is not None %}
+          {% if project.progress_percent is not None %}
             <bdi class="ed-progress-value" aria-hidden="true">{{ project.progress_percent|unlocalize }}<span>%</span></bdi>
           {% endif %}
         </div>

@@ -31,14 +31,18 @@
 .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--showcase-gap); }
 .showcase-carousel { position: relative; }
 .showcase-track {
-  display: flex;
-  gap: var(--showcase-gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-inline: contain;
 }
-.showcase-track > article { flex: 0 0 var(--showcase-card); scroll-snap-align: start; }
-.showcase-carousel.is-enhanced .showcase-track { scrollbar-width: none; }
+.showcase-strip {
+  position: relative;
+  display: flex;
+  gap: var(--showcase-gap);
+  transform: translateX(var(--showcase-fraction, 0px));
+}
+.showcase-strip > article { flex: 0 0 var(--showcase-card); scroll-snap-align: start; }
+.showcase-carousel.is-enhanced .showcase-track { scrollbar-width: none; scroll-snap-type: none; }
 .showcase-carousel [hidden] { display: none; }
 .showcase-arrow {
   display: grid;
@@ -102,6 +106,6 @@
 
 /* With two or three projects, keep one card offscreen so the enabled rail can move. */
 @media (min-width: 34.01rem) {
-  .showcase-track:has(> :nth-child(3):last-child) { --showcase-card: calc((100% - var(--showcase-gap)) / 2); }
-  .showcase-track:has(> :nth-child(2):last-child) { --showcase-card: 85%; }
+  .showcase-strip[data-card-count="3"] { --showcase-card: calc((100% - var(--showcase-gap)) / 2); }
+  .showcase-strip[data-card-count="2"] { --showcase-card: 85%; }
 }
