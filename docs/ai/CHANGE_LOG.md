@@ -207,3 +207,10 @@
 - Display the editable English project name in the Persian hero and as the English title. Use the existing About hero photo as the full-width background. Clarify the bilingual project and About content controls in admin.
 - Keep horizontal scrolling and access to the full-size image available without JavaScript.
 - Passed Django check and production static collection, 24 Chromium views across six widths in FA and EN, gallery navigation, photo dialog and focus return, native touch, and admin saves with public rendering. Verified the home carousel glides at 12 px/s in both languages and wraps continuously. Verification used local fixture data. This task adds no database migration.
+
+## GNT-038 · Default project body and missing editorial assets
+
+- The user archive contained the GNT-037 shared hero and the old text-only fallback, with no editorial WebP assets. Use the same feature-band renderer for published custom sections and the default sections generated from bilingual project data.
+- Build the introduction, specifications and location from recorded copy and facts. Pair the sections with available project photos, keeping construction photos in their gallery. Center sections without a usable image. Existing published custom feature sections retain their content and order.
+- Include all five editorial images absent from the source ZIP. If a custom image or collected concept illustration is missing, use a project photo when available and render a balanced text section otherwise.
+- Passed Django check and production static collection, 48 Chromium project views at six widths in FA and EN, rendering after creating a project via the admin add form with uploads, bilingual interface label edits, and missing asset fallbacks. This task adds no database migration.

@@ -19,6 +19,7 @@ from .models import (
 )
 from .context_processors import site_copy
 from .forms import ConsultationForm, NewsletterSubscriptionForm
+from .project_presentation import project_detail_sections
 from .seo import canonical_url
 
 # محدودیت درخواست فرم مشاوره برای هر IP (ضد اسپم ساده، بدون نیاز به Redis)
@@ -176,9 +177,10 @@ def project_detail(request, slug):
     related_projects = list(candidates.filter(status=project.status)[:2])
     related_projects += list(candidates.exclude(status=project.status)[:1])
     section = SiteSection.KEY_PROJECT_DETAIL_CTA
+    lang, texts = site_copy(request)
     return render(request, "website/projects/detail.html", {
         "project": project,
-        "project_features": project.editorial_features.filter(is_active=True),
+        "detail_sections": project_detail_sections(project, hero_photos, lang, texts),
         "hero_photos": hero_photos,
         "progress_gallery": progress_gallery,
         "related_projects": related_projects,

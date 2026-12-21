@@ -1,7 +1,7 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
 {% block extra_head %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-037">
+  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-038">
   {% if hero_photos or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-037">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
@@ -79,43 +79,7 @@
   </div>
 </section>
 
-{% for feature in project_features %}
-<section class="ed-band detail-feature{% if forloop.counter|divisibleby:2 %} detail-feature-reverse{% endif %}" aria-labelledby="detail-feature-{{ feature.pk }}">
-  <div class="container detail-feature-grid{% if not feature.image and not feature.reference_image %} detail-feature-text-only{% endif %}">
-    {% if feature.image or feature.reference_image %}
-      {% if is_en %}{% firstof feature.image_alt_en feature.image_alt as image_alt %}
-      {% else %}{% firstof feature.image_alt as image_alt %}{% endif %}
-      <figure class="detail-feature-media">
-        {% if feature.image %}
-          <img src="{{ feature.image.url }}" alt="{{ image_alt }}" loading="lazy" decoding="async">
-        {% else %}
-          <img src="{% static feature.reference_image %}" alt="{{ image_alt }}" loading="lazy" decoding="async">
-          <figcaption>{{ T.project_reference_illustration }}</figcaption>
-        {% endif %}
-      </figure>
-    {% endif %}
-    <div>
-      {% if is_en %}{% firstof feature.kicker_en feature.kicker as kicker %}
-      {% else %}{% firstof feature.kicker as kicker %}{% endif %}
-      {% if kicker %}<p class="ed-kicker"><bdi>{{ kicker }}</bdi></p>{% endif %}
-      <h2 class="ed-heading" id="detail-feature-{{ feature.pk }}">{% if is_en %}{{ feature.title_en|default:feature.title }}{% else %}{{ feature.title }}{% endif %}</h2>
-      <div class="ed-body">{% if is_en %}{{ feature.description_en|default:feature.description|linebreaks }}{% else %}{{ feature.description|linebreaks }}{% endif %}</div>
-      {% if is_en %}{% with items=feature.highlight_list_en %}{% include "website/projects/_feature_highlights.html" %}{% endwith %}
-      {% else %}{% with items=feature.highlight_list %}{% include "website/projects/_feature_highlights.html" %}{% endwith %}{% endif %}
-    </div>
-  </div>
-</section>
-{% empty %}
-  {% if is_en %}
-    {% firstof project.story_title_en project.story_title T.project_story_title as overview_title %}
-    {% firstof project.full_description_en project.full_description as overview_text %}
-    {% with overview_items=project.features_en %}{% include "website/projects/_detail_overview.html" %}{% endwith %}
-  {% else %}
-    {% firstof project.story_title T.project_story_title as overview_title %}
-    {% firstof project.full_description as overview_text %}
-    {% with overview_items=project.features %}{% include "website/projects/_detail_overview.html" %}{% endwith %}
-  {% endif %}
-{% endfor %}
+{% include "website/projects/_detail_overview.html" %}
 
 {% if progress_gallery %}
 <div class="ed-band ed-detail-progress-gallery">

@@ -1,15 +1,38 @@
-{% load l10n %}
-{% if overview_text or overview_items %}
-<section class="ed-band detail-feature" aria-labelledby="project-overview-title">
-  <div class="container detail-feature-grid detail-feature-text-only">
-    <div>
-      {% if project.year %}<p class="ed-kicker">{{ T.project_year }} <bdi>{{ project.year|unlocalize }}</bdi></p>{% endif %}
-      <h2 class="ed-heading" id="project-overview-title">{{ overview_title }}</h2>
-      {% if overview_text %}<div class="ed-body">{{ overview_text|linebreaks }}</div>{% endif %}
-      {% if overview_items %}
-      <ul class="ed-list">{% for item in overview_items %}<li>{{ item }}</li>{% endfor %}</ul>
+{% load l10n site_icons %}
+{% for section in detail_sections %}
+<section class="ed-band detail-feature detail-feature-{{ section.kind }}{% if forloop.counter|divisibleby:2 %} detail-feature-reverse{% endif %}" aria-labelledby="{{ section.id }}">
+  <div class="container detail-feature-grid{% if not section.photo %} detail-feature-text-only{% endif %}">
+    {% if section.photo %}
+    <figure class="detail-feature-media">
+      <img src="{{ section.photo.url }}" alt="{{ section.photo.alt }}" loading="lazy" decoding="async">
+      {% if section.photo.is_reference %}<figcaption>{{ T.project_reference_illustration }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    <div class="detail-feature-copy">
+      {% if section.kicker %}<p class="ed-kicker"><bdi>{{ section.kicker }}</bdi></p>
+      {% elif section.year %}<p class="ed-kicker">{{ T.project_year }} <bdi>{{ section.year|unlocalize }}</bdi></p>{% endif %}
+      <h2 class="ed-heading" id="{{ section.id }}">{{ section.title }}</h2>
+      {% if section.description %}<div class="ed-body">{{ section.description|linebreaks }}</div>{% endif %}
+      {% if section.location %}
+      <p class="ed-body detail-feature-location-value">{% icon "pin" 22 %} {{ section.location }}</p>
+      {% endif %}
+      {% if section.highlights %}
+        {% if section.kind == "authored" %}
+          {% include "website/projects/_feature_highlights.html" with items=section.highlights %}
+        {% else %}
+          <ul class="detail-project-points">
+            {% for item in section.highlights %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      {% endif %}
+      {% if section.facts %}
+      <dl class="detail-project-points">
+        {% for label, value, icon_name in section.facts %}
+        <div><dt>{% icon icon_name 20 %} {{ label }}</dt><dd><bdi>{{ value|unlocalize }}</bdi></dd></div>
+        {% endfor %}
+      </dl>
       {% endif %}
     </div>
   </div>
 </section>
-{% endif %}
+{% endfor %}

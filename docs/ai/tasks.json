@@ -856,5 +856,31 @@
       "Verified public rendering after saving the project English name, photo captions and About heading and copy in local admin."
     ],
     "rollback": "Restore the GNT-036 versions of modified files and remove files introduced by GNT-037."
+  },
+  {
+    "id": "GNT-038",
+    "priority": "P1",
+    "title": "Give all projects the full editorial body by default",
+    "status": "done",
+    "depends_on": [
+      "GNT-037"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Compose the introduction, specifications, and location in the shared feature-band layout using saved project data.",
+      "Use available project photos with a text-only layout where needed and preserve published custom sections and progress galleries.",
+      "Restore reference images absent from the submitted ZIP and keep the layout readable if a referenced file is missing.",
+      "Verify an existing project and a newly created project in both languages and expose default labels through the existing admin."
+    ],
+    "verification_evidence": [
+      "The exact GNT-037 user archive contained no editorial WebP files. The delivery restores all five.",
+      "Django check and collectstatic passed. No database migration or bulk content changes.",
+      "Chromium passed 48 bilingual views at six widths, including all three Meadow illustration loads. Verified an admin add form with uploads, editable labels, existing project data, sparse projects and missing media."
+    ],
+    "rollback": "Restore the GNT-037 versions of the edited code and remove the GNT-038 presentation module. The restored image files can remain in place."
   }
 ]

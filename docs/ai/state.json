@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-21",
-  "note": "GNT-037 puts the main gallery in the shared project hero and expands the About image across its opening section. Local verification complete. Deployment pending."
+  "note": "GNT-038 gives projects without custom sections an editorial body using saved copy, project facts and available photos. The replacement bundle restores editorial images missing from the GNT-037 user archive. Local verification complete. Deployment pending."
 }
