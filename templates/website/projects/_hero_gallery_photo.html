@@ -1,0 +1,6 @@
+<figure class="detail-hero-slide" id="{{ gallery_id }}-image-{{ photo_fragment }}">
+  <a href="{{ photo.image.url }}" data-gallery-image aria-label="{{ T.gallery_enlarge }} — {{ image_label }}">
+    <img src="{{ photo.image.url }}" alt="{{ image_label }}" draggable="false" decoding="async"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  </a>
+  {% if description %}<figcaption class="sr-only" data-gallery-description>{{ description }}</figcaption>{% endif %}
+</figure>

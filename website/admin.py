@@ -267,7 +267,7 @@ class HeroSectionAdmin(admin.ModelAdmin):
     def has_delete_permission(self,request,obj=None): return False
 
 class ProjectImageInline(admin.TabularInline):
-    verbose_name_plural = "تصاویر پروژه — گالری اصلی و گالری پیشرفت"
+    verbose_name_plural = "تصاویر پروژه — اسلایدر بالای صفحه و گالری پیشرفت"
     model=ProjectImage; extra=1; fields=("image","preview","category","caption","caption_en","description","description_en","order"); readonly_fields=("preview",)
     def preview(self,obj): return format_html('<img src="{}" style="height:60px;border-radius:8px;object-fit:cover"/>',obj.image.url) if obj.image else "—"
 
@@ -290,10 +290,13 @@ class ProjectAdmin(admin.ModelAdmin):
             "title", "code", "slug", "status", "status_note", "location", "year",
             "short_description", "full_description", "feature_list", "badge_text", "cta_text",
         )}),
-        ("English", {"fields": (
-            "title_en", "status_note_en", "location_en", "short_description_en",
-            "full_description_en", "feature_list_en", "badge_text_en", "cta_text_en",
-        )}),
+        ("English", {
+            "fields": (
+                "title_en", "status_note_en", "location_en", "short_description_en",
+                "full_description_en", "feature_list_en", "badge_text_en", "cta_text_en",
+            ),
+            "description": "عنوان انگلیسی کنار وضعیت پروژه در سربرگ فارسی و به عنوان تیتر اصلی در نسخهٔ انگلیسی نمایش داده می‌شود.",
+        }),
         ("مشخصات و نوع کاربری", {
             "fields": (
                 ("project_type", "project_type_en"), ("floor_count", "unit_count"),
@@ -315,8 +318,8 @@ class ProjectAdmin(admin.ModelAdmin):
             ),
             "description": (
                 "برای نمایش دکمه کاتالوگ، فایل PDF پروژه و گزینه نمایش باید فعال باشند. "
-                "عنوان عمومی دکمه از بخش «متن‌های سایت» قابل تغییر است. "
-                "دکمه درخواست خرید نیز برای هر پروژه جداگانه قابل فعال/غیرفعال‌کردن است."
+                "تصویر اصلی، اولین عکس اسلایدر بالای صفحه است. عکس‌های دیگر و توضیح‌هایشان را در جدول تصاویر تغییر دهید. "
+                "عنوان عمومی دکمه‌ها از بخش «متن‌های سایت» قابل ویرایش است."
             ),
         }),
         ("سئو و اشتراک‌گذاری پروژه", {"fields": (*SEO_COPY_FIELDS, "share_image"), "description": SEO_HELP}),
@@ -396,10 +399,18 @@ class SiteSectionAdmin(admin.ModelAdmin):
                 labels = ("title", "subtitle", "content")
                 if obj.key in {SiteSection.KEY_ABOUT_LEADERSHIP, SiteSection.KEY_ABOUT_CAPABILITIES}:
                     image = ()
+        display_title = "نمایش"
+        display_options = {"fields": (*image, "is_active")}
+        if obj and obj.key == SiteSection.KEY_ABOUT_HERO:
+            display_title = "عکس پس‌زمینهٔ تمام‌عرض و نمایش"
+            display_options["description"] = (
+                "تصویر پس‌زمینهٔ بخش آغاز صفحه درباره گارنت. "
+                "تیتر، برچسب و توضیح در بخش فارسی و English همین فرم قابل ویرایش هستند."
+            )
         fieldsets = fields + [
             ("فارسی", {"fields": labels, **copy_help}),
             ("English", {"fields": tuple(field + "_en" for field in labels)}),
-            ("نمایش", {"fields": (*image, "is_active")}),
+            (display_title, display_options),
         ]
         if obj is None or obj.key in {SiteSection.KEY_ABOUT_HERO, SiteSection.KEY_PROJECTS_HERO}:
             fieldsets.append(("سئوی صفحه", {"fields": SEO_COPY_FIELDS, "description": SEO_HELP}))

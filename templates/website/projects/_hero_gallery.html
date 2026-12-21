@@ -1,0 +1,36 @@
+{% load site_icons %}
+<section class="detail-hero-gallery" id="{{ gallery_id }}" data-project-gallery data-hero-gallery aria-labelledby="{{ gallery_id }}-title">
+  <h2 class="sr-only" id="{{ gallery_id }}-title">{{ gallery_title }}</h2>
+  <div class="detail-hero-gallery-stage">
+    <div class="detail-hero-gallery-track" id="{{ gallery_id }}-track" dir="ltr" data-hero-gallery-track{% if photos|length > 1 %} tabindex="0" role="group" aria-labelledby="{{ gallery_id }}-title"{% endif %}>
+      {% for photo in photos %}
+        {% if is_en %}
+          {% firstof photo.caption_en photo.caption as caption %}
+          {% firstof photo.description_en photo.description as description %}
+          {% firstof caption project.title_en project.title as image_label %}
+        {% else %}
+          {% firstof photo.caption as caption %}
+          {% firstof photo.description as description %}
+          {% firstof caption project.title as image_label %}
+        {% endif %}
+        {% if photo.pk %}
+          {% with fragment=photo.pk|stringformat:"s" %}{% include "website/projects/_hero_gallery_photo.html" with photo_fragment=fragment %}{% endwith %}
+        {% else %}
+          {% include "website/projects/_hero_gallery_photo.html" with photo_fragment="cover" %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if photos|length > 1 %}
+      <button type="button" class="detail-gallery-arrow" data-hero-gallery-step="-1" aria-controls="{{ gallery_id }}-track" aria-label="{{ T.gallery_previous }}" hidden>{% icon "arrow-left" 21 %}</button>
+      <button type="button" class="detail-gallery-arrow" data-hero-gallery-step="1" aria-controls="{{ gallery_id }}-track" aria-label="{{ T.gallery_next }}" hidden>{% icon "arrow-right" 21 %}</button>
+      <div class="detail-gallery-position" data-hero-gallery-position hidden dir="ltr">
+        <span class="detail-gallery-count" aria-hidden="true"><span data-hero-gallery-index></span> / <span data-hero-gallery-total></span></span>
+        <span class="sr-only" data-hero-gallery-announcement data-of="{{ T.gallery_of }}" dir="{% if is_en %}ltr{% else %}rtl{% endif %}" role="status"></span>
+        <span class="detail-gallery-steps" aria-hidden="true">
+          {% for photo in photos %}<span data-hero-gallery-mark></span>{% endfor %}
+        </span>
+      </div>
+    {% endif %}
+  </div>
+  {% include "website/projects/_gallery_dialog.html" %}
+</section>

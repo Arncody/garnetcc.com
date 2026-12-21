@@ -200,3 +200,10 @@
 - Refine the project detail view across projects using the supplied Meadow reference, including its light shared header, image and column proportions, information hierarchy, progress bar and feature bands.
 - Replace periodic card-by-card autoplay with a continuous scroll at a gentle speed, about 12px/s at the default setting. Repeat the card strip to keep the visual position consistent across loops. Preserve keyboard, arrows, reduced motion and touch.
 - Verify bilingual detail views, progress/media and purchase controls, resize widths, continuous movement and wrap, two/three-card rails, and native swipe. The cumulative release includes GNT-035 files and the current changes.
+
+## GNT-037 · Project gallery and About background
+
+- Replace the lower main gallery with one inline photo rail in the project hero. Use the existing cover first, deduplicate it against the main gallery, and keep progress photos in their separate gallery. Include arrows, a counter, photo indicators, native swipe, keyboard navigation and the existing full-photo dialog.
+- Display the editable English project name in the Persian hero and as the English title. Use the existing About hero photo as the full-width background. Clarify the bilingual project and About content controls in admin.
+- Keep horizontal scrolling and access to the full-size image available without JavaScript.
+- Passed Django check and production static collection, 24 Chromium views across six widths in FA and EN, gallery navigation, photo dialog and focus return, native touch, and admin saves with public rendering. Verified the home carousel glides at 12 px/s in both languages and wraps continuously. Verification used local fixture data. This task adds no database migration.

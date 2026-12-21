@@ -1,0 +1,25 @@
+  <dialog class="project-gallery-viewer" aria-labelledby="{{ gallery_id }}-title"
+          data-gallery-total-label="{{ T.gallery_of }}">
+    <p class="sr-only" id="{{ gallery_id }}-help">
+      {{ T.gallery_help }}
+    </p>
+    <div class="project-viewer-frame">
+      <form class="project-viewer-close" method="dialog">
+        <button type="submit" data-gallery-close autofocus aria-label="{{ T.close_label }}"><span aria-hidden="true">×</span></button>
+      </form>
+      <div class="project-viewer-stage" data-gallery-stage>
+        <img alt="" draggable="false" decoding="async">
+        <button type="button" class="project-viewer-arrow" data-gallery-step="-1" hidden
+                aria-label="{% if is_en %}{{ T.gallery_previous }}{% else %}{{ T.gallery_next }}{% endif %}"></button>
+        <button type="button" class="project-viewer-arrow" data-gallery-step="1" hidden
+                aria-label="{% if is_en %}{{ T.gallery_next }}{% else %}{{ T.gallery_previous }}{% endif %}"></button>
+      </div>
+      <div class="project-viewer-caption" role="status" aria-atomic="true">
+        <div>
+          <p data-gallery-caption></p>
+          <p data-gallery-note hidden></p>
+        </div>
+        <bdi data-gallery-position hidden></bdi>
+      </div>
+    </div>
+  </dialog>

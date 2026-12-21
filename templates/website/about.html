@@ -1,12 +1,19 @@
 {% extends "website/editorial_base.html" %}{% load static site_icons %}
 {% block extra_head %}{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-033">
+<link rel="stylesheet" href="{% static 'css/garnet-about.css' %}?v=GNT-037">
 {% endblock %}
 {% block editorial_page_class %}editorial-about{% endblock %}
 {% block editorial_content %}
 {% with intro=sections.about_hero %}
 <section class="about-hero" aria-labelledby="about-title">
-  <div class="container about-hero-grid">
+  <picture class="about-hero-media" aria-hidden="true">
+    {% if intro.image %}
+      <img src="{{ intro.image.url }}" alt="" fetchpriority="high">
+    {% else %}
+      <img src="{% static 'images/editorial/about-reference-hero.webp' %}" alt="" fetchpriority="high">
+    {% endif %}
+  </picture>
+  <div class="container">
     <div class="about-hero-copy">
       {% if intro.subtitle or intro.subtitle_en %}
         <p class="ed-kicker"><bdi>{% if is_en %}{{ intro.subtitle_en|default:intro.subtitle }}{% else %}{{ intro.subtitle }}{% endif %}</bdi></p>
@@ -16,13 +23,6 @@
         <div class="ed-body">{% if is_en %}{{ intro.content_en|default:intro.content|linebreaks }}{% else %}{{ intro.content|linebreaks }}{% endif %}</div>
       {% endif %}
     </div>
-    <picture class="about-hero-media">
-      {% if intro.image %}
-        <img src="{{ intro.image.url }}" alt="" fetchpriority="high">
-      {% else %}
-        <img src="{% static 'images/editorial/about-reference-hero.webp' %}" alt="" fetchpriority="high">
-      {% endif %}
-    </picture>
   </div>
 </section>
 {% endwith %}

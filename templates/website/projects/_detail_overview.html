@@ -1,12 +1,7 @@
 {% load l10n %}
 {% if overview_text or overview_items %}
 <section class="ed-band detail-feature" aria-labelledby="project-overview-title">
-  <div class="container detail-feature-grid{% if not gallery.1 %} detail-feature-text-only{% endif %}">
-    {% if gallery.1 %}
-    <figure class="detail-feature-media">
-      <img src="{{ gallery.1.image.url }}" alt="" loading="lazy" decoding="async">
-    </figure>
-    {% endif %}
+  <div class="container detail-feature-grid detail-feature-text-only">
     <div>
       {% if project.year %}<p class="ed-kicker">{{ T.project_year }} <bdi>{{ project.year|unlocalize }}</bdi></p>{% endif %}
       <h2 class="ed-heading" id="project-overview-title">{{ overview_title }}</h2>

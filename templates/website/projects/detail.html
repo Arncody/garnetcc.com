@@ -1,15 +1,18 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
 {% block extra_head %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-036">
-  {% if gallery or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-029">{% endif %}
+  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-037">
+  {% if hero_photos or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-037">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
 {% block editorial_content %}
 <section class="ed-band ed-detail-intro" aria-labelledby="project-title">
   <div class="container ed-detail-grid">
     <div class="ed-detail-copy">
-      <p class="detail-context">{% if project.status == 'completed' %}{{ T.status_completed }}{% else %}{{ T.status_ongoing }}{% endif %}</p>
+      <p class="detail-context">
+        <span>{% if project.status == 'completed' %}{{ T.status_completed }}{% else %}{{ T.status_ongoing }}{% endif %}</span>
+        {% if not is_en and project.title_en %}<bdi class="detail-english-name" lang="en" dir="ltr">{{ project.title_en }}</bdi>{% endif %}
+      </p>
       <h1 id="project-title">{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}</h1>
       {% if is_en %}{% firstof project.location_en project.location as location %}
       {% else %}{% firstof project.location as location %}{% endif %}
@@ -64,20 +67,15 @@
       </div>
       {% endif %}
       {% endwith %}
-      {% if gallery or progress_gallery %}
+      {% if progress_gallery %}
       <div class="detail-gallery-links">
-        {% if gallery %}<a class="ed-text-link" href="#project-gallery">{{ T.project_gallery_title }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>{% endif %}
-        {% if progress_gallery %}<a class="ed-text-link" href="#project-progress-gallery">{{ T.project_progress_gallery_title }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>{% endif %}
+        <a class="ed-text-link" href="#project-progress-gallery">{{ T.project_progress_gallery_title }} <span class="ed-down">{% icon "arrow-up" 16 %}</span></a>
       </div>
       {% endif %}
     </div>
-    {% with cover=project.cover_image %}
-    {% if cover %}
-    <figure class="ed-detail-cover">
-      <img src="{{ cover.url }}" alt="{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}" fetchpriority="high">
-    </figure>
+    {% if hero_photos %}
+      {% include "website/projects/_hero_gallery.html" with photos=hero_photos gallery_id="project-gallery" gallery_title=T.project_gallery_title %}
     {% endif %}
-    {% endwith %}
   </div>
 </section>
 
@@ -119,14 +117,6 @@
   {% endif %}
 {% endfor %}
 
-{% if gallery %}
-<div class="ed-band ed-detail-main-gallery">
-  <div class="container">
-    {% include "website/projects/_gallery_viewer.html" with photos=gallery gallery_id="project-gallery" gallery_title=T.project_gallery_title %}
-  </div>
-</div>
-{% endif %}
-
 {% if progress_gallery %}
 <div class="ed-band ed-detail-progress-gallery">
   <div class="container">
@@ -157,5 +147,6 @@
 {% endif %}
 {% endblock %}
 {% block extra_scripts %}
-  {% if gallery or progress_gallery %}<script src="{% static 'js/editorial-gallery.js' %}?v=GNT-029" defer></script>{% endif %}
+  {% if hero_photos|length > 1 %}<script src="{% static 'js/project-hero-gallery.js' %}?v=GNT-037" defer></script>{% endif %}
+  {% if hero_photos or progress_gallery %}<script src="{% static 'js/editorial-gallery.js' %}?v=GNT-029" defer></script>{% endif %}
 {% endblock %}

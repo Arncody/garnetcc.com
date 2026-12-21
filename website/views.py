@@ -164,6 +164,14 @@ def project_detail(request, slug):
         else:
             gallery.append(item)
 
+    hero_photos = gallery
+    if project.main_image:
+        primary = next((photo for photo in gallery if photo.image.name == project.main_image.name), None)
+        if primary:
+            hero_photos = [primary, *(photo for photo in gallery if photo.pk != primary.pk)]
+        else:
+            hero_photos = [ProjectImage(project=project, image=project.main_image.name), *gallery]
+
     candidates = active.exclude(pk=project.pk)
     related_projects = list(candidates.filter(status=project.status)[:2])
     related_projects += list(candidates.exclude(status=project.status)[:1])
@@ -171,7 +179,7 @@ def project_detail(request, slug):
     return render(request, "website/projects/detail.html", {
         "project": project,
         "project_features": project.editorial_features.filter(is_active=True),
-        "gallery": gallery,
+        "hero_photos": hero_photos,
         "progress_gallery": progress_gallery,
         "related_projects": related_projects,
         "related_section": _editorial_sections(section).get(section),

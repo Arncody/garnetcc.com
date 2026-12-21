@@ -830,5 +830,31 @@
       "Chromium tested 48 project detail views in FA and EN plus continuous motion at four widths. Checked seamless wrap, 2/3-card cases, native touch and automatic resume, buttons with reduced motion, galleries and shared purchase modal."
     ],
     "rollback": "Restore the GNT-035 tracked files modified by GNT-036."
+  },
+  {
+    "id": "GNT-037",
+    "priority": "P1",
+    "title": "Inline project photo gallery and full-width About opening image",
+    "status": "done",
+    "depends_on": [
+      "GNT-036"
+    ],
+    "modules": [
+      "M01",
+      "M02",
+      "M04"
+    ],
+    "acceptance": [
+      "Show the main gallery once inside the shared project hero, with arrow navigation and a photo counter.",
+      "Show the saved English project name in the hero without the project code.",
+      "Use the About hero image as a full-width background and keep bilingual copy editable.",
+      "Preserve the independent progress gallery and the shared navigation and footer."
+    ],
+    "verification_evidence": [
+      "Django check and production static collection passed. This task adds no migration.",
+      "Chromium passed 24 bilingual project and About renderings across six viewport widths, modal and keyboard behavior, gallery edge cases and native touch.",
+      "Verified public rendering after saving the project English name, photo captions and About heading and copy in local admin."
+    ],
+    "rollback": "Restore the GNT-036 versions of modified files and remove files introduced by GNT-037."
   }
 ]

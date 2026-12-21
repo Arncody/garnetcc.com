@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-21",
-  "note": "GNT-036 adjusts the shared detail view to the supplied reference and implements continuous carousel motion. Cumulative package targets the latest user archive or GNT-035. Deployment pending."
+  "note": "GNT-037 puts the main gallery in the shared project hero and expands the About image across its opening section. Local verification complete. Deployment pending."
 }

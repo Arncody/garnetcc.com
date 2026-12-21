@@ -11,44 +11,55 @@
 .site-shell:has(.editorial-about) .g-header.scrolled .g-brand img { filter: brightness(0); }
 
 .editorial-about .about-hero {
-  padding-block: calc(clamp(5rem, 6.25vw, 6rem) + env(safe-area-inset-top)) 0;
-}
-.about-hero-grid,
-.about-split {
+  --about-hero-fade: to right;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(1.25rem, 5.5vw, 5rem);
-}
-.about-hero-grid {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
+  min-block-size: clamp(29rem, 74svh, 46rem);
+  padding-block: calc(5.75rem + env(safe-area-inset-top)) clamp(2.5rem, 6vw, 5rem);
 }
-.editorial-about .about-hero h1 {
-  max-inline-size: 20ch;
-  margin-block-end: 0;
-  font-size: clamp(2.35rem, 5vw, 4.375rem);
-  line-height: 1.35;
+.editorial-about .about-hero:dir(rtl) { --about-hero-fade: to left; }
+.about-hero-media,
+.about-hero::before {
+  position: absolute;
+  inset: 0;
 }
-.about-hero-copy .ed-body {
-  max-inline-size: 45ch;
-  margin-block-start: 1rem;
-  font-size: clamp(1rem, 1.6vw, 1.1875rem);
-}
-.about-hero-copy { padding-block: clamp(1.4rem, 3vw, 3rem); }
-.about-hero-media {
-  display: block;
-  aspect-ratio: 1.25;
-  max-block-size: 30rem;
-  overflow: hidden;
-  background: var(--ed-volume);
-}
+.about-hero-media { display: block; z-index: -2; }
 .about-hero-media img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
   object-position: center;
+}
+.about-hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / .61), transparent 35%),
+    linear-gradient(var(--about-hero-fade), rgb(0 0 0 / .83) 3%, rgb(0 0 0 / .75) 40%, rgb(0 0 0 / .20) 100%);
+}
+.about-hero-copy {
+  max-inline-size: min(45%, 36rem);
+  --ed-ink: #fff;
+  --ed-muted: #f3f2ef;
+  --ed-accent: var(--ed-muted);
+}
+.editorial-about .about-hero h1 {
+  margin-block-end: 0;
+  font-size: clamp(2.35rem, 5vw, 4.375rem);
+  line-height: 1.35;
+}
+.about-hero-copy .ed-body {
+  margin-block-start: 1rem;
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+}
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.25rem, 5.5vw, 5rem);
 }
 .about-band-image,
 .about-leaders img {
@@ -149,9 +160,7 @@
 .about-rtl-arrow { display: inline-flex; transform: scaleX(-1); }
 
 @media (max-width: 46rem) {
-  .about-hero-grid,
   .about-split { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .about-hero-media { aspect-ratio: 1.55; }
   .about-feature:has(.about-band-image) { grid-template-columns: minmax(0, 1fr); gap: 1.375rem; }
   .about-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -165,8 +174,6 @@
 }
 
 /* Split opening, overview band, leadership and editorial approach. */
-.editorial-about .about-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-.editorial-about .about-hero-media { aspect-ratio: 1.26; max-block-size: 35rem; }
 .editorial-about .about-overview { --ed-canvas: #fff; }
 .about-metrics {
   margin: 0;
@@ -204,7 +211,7 @@
 .about-reference-person:nth-child(even) { padding-inline-start: 1rem; border-inline-start: 1px solid var(--ed-rule); }
 .editorial-about .about-approach .about-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 @media (max-width: 46rem) {
-  .editorial-about :is(.about-hero-grid, .about-approach .about-feature), .about-reference-people {
+  .editorial-about .about-approach .about-feature, .about-reference-people {
     grid-template-columns: minmax(0, 1fr);
   }
   .about-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
@@ -218,6 +225,9 @@
 .about-more > summary { cursor: pointer; padding-block: 1rem; }
 .about-more > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 @media (max-width: 46rem) {
-  .about-hero-copy { padding-block-end: .25rem; }
-  .editorial-about .about-hero-media { aspect-ratio: 1.42; }
+  .editorial-about .about-hero { align-items: end; }
+  .about-hero-copy { max-inline-size: 36rem; }
+  .about-hero::before {
+    background: linear-gradient(to bottom, rgb(0 0 0 / .60), rgb(0 0 0 / .69) 40%, rgb(0 0 0 / .86));
+  }
 }
