@@ -1,4 +1,4 @@
-{% load l10n site_icons %}
+{% load l10n %}
 {% for section in detail_sections %}
 <section class="ed-band detail-feature detail-feature-{{ section.kind }}{% if forloop.counter|divisibleby:2 %} detail-feature-reverse{% endif %}" aria-labelledby="{{ section.id }}">
   <div class="container detail-feature-grid{% if not section.photo %} detail-feature-text-only{% endif %}">
@@ -13,9 +13,6 @@
       {% elif section.year %}<p class="ed-kicker">{{ T.project_year }} <bdi>{{ section.year|unlocalize }}</bdi></p>{% endif %}
       <h2 class="ed-heading" id="{{ section.id }}">{{ section.title }}</h2>
       {% if section.description %}<div class="ed-body">{{ section.description|linebreaks }}</div>{% endif %}
-      {% if section.location %}
-      <p class="ed-body detail-feature-location-value">{% icon "pin" 22 %} {{ section.location }}</p>
-      {% endif %}
       {% if section.highlights %}
         {% if section.kind == "authored" %}
           {% include "website/projects/_feature_highlights.html" with items=section.highlights %}
@@ -24,13 +21,6 @@
             {% for item in section.highlights %}<li>{{ item }}</li>{% endfor %}
           </ul>
         {% endif %}
-      {% endif %}
-      {% if section.facts %}
-      <dl class="detail-project-points">
-        {% for label, value, icon_name in section.facts %}
-        <div><dt>{% icon icon_name 20 %} {{ label }}</dt><dd><bdi>{{ value|unlocalize }}</bdi></dd></div>
-        {% endfor %}
-      </dl>
       {% endif %}
     </div>
   </div>

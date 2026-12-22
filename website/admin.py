@@ -273,7 +273,7 @@ class ProjectImageInline(admin.TabularInline):
 
 class ProjectFeatureInline(admin.StackedInline):
     model = ProjectFeature
-    verbose_name_plural = "محتوای صفحهٔ پروژه — معرفی، مشخصات و بخش‌های تصویری"
+    verbose_name_plural = "محتوای صفحهٔ پروژه — معرفی، مشخصات، موقعیت و بخش‌های تصویری"
     fields = (
         ("kind", "order", "is_active"),
         ("title", "title_en"), ("kicker", "kicker_en"),
@@ -290,6 +290,7 @@ class ProjectFeatureInline(admin.StackedInline):
         return [
             {"kind": ProjectFeature.Kind.OVERVIEW, "order": 10},
             {"kind": ProjectFeature.Kind.SPECS, "order": 20},
+            {"kind": ProjectFeature.Kind.LOCATION, "order": 30},
         ]
 
     def get_extra(self, request, obj=None, **kwargs):
@@ -306,7 +307,8 @@ class ProjectAdmin(admin.ModelAdmin):
         ("سربرگ پروژه — فارسی", {
             "fields": ("title", ("code", "slug"), "location", "year", "short_description", "badge_text"),
             "description": format_html(
-                'توضیح کوتاه برای سربرگ است. متن و تصاویر زیر سربرگ را در <a href="{}">محتوای صفحهٔ پروژه</a> ویرایش کنید.',
+                'توضیح کوتاه و نشانی اینجا برای سربرگ‌اند. در <a href="{}">محتوای صفحهٔ پروژه</a> '
+                'هر بخش را با متن، فهرست یا عکس پر کنید و «نمایش در سایت» را فعال کنید.',
                 "#editorial_features-group",
             ),
         }),
@@ -320,8 +322,8 @@ class ProjectAdmin(admin.ModelAdmin):
                 ("unit_area", "unit_area_en"), ("bedrooms", "bedrooms_en"),
             ),
             "description": (
-                "این فیلدها در سربرگ و چیدمان پیش‌فرض مشخصات استفاده می‌شوند. "
-                "فهرست متنی امکانات در بخش «محتوای صفحهٔ پروژه» ویرایش می‌شود."
+                "نوع کاربری برای کارت پروژه است و اعداد در سربرگ نمایش داده می‌شوند. "
+                "مشخصات و امکانات زیر سربرگ را در «محتوای صفحهٔ پروژه» وارد کنید."
             ),
         }),
         ("وضعیت و پیشرفت", {

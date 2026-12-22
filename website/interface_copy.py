@@ -45,7 +45,6 @@ COPY_GROUPS = {
     "جزئیات پروژه و گالری": (
         ("project_reference_illustration", "برچسب تصویر مفهومی", "تصویر مفهومی", "Concept illustration"),
         ("project_specs_title", "عنوان پیش‌فرض بخش مشخصات پروژه", "مشخصات پروژه", "Project specifications"),
-        ("project_type_label", "برچسب نوع کاربری پروژه", "نوع کاربری", "Property type"),
         ("project_floors", "برچسب طبقات", "طبقه", "Floors"),
         ("project_units", "برچسب واحدها", "واحد", "Units"),
         ("project_area", "برچسب متراژ", "مترمربع", "m²"),

@@ -488,6 +488,7 @@ class ProjectFeature(models.Model):
     class Kind(models.TextChoices):
         OVERVIEW = "overview", "معرفی پروژه"
         SPECS = "specs", "مشخصات و امکانات"
+        LOCATION = "location", "موقعیت پروژه"
         CUSTOM = "authored", "بخش دلخواه"
 
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="editorial_features")
@@ -496,7 +497,7 @@ class ProjectFeature(models.Model):
     kicker_en = models.CharField("برچسب بالای تیتر (EN)", max_length=65, blank=True)
     title = models.CharField(
         "عنوان", max_length=150, blank=True,
-        help_text="برای معرفی و مشخصات می‌توانید از نام پیش‌فرض بخش استفاده کنید.",
+        help_text="در معرفی، مشخصات و موقعیت، کادر خالی از نام عمومی همان بخش استفاده می‌کند.",
     )
     title_en = models.CharField("عنوان (EN)", max_length=150, blank=True)
     description = models.TextField("توضیحات", blank=True)

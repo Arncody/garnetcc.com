@@ -180,7 +180,7 @@ def project_detail(request, slug):
     lang, texts = site_copy(request)
     return render(request, "website/projects/detail.html", {
         "project": project,
-        "detail_sections": project_detail_sections(project, hero_photos, lang, texts),
+        "detail_sections": project_detail_sections(project, lang, texts),
         "hero_photos": hero_photos,
         "progress_gallery": progress_gallery,
         "related_projects": related_projects,

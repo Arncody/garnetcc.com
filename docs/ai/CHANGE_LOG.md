@@ -222,3 +222,11 @@
 - Read public body text and its SEO fallback from saved sections, with structured facts and location available independently. Seed sample projects through the new model.
 - Verified migration on a populated fixture and fresh database, admin add/update and uploads, rendering in both languages, no retired content resurfacing after unpublishing, and unchanged Meadow content.
 - Chromium passed 48 public page cases at six widths and both admin forms at 390, 1024, 1440 and 1920 px. Side-by-side bilingual fields now fit the editor width, and the gallery table scrolls inside its panel.
+
+## GNT-040 · Keep project body content in sync with the editor
+
+- Confirmed that public Garnet 22 had only a generated location section, while Lavoo mixed stored sections with the generated location. The supplied ZIP included GNT-039 code and an older SQLite snapshot from migration 0010.
+- Render a body section only when it is published and has text, a list, or a usable explicitly selected image. Keep header facts and gallery photos in their existing areas. Supply three empty editor rows for projects without sections and allow an editor-authored location section.
+- Migration 0029 keeps project-specific legacy copy and turns off exact unchanged English-only seed sections copied by the previous migration. These sample rows remain editable in admin.
+- Tested migration from the ZIP on an isolated copy of its database, the existing editor and new project form, language fallback, publication toggles, missing images and preserved Meadow sections.
+- Chromium passed 48 public layout cases in both languages and verified the three blank editor rows on mobile and desktop.

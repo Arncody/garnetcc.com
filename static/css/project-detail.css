@@ -138,17 +138,11 @@ body.site-shell .editorial-detail :is(.ed-detail-intro, .detail-feature) > .cont
   margin: clamp(.85rem, 2vw, 1.3rem) 0 0;
   list-style: none;
 }
-.detail-project-points > :is(li, div) {
+.detail-project-points > li {
   padding-block: .7rem;
   border-block-start: 1px solid var(--ed-rule);
   line-height: 1.65;
 }
-.detail-project-points dt,
-.detail-feature-location-value { display: flex; align-items: center; gap: .6rem; }
-.detail-project-points dt { color: var(--ed-muted); }
-.detail-project-points dd { margin: .25rem 0 0; font-weight: 600; }
-.detail-feature-location-value svg,
-.detail-project-points svg { flex: none; }
 @media (max-width: 52rem) {
   .editorial-detail .ed-detail-grid,
   .detail-feature .detail-feature-grid:not(.detail-feature-text-only) {

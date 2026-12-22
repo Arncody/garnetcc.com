@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-22",
-  "note": "GNT-039 makes the project section editor the only public and editable source for project body copy. Migration 0028 carries the visible legacy body into editable sections and preserves existing authored layouts. Local verification complete. Deployment pending."
+  "note": "GNT-040 renders populated, published project sections from the editor without drawing body content from header facts or gallery photos. Adds an explicit location section and retains exact legacy sample-only rows for review in admin. Local verification complete. Deployment pending."
 }

@@ -902,5 +902,25 @@
       "Chromium verified 48 bilingual project views across six widths and existing/new editor layouts at four widths."
     ],
     "rollback": "Restore the pre-deploy code and database backup for an exact rollback. Reversing migration 0028 alone retains section rows to avoid deleting editorial changes."
+  },
+  {
+    "id": "GNT-040",
+    "priority": "P1",
+    "title": "Show saved project sections and remove automatically generated body content",
+    "status": "done",
+    "depends_on": ["GNT-039"],
+    "modules": ["M01", "M02", "M04"],
+    "acceptance": [
+      "Diagnose rendered sections against the supplied version and the public markup.",
+      "Make introduction, specifications and location optional and editable, without generating body sections from header facts.",
+      "Hide unchanged English-only legacy sample rows without deleting them or affecting project-specific saved copy."
+    ],
+    "verification_evidence": [
+      "Verified public markup for nine project routes and matched the source files in the uploaded GNT-039 archive.",
+      "Migrated an isolated copy of the old SQLite snapshot and verified six exact script-generated sections were unpublished while eight sections with project-specific copy were retained as published.",
+      "Django checks, static collection, bilingual admin saves, empty fields, publication toggles and Meadow assets passed locally.",
+      "Chromium passed 48 bilingual project views at six widths and verified the blank new-project editor on mobile and desktop."
+    ],
+    "rollback": "Restore the pre-deploy source and database backup for an exact rollback. The migration does not delete archived text or restore publication flags when reversed."
   }
 ]
