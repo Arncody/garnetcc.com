@@ -21,12 +21,8 @@
     padding-inline-start: .55rem;
 }
 
-#editorial_features-group .form-row.field-kind > .form-multiline {
+#editorial_features-group .form-row.field-order > .form-multiline {
     gap: .4rem 1rem;
-}
-
-#editorial_features-group .field-kind select {
-    max-inline-size: 100%;
 }
 
 #images-group .tabular {

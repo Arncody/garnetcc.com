@@ -297,8 +297,7 @@ class ProjectFeatureInline(BilingualTextAdminMixin, admin.StackedInline):
     verbose_name = "بخش محتوایی"
     verbose_name_plural = "محتوای صفحهٔ پروژه — معرفی، مشخصات، موقعیت و بخش‌های تصویری"
     fields = (
-        ("kind", "order", "is_active"),
-        ("title", "title_en"), ("kicker", "kicker_en"),
+        ("title", "title_en"), ("order", "is_active"), ("kicker", "kicker_en"),
         ("description", "description_en"), ("highlights", "highlights_en"),
         "image", "reference_illustration", ("image_alt", "image_alt_en"),
     )
@@ -306,11 +305,7 @@ class ProjectFeatureInline(BilingualTextAdminMixin, admin.StackedInline):
     def get_initial_sections(self, obj):
         if obj and obj.pk and obj.editorial_features.exists():
             return []
-        return [
-            {"kind": ProjectFeature.Kind.OVERVIEW, "order": 10},
-            {"kind": ProjectFeature.Kind.SPECS, "order": 20},
-            {"kind": ProjectFeature.Kind.LOCATION, "order": 30},
-        ]
+        return [{"order": order} for order in (10, 20, 30)]
 
     def get_extra(self, request, obj=None, **kwargs):
         return len(self.get_initial_sections(obj)) or 1
@@ -327,8 +322,7 @@ class ProjectAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
             "fields": ("title", ("code", "slug"), "location", "year", "short_description", "badge_text"),
             "description": format_html(
                 'توضیح کوتاه و نشانی اینجا برای سربرگ‌اند. در <a href="{}">محتوای صفحهٔ پروژه</a> '
-                'نوع هر بخش را از فهرست خودش انتخاب کنید. برای ساخت ردیف تازه، دکمهٔ افزودن را در انتهای همان قسمت بزنید. '
-                'برای عنوان اختصاصی، «بخش دلخواه» را انتخاب کنید.',
+                'عنوان فارسی و انگلیسی هر بخش را تایپ کنید. برای ساخت ردیف تازه، دکمهٔ افزودن را در انتهای همان قسمت بزنید.',
                 "#editorial_features-group",
             ),
         }),
@@ -342,7 +336,7 @@ class ProjectAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
                 ("unit_area", "unit_area_en"), ("bedrooms", "bedrooms_en"),
             ),
             "description": (
-                "نوع کاربری برای کارت پروژه است و اعداد در سربرگ نمایش داده می‌شوند. "
+                "نوع کاربری روی کارت پیش‌نمایش پروژه نمایش داده می‌شود. اعداد در سربرگ پروژه نمایش داده می‌شوند. "
                 "مشخصات و امکانات زیر سربرگ را در «محتوای صفحهٔ پروژه» وارد کنید."
             ),
         }),

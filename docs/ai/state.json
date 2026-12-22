@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-22",
-  "note": "GNT-042 fixes RTL and LTR writing direction in bilingual admin fields and bundles the GNT-041 photo changes. Local verification complete. Deployment pending."
+  "note": "GNT-043 uses project use type for card subtitles, accepts free bilingual section headings, and aligns the project hero gallery with the intro. Deployment pending."
 }

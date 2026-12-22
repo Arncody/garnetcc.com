@@ -243,3 +243,11 @@
 - Set writing direction on the individual Persian and English content widgets. The previous CSS applied English direction to the shared row containing both languages.
 - Verified project, section, gallery and site copy controls on mobile and desktop, including newly added rows. Typed and saved Persian mixed with Persian digits and Latin codes, and confirmed the value after reopening the form.
 - Bundle the GNT-041 responsive photo changes with the fix. This task adds no migration.
+
+## GNT-043 · Project captions, section headings and gallery framing
+
+- Render a card subtitle from the project use type on the home, portfolio and related cards. Leave it empty when no type is provided. Keep the saved address in the project header.
+- Edit section headings in the existing bilingual text fields. The project form now offers blank rows and new free-text sections without a role selector. Existing internal roles and their presentation remain compatible.
+- Use the surrounding theme surface behind contained photos. Keep arrows symmetric, give the counter local contrast and snap to the measured slide width. Put the gallery above the copy at tablet widths as well as on phones.
+- Verified section saves in both languages, the absence of blank persisted rows, and compatibility of existing sections with the simpler editor. This task adds no migration.
+- Verified 48 public page and viewport cases in Persian and English. At capped gallery heights, the track uses the full frame width and image centers and controls remain aligned. Checked the dynamic section editor on mobile and desktop.

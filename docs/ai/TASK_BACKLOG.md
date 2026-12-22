@@ -46,5 +46,6 @@
 | GNT-040 | P1 | Match project body publication to the project editor and retire legacy sample-only rows · requires GNT-039 | done |
 | GNT-041 | P1 | Fit mixed photo ratios in project galleries and clarify the section editor · requires GNT-040 | done |
 | GNT-042 | P1 | Set the writing direction independently for Persian and English admin fields · requires GNT-041 | done |
+| GNT-043 | P1 | Use project type on preview cards, free-text editor headings and consistent gallery framing · requires GNT-042 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

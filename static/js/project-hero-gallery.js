@@ -15,7 +15,8 @@ document.querySelectorAll('[data-hero-gallery]').forEach((gallery) => {
   let pending = null;
   let idleTimer;
 
-  const current = () => Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+  const slideWidth = () => slides[0].getBoundingClientRect().width || 1;
+  const current = () => Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / slideWidth())));
 
   function update() {
     const index = current();
@@ -38,7 +39,7 @@ document.querySelectorAll('[data-hero-gallery]').forEach((gallery) => {
     const next = ((pending ?? current()) + direction + slides.length) % slides.length;
     pending = next;
     clearTimeout(idleTimer);
-    track.scrollTo({ left: next * track.clientWidth, behavior: reduced.matches ? 'instant' : 'smooth' });
+    track.scrollTo({ left: next * slideWidth(), behavior: reduced.matches ? 'instant' : 'smooth' });
     idleTimer = setTimeout(settle, 180);
   }
 

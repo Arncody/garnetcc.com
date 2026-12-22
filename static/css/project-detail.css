@@ -152,7 +152,7 @@ body.site-shell .editorial-detail :is(.ed-detail-intro, .detail-feature) > .cont
   border-block-start: 1px solid var(--ed-rule);
   line-height: 1.65;
 }
-@media (max-width: 52rem) {
+@media (max-width: 56rem) {
   .editorial-detail .ed-detail-grid,
   .detail-feature .detail-feature-grid:not(.detail-feature-text-only) {
     grid-template-columns: minmax(0, 1fr);

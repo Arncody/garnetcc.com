@@ -1,8 +1,8 @@
 {% extends "website/editorial_base.html" %}{% load l10n static site_icons %}
 {% block extra_head %}
   {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-041">
-  {% if hero_photos or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-041">{% endif %}
+  <link rel="stylesheet" href="{% static 'css/project-detail.css' %}?v=GNT-043">
+  {% if hero_photos or progress_gallery %}<link rel="stylesheet" href="{% static 'css/project-gallery.css' %}?v=GNT-043">{% endif %}
 {% endblock %}
 {% block editorial_page_class %}editorial-detail{% endblock %}
 {% block editorial_content %}
@@ -111,6 +111,6 @@
 {% endif %}
 {% endblock %}
 {% block extra_scripts %}
-  {% if hero_photos|length > 1 %}<script src="{% static 'js/project-hero-gallery.js' %}?v=GNT-037" defer></script>{% endif %}
+  {% if hero_photos|length > 1 %}<script src="{% static 'js/project-hero-gallery.js' %}?v=GNT-043" defer></script>{% endif %}
   {% if hero_photos or progress_gallery %}<script src="{% static 'js/editorial-gallery.js' %}?v=GNT-029" defer></script>{% endif %}
 {% endblock %}

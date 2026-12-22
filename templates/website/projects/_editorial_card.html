@@ -14,7 +14,9 @@
     <div class="ed-project-meta">
       <div>
         <h3>{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}</h3>
-        {% if project.location or project.location_en %}<p>{% if is_en %}{{ project.location_en|default:project.location }}{% else %}{{ project.location }}{% endif %}</p>{% endif %}
+        {% if is_en %}{% firstof project.project_type_en project.project_type as subtitle %}
+        {% else %}{% firstof project.project_type as subtitle %}{% endif %}
+        {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
       </div>
       <span class="ed-project-arrow">{% icon "arrow-up-right" 18 %}</span>
     </div>

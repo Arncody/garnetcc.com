@@ -537,7 +537,7 @@ class ProjectFeature(models.Model):
     def clean(self):
         super().clean()
         if self.kind == self.Kind.CUSTOM and not self.title.strip():
-            raise ValidationError({"title": "عنوان فارسی بخش دلخواه را وارد کنید."})
+            raise ValidationError({"title": "عنوان فارسی بخش را وارد کنید."})
 
     def __str__(self):
         return self.title or self.get_kind_display()

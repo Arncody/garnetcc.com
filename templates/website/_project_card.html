@@ -4,8 +4,8 @@
     {% if cover %}<img src="{{ cover.url }}" alt="" loading="lazy" decoding="async" draggable="false">{% endif %}
     <div class="project-photo-caption">
       <h3>{% if is_en %}{{ project.title_en|default:project.title }}{% else %}{{ project.title }}{% endif %}</h3>
-      {% if is_en %}{% firstof project.project_type_en project.project_type project.location_en project.location as subtitle %}
-      {% else %}{% firstof project.project_type project.location as subtitle %}{% endif %}
+      {% if is_en %}{% firstof project.project_type_en project.project_type as subtitle %}
+      {% else %}{% firstof project.project_type as subtitle %}{% endif %}
       {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
     </div>
   </a>

@@ -959,5 +959,24 @@
       "Chromium confirmed computed direction in both languages across mobile and desktop, including a new inline row and save/reopen of mixed text."
     ],
     "rollback": "Restore GNT-041 admin.py and admin-project-sections.css and collect static assets again."
+  },
+  {
+    "id": "GNT-043",
+    "priority": "P1",
+    "title": "Unify card subtitles, allow free section headings and align the gallery",
+    "status": "done",
+    "depends_on": ["GNT-042"],
+    "modules": ["M01", "M02", "M04"],
+    "acceptance": [
+      "Use translated project use type on project cards without substituting the address.",
+      "Accept arbitrary Persian and English section headings and keep existing section roles and content.",
+      "Center contained photos and align the gallery and its controls in the responsive intro."
+    ],
+    "verification_evidence": [
+      "Django check, production static collection and JavaScript syntax check passed.",
+      "Saved and rendered free bilingual section titles and confirmed that existing role values and RTL/LTR fields were preserved.",
+      "Chromium verified 48 public page and viewport combinations, centered slides at capped gallery heights, and the mobile and desktop section editor."
+    ],
+    "rollback": "Restore the GNT-042 versions of the changed code and collect static assets again."
   }
 ]
