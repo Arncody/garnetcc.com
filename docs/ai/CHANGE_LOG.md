@@ -230,3 +230,16 @@
 - Migration 0029 keeps project-specific legacy copy and turns off exact unchanged English-only seed sections copied by the previous migration. These sample rows remain editable in admin.
 - Tested migration from the ZIP on an isolated copy of its database, the existing editor and new project form, language fallback, publication toggles, missing images and preserved Meadow sections.
 - Chromium passed 48 public layout cases in both languages and verified the three blank editor rows on mobile and desktop.
+
+## GNT-041 · Fit project photos and clarify section editing
+
+- Display full photos in the main project gallery and progress previews. Keep the slide frame stable and cap its height for short viewports. Use intrinsic proportions with viewport height limits for project body and About page photos.
+- Preserve full-bleed hero backgrounds and consistent listing cards with cover cropping. Use proportional project image previews in admin.
+- Make the project section add link and selector easier to identify. Continue supporting the predefined roles and an editor-supplied title through the custom section role.
+- Verified 56 public page and viewport combinations in Persian and English, portrait, square, landscape and panorama images, rotation, the enlarged viewer, and admin add and change flows. This task adds no migration.
+
+## GNT-042 · Bilingual admin writing direction
+
+- Set writing direction on the individual Persian and English content widgets. The previous CSS applied English direction to the shared row containing both languages.
+- Verified project, section, gallery and site copy controls on mobile and desktop, including newly added rows. Typed and saved Persian mixed with Persian digits and Latin codes, and confirmed the value after reopening the form.
+- Bundle the GNT-041 responsive photo changes with the fix. This task adds no migration.

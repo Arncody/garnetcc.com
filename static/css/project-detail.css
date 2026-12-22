@@ -31,6 +31,7 @@ body.site-shell .editorial-detail :is(.ed-detail-intro, .detail-feature) > .cont
   grid-template-columns: minmax(0, 41fr) minmax(0, 54fr);
   gap: min(5%, 4.5rem);
 }
+.editorial-detail .ed-detail-copy { min-inline-size: 0; overflow-wrap: anywhere; }
 
 .editorial-detail #project-title {
   margin-block: .55rem .1rem;
@@ -125,7 +126,15 @@ body.site-shell .editorial-detail :is(.ed-detail-intro, .detail-feature) > .cont
   text-align: center;
 }
 .detail-feature-highlights li { display: grid; justify-items: center; align-content: start; gap: .4rem; font-size: .875rem; }
-.detail-feature-grid img { display: block; inline-size: 100%; aspect-ratio: 1.52; object-fit: cover; }
+.detail-feature-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: auto 3 / 2;
+  max-block-size: 38rem;
+  max-block-size: min(38rem, 75svh);
+  object-fit: contain;
+}
 .editorial-detail .detail-feature > .detail-feature-text-only {
   width: min(91%, 52rem);
   grid-template-columns: minmax(0, 1fr);

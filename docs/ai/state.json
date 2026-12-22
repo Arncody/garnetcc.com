@@ -4,5 +4,5 @@
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
   "last_update": "2026-12-22",
-  "note": "GNT-040 renders populated, published project sections from the editor without drawing body content from header facts or gallery photos. Adds an explicit location section and retains exact legacy sample-only rows for review in admin. Local verification complete. Deployment pending."
+  "note": "GNT-042 fixes RTL and LTR writing direction in bilingual admin fields and bundles the GNT-041 photo changes. Local verification complete. Deployment pending."
 }

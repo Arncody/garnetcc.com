@@ -26,11 +26,7 @@
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
-  transition: transform .24s ease;
-}
-@media (hover: hover) {
-  .project-gallery-preview:hover img { transform: scale(1.035); }
+  object-fit: contain;
 }
 .project-gallery-enlarge {
   position: absolute;
@@ -60,6 +56,9 @@
   .ed-detail-progress-gallery .project-gallery-tile:first-child:nth-last-child(odd):not(:only-child):not(:target) { grid-column: auto; }
   .ed-detail-progress-gallery .project-gallery-tile:first-child:nth-last-child(odd):not(:only-child):not(:target) .project-gallery-preview { aspect-ratio: 4 / 3; }
 }
+@media (max-width: 34rem) {
+  .project-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .ed-detail-progress-gallery .project-gallery-tile:only-child {
   max-inline-size: 46rem;
 }
@@ -67,7 +66,7 @@
 html:has(.project-gallery:target, .project-gallery-tile:target) { scroll-behavior: auto; }
 .project-gallery-tile:target { grid-column: 1 / -1; }
 .project-gallery .project-gallery-tile:target .project-gallery-preview { aspect-ratio: auto; cursor: default; }
-.project-gallery-tile:target img { block-size: auto; max-block-size: 78vh; object-fit: contain; transform: none; }
+.project-gallery-tile:target img { block-size: auto; max-block-size: 78vh; }
 .project-gallery-tile:target .project-gallery-enlarge { display: none; }
 .project-gallery-tile:target .project-gallery-collapse {
   display: inline-flex;
@@ -232,7 +231,7 @@ html:has(.project-gallery-viewer[open]) { overflow: hidden; }
 .project-viewer-caption [data-gallery-position] { flex: none; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-gallery-preview img, .project-viewer-stage img { transition: none; }
+  .project-viewer-stage img { transition: none; }
 }
 
 .detail-hero-gallery {
@@ -255,20 +254,25 @@ html:has(.project-gallery-viewer[open]) { overflow: hidden; }
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 100%;
+  grid-template-rows: minmax(0, 1fr);
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
   aspect-ratio: 1.07;
+  max-block-size: 44rem;
+  max-block-size: clamp(12rem, 75svh, 44rem);
 }
 .detail-hero-gallery.is-enhanced .detail-hero-gallery-track { scrollbar-width: none; }
 .detail-hero-slide {
   min-inline-size: 0;
+  min-block-size: 0;
   margin: 0;
   overflow: hidden;
   scroll-snap-align: start;
 }
 .detail-hero-slide a { display: block; inline-size: 100%; block-size: 100%; }
-.detail-hero-slide img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.detail-hero-slide img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 .detail-hero-gallery-track:focus-visible,
 .detail-hero-slide a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .detail-gallery-arrow {

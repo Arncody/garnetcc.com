@@ -139,7 +139,25 @@ SiteThemeForm = type(SiteThemeFormBase)(
 )
 
 
-class AppearanceDirectoryAdmin(admin.ModelAdmin):
+class BilingualTextAdminMixin:
+    """Give each localized text widget its own writing direction."""
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field is None or not isinstance(field.widget, (forms.TextInput, forms.Textarea)):
+            return field
+
+        name = db_field.name
+        if name.endswith("_en"):
+            field.widget.attrs.setdefault("dir", "ltr")
+        elif name.endswith("_fa") or any(
+            other.name == f"{name}_en" for other in self.model._meta.fields
+        ):
+            field.widget.attrs.setdefault("dir", "rtl")
+        return field
+
+
+class AppearanceDirectoryAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     change_form_template = "admin/website/appearance_change_form.html"
 
     def render_change_form(self, request, context, *args, **kwargs):
@@ -237,7 +255,7 @@ SEO_HELP = "عنوان و توضیح نتیجهٔ جست‌وجو و اشترا�
 
 
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(admin.ModelAdmin):
+class SiteSettingsAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     fieldsets=(
         ("برند / Brand",{"fields":("brand_name","legal_name","logo","logo_light","favicon")}),
         ("تماس / Contact",{"fields":("phone","email","address","instagram_url","linkedin_url")}),
@@ -255,7 +273,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     def has_delete_permission(self,request,obj=None): return False
 
 @admin.register(HeroSection)
-class HeroSectionAdmin(admin.ModelAdmin):
+class HeroSectionAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     fieldsets=(
         ("فارسی",{"fields":("title","subtitle")}),
         ("English",{"fields":("title_en","subtitle_en")}),
@@ -266,13 +284,17 @@ class HeroSectionAdmin(admin.ModelAdmin):
     def has_add_permission(self,request): return not HeroSection.objects.exists()
     def has_delete_permission(self,request,obj=None): return False
 
-class ProjectImageInline(admin.TabularInline):
+class ProjectImageInline(BilingualTextAdminMixin, admin.TabularInline):
     verbose_name_plural = "تصاویر پروژه — اسلایدر بالای صفحه و گالری پیشرفت"
     model=ProjectImage; extra=1; fields=("image","preview","category","caption","caption_en","description","description_en","order"); readonly_fields=("preview",)
-    def preview(self,obj): return format_html('<img src="{}" style="height:60px;border-radius:8px;object-fit:cover"/>',obj.image.url) if obj.image else "—"
+    def preview(self, obj):
+        if not obj.image:
+            return "—"
+        return format_html('<img class="admin-project-preview" src="{}" alt="" loading="lazy">', obj.image.url)
 
-class ProjectFeatureInline(admin.StackedInline):
+class ProjectFeatureInline(BilingualTextAdminMixin, admin.StackedInline):
     model = ProjectFeature
+    verbose_name = "بخش محتوایی"
     verbose_name_plural = "محتوای صفحهٔ پروژه — معرفی، مشخصات، موقعیت و بخش‌های تصویری"
     fields = (
         ("kind", "order", "is_active"),
@@ -280,9 +302,6 @@ class ProjectFeatureInline(admin.StackedInline):
         ("description", "description_en"), ("highlights", "highlights_en"),
         "image", "reference_illustration", ("image_alt", "image_alt_en"),
     )
-
-    class Media:
-        css = {"all": ("css/admin-project-sections.css",)}
 
     def get_initial_sections(self, obj):
         if obj and obj.pk and obj.editorial_features.exists():
@@ -301,14 +320,15 @@ class ProjectFeatureInline(admin.StackedInline):
 
 
 @admin.register(Project)
-class ProjectAdmin(admin.ModelAdmin):
+class ProjectAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     list_display=("title","title_en","status","location","year","is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_editable=("is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_filter=("status","is_active","is_featured","purchase_request_enabled","catalog_visible"); search_fields=("title","title_en","code","location","location_en"); prepopulated_fields={"slug":("title",)}; ordering=("order",); inlines=[ProjectFeatureInline, ProjectImageInline]
     fieldsets = (
         ("سربرگ پروژه — فارسی", {
             "fields": ("title", ("code", "slug"), "location", "year", "short_description", "badge_text"),
             "description": format_html(
                 'توضیح کوتاه و نشانی اینجا برای سربرگ‌اند. در <a href="{}">محتوای صفحهٔ پروژه</a> '
-                'هر بخش را با متن، فهرست یا عکس پر کنید و «نمایش در سایت» را فعال کنید.',
+                'نوع هر بخش را از فهرست خودش انتخاب کنید. برای ساخت ردیف تازه، دکمهٔ افزودن را در انتهای همان قسمت بزنید. '
+                'برای عنوان اختصاصی، «بخش دلخواه» را انتخاب کنید.',
                 "#editorial_features-group",
             ),
         }),
@@ -349,6 +369,9 @@ class ProjectAdmin(admin.ModelAdmin):
     )
     readonly_fields = ("created_at",)
 
+    class Media:
+        css = {"all": ("css/admin-project-sections.css",)}
+
     def get_formset_kwargs(self, request, obj, inline, prefix):
         params = super().get_formset_kwargs(request, obj, inline, prefix)
         if isinstance(inline, ProjectFeatureInline) and not params.get("save_as_new"):
@@ -357,12 +380,12 @@ class ProjectAdmin(admin.ModelAdmin):
 
 
 @admin.register(PhilosophyFeature)
-class PhilosophyFeatureAdmin(admin.ModelAdmin):
+class PhilosophyFeatureAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     list_display=("title","title_en","order","is_active"); list_editable=("order","is_active"); search_fields=("title","title_en","description","description_en"); ordering=("order",)
     fieldsets=(("فارسی",{"fields":("icon_glyph","title","description")}), ("English",{"fields":("title_en","description_en")}), ("نمایش",{"fields":("order","is_active")}))
 
 @admin.register(AboutLeader)
-class AboutLeaderAdmin(admin.ModelAdmin):
+class AboutLeaderAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     list_display = ("name", "role", "order", "is_active")
     list_editable = ("order", "is_active")
     list_filter = ("is_active",)
@@ -375,7 +398,7 @@ class AboutLeaderAdmin(admin.ModelAdmin):
 
 
 @admin.register(AboutCapability)
-class AboutCapabilityAdmin(admin.ModelAdmin):
+class AboutCapabilityAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     list_display = ("title", "order", "is_active")
     list_editable = ("order", "is_active")
     list_filter = ("is_active",)
@@ -391,7 +414,7 @@ RETIRED_SITE_SECTIONS = {SiteSection.KEY_PROJECTS_NOTE, SiteSection.KEY_CTA, Sit
 
 
 @admin.register(SiteSection)
-class SiteSectionAdmin(admin.ModelAdmin):
+class SiteSectionAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     list_display = ("key", "title", "title_en", "is_active")
     list_editable = ("is_active",)
     list_filter = ("is_active",)
@@ -455,7 +478,7 @@ class ConsultationRequestAdmin(admin.ModelAdmin):
 
 
 @admin.register(CompanyCatalog)
-class CompanyCatalogAdmin(admin.ModelAdmin):
+class CompanyCatalogAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     list_display = ("title", "title_en", "is_active", "updated_at")
     list_editable = ("is_active",)
     search_fields = ("title", "title_en")
@@ -555,7 +578,7 @@ def _retired_menu_link_ids(queryset, host):
     return [pk for pk, url in queryset.values_list("pk", "url") if is_retired_blog_link(url, host)]
 
 
-class MenuSubItemInline(admin.TabularInline):
+class MenuSubItemInline(BilingualTextAdminMixin, admin.TabularInline):
     model = MenuSubItem
     extra = 0
     fields = ("title", "title_en", "url", "order", "is_active")
@@ -568,7 +591,7 @@ class MenuSubItemInline(admin.TabularInline):
 
 
 @admin.register(MenuItem)
-class MenuItemAdmin(admin.ModelAdmin):
+class MenuItemAdmin(BilingualTextAdminMixin, admin.ModelAdmin):
     """منوی اصلی سایت (هدر دسکتاپ + منوی موبایل): افزودن، حذف، تغییر عنوان/لینک و ترتیب."""
     list_display = ("title", "title_en", "url", "open_consult", "order", "is_active")
     list_editable = ("order", "is_active")

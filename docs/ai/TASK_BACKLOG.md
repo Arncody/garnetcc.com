@@ -44,5 +44,7 @@
 | GNT-038 | P1 | Use editorial sections by default on existing and new projects and restore missing illustration files · requires GNT-037 | done |
 | GNT-039 | P1 | Unify the project editor and migrate existing body copy into project sections · requires GNT-038 | done |
 | GNT-040 | P1 | Match project body publication to the project editor and retire legacy sample-only rows · requires GNT-039 | done |
+| GNT-041 | P1 | Fit mixed photo ratios in project galleries and clarify the section editor · requires GNT-040 | done |
+| GNT-042 | P1 | Set the writing direction independently for Persian and English admin fields · requires GNT-041 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

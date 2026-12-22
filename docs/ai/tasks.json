@@ -922,5 +922,42 @@
       "Chromium passed 48 bilingual project views at six widths and verified the blank new-project editor on mobile and desktop."
     ],
     "rollback": "Restore the pre-deploy source and database backup for an exact rollback. The migration does not delete archived text or restore publication flags when reversed."
+  },
+  {
+    "id": "GNT-041",
+    "priority": "P1",
+    "title": "Adapt project photos to mixed proportions and clarify editor controls",
+    "status": "done",
+    "depends_on": ["GNT-040"],
+    "modules": ["M01", "M02", "M04"],
+    "acceptance": [
+      "Fit mixed aspect ratio photos in project galleries and body sections without cropping or overflow.",
+      "Preserve shared home, project list and About presentation across viewport sizes.",
+      "Make the Add another section link and per-section type control discoverable."
+    ],
+    "verification_evidence": [
+      "Django checks and static collection passed. This task adds no migration.",
+      "Chromium verified 56 public cases across seven viewports and two languages, including short landscape, gallery movement on resize and large-photo viewer fit.",
+      "Checked the admin editor at six widths, and added a custom section and changed its type through the real admin form."
+    ],
+    "rollback": "Restore the GNT-040 versions of the changed files and collect static assets again."
+  },
+  {
+    "id": "GNT-042",
+    "priority": "P1",
+    "title": "Apply Persian and English writing direction independently",
+    "status": "done",
+    "depends_on": ["GNT-041"],
+    "modules": ["M04"],
+    "acceptance": [
+      "Start Persian content on the right and keep English content left to right.",
+      "Verify typing and saving mixed Persian text, digits and Latin codes.",
+      "Include the previously delivered responsive photo changes in the replacement ZIP."
+    ],
+    "verification_evidence": [
+      "Django check and static collection passed.",
+      "Chromium confirmed computed direction in both languages across mobile and desktop, including a new inline row and save/reopen of mixed text."
+    ],
+    "rollback": "Restore GNT-041 admin.py and admin-project-sections.css and collect static assets again."
   }
 ]

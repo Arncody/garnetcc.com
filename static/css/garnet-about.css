@@ -42,6 +42,7 @@
 }
 .about-hero-copy {
   max-inline-size: min(45%, 36rem);
+  overflow-wrap: anywhere;
   --ed-ink: #fff;
   --ed-muted: #f3f2ef;
   --ed-accent: var(--ed-muted);
@@ -61,15 +62,16 @@
   align-items: end;
   gap: clamp(1.25rem, 5.5vw, 5rem);
 }
-.about-band-image,
-.about-leaders img {
+.about-band-image, .about-leaders img {
   display: block;
   inline-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .about-band-image {
-  aspect-ratio: 1.55;
+  block-size: auto;
+  aspect-ratio: auto 3 / 2;
   max-block-size: 24rem;
+  max-block-size: min(24rem, 65svh);
 }
 
 .editorial-about .about-band {
