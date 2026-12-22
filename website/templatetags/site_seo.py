@@ -34,9 +34,10 @@ def site_seo(context):
         if location:
             page_title = f"{page_title}، {location}" if not english else f"{page_title}, {location}"
         title = f"{page_title} | {brand}"
+        sections = context.get("detail_sections", ())
         description = (
             localized(owner, "short_description", english)
-            or localized(owner, "full_description", english)
+            or next((section["description"] for section in sections if section.get("description")), "")
             or f"{texts['project_collection']} · {page_title}"
         )
         image = getattr(owner, "share_image", None) or image

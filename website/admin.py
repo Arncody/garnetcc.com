@@ -273,29 +273,46 @@ class ProjectImageInline(admin.TabularInline):
 
 class ProjectFeatureInline(admin.StackedInline):
     model = ProjectFeature
-    extra = 0
+    verbose_name_plural = "محتوای صفحهٔ پروژه — معرفی، مشخصات و بخش‌های تصویری"
     fields = (
+        ("kind", "order", "is_active"),
         ("title", "title_en"), ("kicker", "kicker_en"),
         ("description", "description_en"), ("highlights", "highlights_en"),
         "image", "reference_illustration", ("image_alt", "image_alt_en"),
-        ("order", "is_active"),
     )
+
+    class Media:
+        css = {"all": ("css/admin-project-sections.css",)}
+
+    def get_initial_sections(self, obj):
+        if obj and obj.pk and obj.editorial_features.exists():
+            return []
+        return [
+            {"kind": ProjectFeature.Kind.OVERVIEW, "order": 10},
+            {"kind": ProjectFeature.Kind.SPECS, "order": 20},
+        ]
+
+    def get_extra(self, request, obj=None, **kwargs):
+        return len(self.get_initial_sections(obj)) or 1
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).order_by("-is_active", "order", "pk")
 
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display=("title","title_en","status","location","year","is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_editable=("is_featured","is_active","purchase_request_enabled","catalog_visible","order"); list_filter=("status","is_active","is_featured","purchase_request_enabled","catalog_visible"); search_fields=("title","title_en","code","location","location_en"); prepopulated_fields={"slug":("title",)}; ordering=("order",); inlines=[ProjectFeatureInline, ProjectImageInline]
     fieldsets = (
-        ("فارسی", {"fields": (
-            "title", "code", "slug", "status", "status_note", "location", "year",
-            "short_description", "full_description", "feature_list", "badge_text", "cta_text",
-        )}),
-        ("English", {
-            "fields": (
-                "title_en", "status_note_en", "location_en", "short_description_en",
-                "full_description_en", "feature_list_en", "badge_text_en", "cta_text_en",
+        ("سربرگ پروژه — فارسی", {
+            "fields": ("title", ("code", "slug"), "location", "year", "short_description", "badge_text"),
+            "description": format_html(
+                'توضیح کوتاه برای سربرگ است. متن و تصاویر زیر سربرگ را در <a href="{}">محتوای صفحهٔ پروژه</a> ویرایش کنید.',
+                "#editorial_features-group",
             ),
-            "description": "عنوان انگلیسی کنار وضعیت پروژه در سربرگ فارسی و به عنوان تیتر اصلی در نسخهٔ انگلیسی نمایش داده می‌شود.",
+        }),
+        ("سربرگ پروژه — English", {
+            "fields": ("title_en", "location_en", "short_description_en", "badge_text_en"),
+            "description": "عنوان نسخهٔ انگلیسی و نام لاتین سربرگ فارسی از اینجا خوانده می‌شوند.",
         }),
         ("مشخصات و نوع کاربری", {
             "fields": (
@@ -303,16 +320,14 @@ class ProjectAdmin(admin.ModelAdmin):
                 ("unit_area", "unit_area_en"), ("bedrooms", "bedrooms_en"),
             ),
             "description": (
-                "نوع کاربری در کارت پیش‌نمایش نمایش داده می‌شود. در چیدمان پیش‌فرض، بخش «مشخصات پروژه» "
-                "از فهرست اطلاعات پروژه در بخش فارسی و English استفاده می‌کند. اگر فهرست خالی باشد، از فیلدهای این بخش استفاده می‌شود."
+                "این فیلدها در سربرگ و چیدمان پیش‌فرض مشخصات استفاده می‌شوند. "
+                "فهرست متنی امکانات در بخش «محتوای صفحهٔ پروژه» ویرایش می‌شود."
             ),
         }),
-        ("معرفی و پیشرفت", {
-            "fields": (("story_title", "story_title_en"), "progress_percent"),
+        ("وضعیت و پیشرفت", {
+            "fields": (("status", "progress_percent"), ("status_note", "status_note_en")),
             "description": (
-                "مرحله فعلی از توضیح وضعیت اجرایی، و درصد از همین بخش خوانده می‌شود. "
-                "چیدمان پیش‌فرض از تیتر و متن معرفی، اطلاعات پروژه، موقعیت مکانی و عکس‌های گالری اصلی همین پروژه استفاده می‌کند. "
-                "با انتشار بخش‌های تصویری اختصاصی در پایین فرم، آن بخش‌ها جایگزین چیدمان پیش‌فرض می‌شوند. "
+                "مرحلهٔ فعلی و درصد پیشرفت از همین بخش خوانده می‌شوند. "
                 "برای عکس‌های پیشرفت، دستهٔ «پیشرفت پروژه (گالری جداگانه)» را انتخاب کنید."
             ),
         }),
@@ -331,6 +346,12 @@ class ProjectAdmin(admin.ModelAdmin):
         ("سیستمی", {"fields": ("created_at",)}),
     )
     readonly_fields = ("created_at",)
+
+    def get_formset_kwargs(self, request, obj, inline, prefix):
+        params = super().get_formset_kwargs(request, obj, inline, prefix)
+        if isinstance(inline, ProjectFeatureInline) and not params.get("save_as_new"):
+            params["initial"] = inline.get_initial_sections(obj)
+        return params
 
 
 @admin.register(PhilosophyFeature)

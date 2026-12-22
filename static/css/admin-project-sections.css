@@ -1,0 +1,36 @@
+#editorial_features-group :is(.form-row.field-description, .form-row.field-highlights) > .form-multiline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+#editorial_features-group :is(.form-row.field-description, .form-row.field-highlights) .fieldBox {
+    display: grid;
+    gap: .4rem;
+    margin-inline: 0;
+}
+
+#editorial_features-group :is(.form-row.field-description, .form-row.field-highlights) :is(label, textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding-inline-start: 0;
+}
+
+#editorial_features-group :is(.form-row.field-description, .form-row.field-highlights) textarea {
+    padding-inline-start: .55rem;
+}
+
+#editorial_features-group :is(.field-description_en, .field-highlights_en) textarea {
+    direction: ltr;
+}
+
+#images-group .tabular {
+    overflow-x: auto;
+}
+
+@media (max-width: 48rem) {
+    #editorial_features-group :is(.form-row.field-description, .form-row.field-highlights) > .form-multiline {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

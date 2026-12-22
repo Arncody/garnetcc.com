@@ -42,5 +42,6 @@
 | GNT-036 | P1 | Complete the shared Meadow detail design and continuous carousel · requires GNT-035 | done |
 | GNT-037 | P1 | Place the main gallery in the project hero and make the About hero image full-width · requires GNT-036 | done |
 | GNT-038 | P1 | Use editorial sections by default on existing and new projects and restore missing illustration files · requires GNT-037 | done |
+| GNT-039 | P1 | Unify the project editor and migrate existing body copy into project sections · requires GNT-038 | done |
 
 Only one task active. Changes to this list are not automatically complete tasks.

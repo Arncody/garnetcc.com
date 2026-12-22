@@ -882,5 +882,25 @@
       "Chromium passed 48 bilingual views at six widths, including all three Meadow illustration loads. Verified an admin add form with uploads, editable labels, existing project data, sparse projects and missing media."
     ],
     "rollback": "Restore the GNT-037 versions of the edited code and remove the GNT-038 presentation module. The restored image files can remain in place."
+  },
+  {
+    "id": "GNT-039",
+    "priority": "P1",
+    "title": "Unify existing and new project editing around page sections",
+    "status": "done",
+    "depends_on": ["GNT-038"],
+    "modules": ["M01", "M02", "M04"],
+    "acceptance": [
+      "Use a single admin editor for project body sections and hide the retired fields.",
+      "Move existing public bilingual copy into editable sections without overwriting published sections.",
+      "Offer introduction and specifications rows on new projects and recover public SEO fallback from the new editor."
+    ],
+    "verification_evidence": [
+      "Applied migration 0028 on a populated snapshot and ran migrations and sample seeding from scratch.",
+      "Verified the real admin add and change forms, bilingual copy and its SEO fallback, project image upload, and safe blank and unpublished section states.",
+      "Compared the original Meadow section data and image references against the migrated snapshot.",
+      "Chromium verified 48 bilingual project views across six widths and existing/new editor layouts at four widths."
+    ],
+    "rollback": "Restore the pre-deploy code and database backup for an exact rollback. Reversing migration 0028 alone retains section rows to avoid deleting editorial changes."
   }
 ]

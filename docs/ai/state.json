@@ -3,6 +3,6 @@
   "project": "GARNET",
   "baseline": "Complete GDCS ZIP; Django and Chromium checks on local fixture data",
   "active_task": null,
-  "last_update": "2026-12-21",
-  "note": "GNT-038 gives projects without custom sections an editorial body using saved copy, project facts and available photos. The replacement bundle restores editorial images missing from the GNT-037 user archive. Local verification complete. Deployment pending."
+  "last_update": "2026-12-22",
+  "note": "GNT-039 makes the project section editor the only public and editable source for project body copy. Migration 0028 carries the visible legacy body into editable sections and preserves existing authored layouts. Local verification complete. Deployment pending."
 }

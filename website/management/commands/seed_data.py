@@ -8,7 +8,7 @@ Hero + آمار، خدمات، پروژه‌های انجام‌شده و در �
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
 from website.models import (
-    SiteSettings, HeroSection, HeroStat, Project, ProjectImage,
+    SiteSettings, HeroSection, HeroStat, Project, ProjectFeature,
     SiteSection, PhilosophyFeature,
 )
 
@@ -163,30 +163,29 @@ class Command(BaseCommand):
                 is_featured=True, order=1, status_note="اجرای اسکلت و محوطه‌سازی",
                 badge_text="بزرگ‌ترین پروژه ساختمانی مجموعه گارنت",
                 short_description="ابرپروژه گارنت میدو | بزرگ‌ترین مجموعه ساختمانی گارنت در باغستان",
-                full_description=(
+                description=(
                     "«گارنت میدو» در نگین سرسبز باغستان کرج، یکی از باشکوه‌ترین و عظیم‌ترین پروژه‌های "
                     "هلدینگ گارنت به‌شمار می‌آید. این مجتمع مسکونی رویایی، ترکیبی از طبیعت کم‌نظیر، "
                     "ابعاد وسیع، مشاعات استثنایی و معماری هتلینگ مدرن را در مقایسه کم‌نظیری پیش روی "
                     "خریداران نخبه قرار می‌دهد."
                 ),
-                feature_list=(
+                highlights=(
                     "یکی از بزرگ‌ترین، باشکوه‌ترین و گسترده‌ترین پروژه‌های در حال ساخت گارنت\n"
                     "موقعیت استراتژیک در باغستان کرج با اقلیم پاک، هوای ییلاقی و افق دید کوهستان\n"
                     "محوطه‌سازی سبز وسیع، روف‌گاردن چهارفصل و مسیرهای تندرستی اختصاصی\n"
                     "لابی بسیار وسیع با سقف دوپل، فضاهای تعاملی و کافی‌بار اختصاصی ساکنین\n"
                     "ارزش افزوده تضمین‌شده و چشم‌انداز اقتصادی فوق‌العاده برای سرمایه‌گذاران"
                 ),
-                cta_text="اطلاعات و پیش‌خرید",
             ),
             dict(
                 title="گارنت ۲۶", code="G-26", location="البرز، گوهردشت کرج",
                 is_featured=False, order=2, status_note="پیشرفت عملیات اجرایی",
                 short_description="پروژه مدرن گارنت ۲۶ با رویکرد مینیمال و خطوط خالص معماری.",
-                full_description=(
+                description=(
                     "این عمارت مسکونی متکی بر آرامش زیست و ظرافت اجرایی، مهندسی ناب که در قلب "
                     "گوهردشت کرج استوار می‌گردد."
                 ),
-                feature_list=(
+                highlights=(
                     "طراحی دلوکه با تابش مستقیم نور طبیعی خورشید به تمام واحدها\n"
                     "متریال برند در بخش شیرآلات، اتصالات، درب‌ها و کابینت‌ها\n"
                     "پارکینگ‌های چشم‌نواز استاندارد با رمپ استاندارد و تهویه اگزاست قوی"
@@ -196,8 +195,8 @@ class Command(BaseCommand):
                 title="لاوان (Lavan)", code="G-27", location="البرز، گوهردشت کرج",
                 is_featured=False, order=3, status_note="تکمیل اسکلت و اجرای تاسیسات",
                 short_description="پروژه شیک گارنت ۲۷ در موقعیتی آرام و اصیل از اعیان‌نشین گوهردشت.",
-                full_description="طراحی متکی بر تلفیق هنر آونگارد، بهینه‌سازی حداکثری انرژی و مشاعات فاخر.",
-                feature_list=(
+                description="طراحی متکی بر تلفیق هنر آونگارد، بهینه‌سازی حداکثری انرژی و مشاعات فاخر.",
+                highlights=(
                     "واقع در دنج‌ترین کوچه اعیان‌نشین گوهردشت با امنیت پایدار\n"
                     "معماری پایدار با پنجره‌های عایق صوت و حرارت ترمال‌بریک\n"
                     "مشاعات چشم‌نواز شامل سالن اجتماعات، روف‌گاردن و پارکینگ‌های اختصاصی"
@@ -207,21 +206,23 @@ class Command(BaseCommand):
                 title="آترون (Atron)", code="G-28", location="البرز، گوهردشت کرج",
                 is_featured=False, order=4, status_note="سازه و اجرای مهندسی مدرن",
                 short_description="پروژه فاخر گارنت ۲۸ (آترون)؛ نگینی تازه از اعیان‌نشین گوهردشت کرج.",
-                full_description=(
+                description=(
                     "این پروژه با تلفیق هنر آوانگارد و بالاترین استانداردهای ایمنی سازه و متریال "
                     "سفارشی وارداتی، تجربه‌ای بی‌بدیل از زندگی مدرن را بازتعریف می‌کند."
                 ),
-                feature_list=(
+                highlights=(
                     "موقعیت ممتاز در گوهردشت کرج با دسترسی شاهراهی عالی\n"
                     "لابی مجلل با طراحی هتلینگ ۵ ستاره و فضای تشریفات\n"
                     "پلان‌های مهندسی‌شده با نورگیری سرتاسری و بالکن‌های دلباز"
                 ),
             ),
         ]
+        body_copy = {}
         for data in ongoing_data:
             data = dict(data)
             title = data.pop("title")
             code = data.pop("code")
+            body_copy[code] = data.pop("description"), data.pop("highlights")
             Project.objects.update_or_create(
                 slug=slugify("garnet-" + code, allow_unicode=True),
                 defaults=dict(title=title, code=code, status=Project.STATUS_ONGOING, is_active=True, **data),
@@ -235,12 +236,25 @@ class Command(BaseCommand):
             if project.code in project_en:
                 project.title_en, project.location_en = project_en[project.code]
                 project.short_description_en = f"{project.title_en} — a Garnet residential development shaped around contemporary planning and precise execution."
-                project.full_description_en = project.full_description or project.short_description_en
-                project.feature_list_en = "Crafted with disciplined engineering\nContemporary residential planning\nHigh-quality materials and common areas"
                 project.badge_text_en = "SIGNATURE GARNET DEVELOPMENT" if project.is_featured else project.badge_text_en
-                project.cta_text_en = "Project details & availability"
                 project.status_note_en = "Construction in progress"
                 project.save()
+                if not project.editorial_features.exists():
+                    description, highlights = body_copy.get(project.code, ("", ""))
+                    ProjectFeature.objects.bulk_create([
+                        ProjectFeature(
+                            project=project, kind=ProjectFeature.Kind.OVERVIEW, order=10,
+                            description=description or project.short_description,
+                            description_en=project.short_description_en if not description else "",
+                        ),
+                        ProjectFeature(
+                            project=project, kind=ProjectFeature.Kind.SPECS, order=20, highlights=highlights,
+                            highlights_en=(
+                                "Crafted with disciplined engineering\nContemporary residential planning\n"
+                                "High-quality materials and common areas"
+                            ),
+                        ),
+                    ])
 
         self.stdout.write(self.style.SUCCESS(
             "محتوای اولیه گارنت با موفقیت ثبت شد. اکنون تصاویر واقعی را از پنل ادمین برای هر پروژه/خدمت آپلود کنید."

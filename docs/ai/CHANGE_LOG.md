@@ -214,3 +214,11 @@
 - Build the introduction, specifications and location from recorded copy and facts. Pair the sections with available project photos, keeping construction photos in their gallery. Center sections without a usable image. Existing published custom feature sections retain their content and order.
 - Include all five editorial images absent from the source ZIP. If a custom image or collected concept illustration is missing, use a project photo when available and render a balanced text section otherwise.
 - Passed Django check and production static collection, 48 Chromium project views at six widths in FA and EN, rendering after creating a project via the admin add form with uploads, bilingual interface label edits, and missing asset fallbacks. This task adds no database migration.
+
+## GNT-039 · Unified project editor
+
+- Remove retired body and CTA inputs from ProjectAdmin. Give new projects and existing projects without sections editable introduction and specifications rows that can be left empty. Existing published sections appear first in the same editor.
+- Migration 0028 copies bilingual introductions and feature lists to editable sections for projects whose legacy copy was public. Preserve published section layouts, including Meadow, and retain legacy columns for backup or rollback.
+- Read public body text and its SEO fallback from saved sections, with structured facts and location available independently. Seed sample projects through the new model.
+- Verified migration on a populated fixture and fresh database, admin add/update and uploads, rendering in both languages, no retired content resurfacing after unpublishing, and unchanged Meadow content.
+- Chromium passed 48 public page cases at six widths and both admin forms at 390, 1024, 1440 and 1920 px. Side-by-side bilingual fields now fit the editor width, and the gallery table scrolls inside its panel.

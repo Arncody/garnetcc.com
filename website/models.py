@@ -386,10 +386,11 @@ class Project(models.Model):
         "درصد پیشرفت اجرایی", blank=True, null=True, validators=[MaxValueValidator(100)],
         help_text="عدد ۰ تا ۱۰۰. اگر مقدار مشخص نیست، فیلد را خالی بگذارید.",
     )
-    story_title = models.CharField("تیتر معرفی پروژه", max_length=150, blank=True)
-    story_title_en = models.CharField("تیتر معرفی پروژه (EN)", max_length=150, blank=True)
     short_description = models.CharField("توضیح کوتاه", max_length=300, blank=True)
     short_description_en = models.CharField("توضیح کوتاه (EN)", max_length=300, blank=True)
+    # Retained for rollback after migration 0028. Editors and pages use ProjectFeature.
+    story_title = models.CharField("تیتر معرفی پروژه", max_length=150, blank=True)
+    story_title_en = models.CharField("تیتر معرفی پروژه (EN)", max_length=150, blank=True)
     full_description = models.TextField("متن کامل معرفی پروژه", blank=True)
     full_description_en = models.TextField("متن کامل معرفی پروژه (EN)", blank=True)
     feature_list_en = models.TextField("اطلاعات پروژه (EN)", blank=True)
@@ -470,15 +471,6 @@ class Project(models.Model):
         ), None)
 
     @property
-    def features(self):
-        return [line.strip() for line in self.feature_list.splitlines() if line.strip()]
-
-    @property
-    def features_en(self):
-        source = self.feature_list_en or self.feature_list
-        return [line.strip() for line in source.splitlines() if line.strip()]
-
-    @property
     def image_category_counts(self):
         """
         تعداد تصاویر گالری این پروژه به تفکیک دسته‌بندی؛ برای نمایش شمارنده
@@ -493,10 +485,19 @@ class Project(models.Model):
 
 
 class ProjectFeature(models.Model):
+    class Kind(models.TextChoices):
+        OVERVIEW = "overview", "معرفی پروژه"
+        SPECS = "specs", "مشخصات و امکانات"
+        CUSTOM = "authored", "بخش دلخواه"
+
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="editorial_features")
+    kind = models.CharField("نوع بخش", max_length=12, choices=Kind.choices, default=Kind.CUSTOM)
     kicker = models.CharField("برچسب بالای تیتر", max_length=65, blank=True)
     kicker_en = models.CharField("برچسب بالای تیتر (EN)", max_length=65, blank=True)
-    title = models.CharField("عنوان", max_length=150)
+    title = models.CharField(
+        "عنوان", max_length=150, blank=True,
+        help_text="برای معرفی و مشخصات می‌توانید از نام پیش‌فرض بخش استفاده کنید.",
+    )
     title_en = models.CharField("عنوان (EN)", max_length=150, blank=True)
     description = models.TextField("توضیحات", blank=True)
     description_en = models.TextField("توضیحات (EN)", blank=True)
@@ -532,8 +533,13 @@ class ProjectFeature(models.Model):
         verbose_name = "بخش معرفی پروژه"
         verbose_name_plural = "بخش‌های تصویری معرفی پروژه"
 
+    def clean(self):
+        super().clean()
+        if self.kind == self.Kind.CUSTOM and not self.title.strip():
+            raise ValidationError({"title": "عنوان فارسی بخش دلخواه را وارد کنید."})
+
     def __str__(self):
-        return self.title
+        return self.title or self.get_kind_display()
 
 
 class ProjectImage(models.Model):
